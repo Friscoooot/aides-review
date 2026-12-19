@@ -41,7 +41,7 @@ export function message(evs) {
 const daysTo = d => Math.round((Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) - Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate())) / 864e5);
 
 async function rest(path, opt = {}) {
-  const r = await fetch(env.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/' + path, Object.assign({ headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: 'Bearer ' + env.SUPABASE_SERVICE_ROLE_KEY, 'Content-Type': 'application/json' } }, opt));
+  const r = await fetch(env.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/' + path, Object.assign({ headers: Object.assign({ apikey: env.SUPABASE_SERVICE_ROLE_KEY, 'Content-Type': 'application/json' }, /^eyJ/.test(env.SUPABASE_SERVICE_ROLE_KEY) ? { Authorization: 'Bearer ' + env.SUPABASE_SERVICE_ROLE_KEY } : {}) }, opt));
   if (!r.ok) throw new Error(path + ' -> HTTP ' + r.status);
   return r.status === 204 ? null : r.json();
 }
