@@ -44,16 +44,20 @@ export function message(evs) {
 // ---------- Groupe Telegram (toute l'équipe) ----------
 const h = s => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const eur = n => Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' €';
+const cut = (t, n) => { t = String(t || ''); if (t.length <= n) return t; const c = t.slice(0, n), i = c.lastIndexOf('. '); return (i > n * 0.5 ? c.slice(0, i + 1) : c.replace(/\s+\S*$/, '') + '…'); };
 export function telegramText(evs, app = APP) {
-  const lines = evs.slice(0, 8).map(e => {
+  const lines = evs.slice(0, 4).map(e => {
     const a = e.a, s = a.synthese || {}, g = Math.round(((+s.gain_min || 0) + (+s.gain_max || 0)) / 2 * (+s.volume_mois || 0));
     const head = e.kind === 'new' ? '🆕 Nouvelle aide' : e.kind === 'deadline' ? `⏰ Date limite dans ${e.days} j` : '✏️ Aide modifiée';
     return `<b>${head} : ${h(a.nom)}</b>\n` +
       (s.score_global ? `Score ${s.score_global}/100 · ≈ ${eur(g)}/mois · automatisable ${s.automatisation}/10\n` : '') +
-      (s.strategie ? `💡 ${h(s.strategie)}\n` : `${h(a.montant_resume || '')}\n`) +
+      (s.en_clair ? `📖 En clair : ${h(cut(s.en_clair, 260))}\n` : '') +
+      (s.strategie ? `💡 ${h(cut(s.strategie, 220))}\n` : (s.en_clair ? '' : `${h(a.montant_resume || '')}\n`)) +
+      (s.gain_client ? `💰 Ce que tu gagnes : ${h(s.gain_client)}\n` : '') +
+      (s.glossaire?.length ? `🔤 ${s.glossaire.slice(0, 3).map(x => `<b>${h(x.mot)}</b> = ${h(x.sens)}`).join(' · ')}\n` : '') +
       `<a href="${h(app + '#/aide/' + a.id)}">Voir la fiche et donner son avis</a>`;
   });
-  if (evs.length > 8) lines.push(`… et ${evs.length - 8} autre(s) : <a href="${h(app + '#/nouveautes')}">toutes les nouveautés</a>`);
+  if (evs.length > 4) lines.push(`… et ${evs.length - 4} autre(s) : <a href="${h(app + '#/nouveautes')}">toutes les nouveautés</a>`);
   return lines.join('\n\n');
 }
 async function telegram(evs) {

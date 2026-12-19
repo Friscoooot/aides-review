@@ -57,6 +57,15 @@
   const short = (t, n) => { t = String(t || ''); return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : t; };
   function plan(a) {
     const s = syn(a), k = a.kit;
+    if (s.pas_a_pas?.length) return s.pas_a_pas.map(x => {
+      const st = { t: x.t, d: x.d, sub: (x.sub || []).slice() }, T = (x.t || '').toLowerCase();
+      if (/liste/.test(T) && s.liste) st.liste = s.liste;
+      if (k) {
+        if (/partenaire/.test(T) && k.partenaire?.message) { st.copy = k.partenaire.message; st.cl = 'Copier le message au partenaire'; }
+        else if (/contact|appel|écri/.test(T) && k.email) { st.copy = `Objet : ${k.email.objet}\n\n${k.email.corps}\n\n--- Relance 5 jours après ---\n${k.relance || ''}`; st.cl = 'Copier l\'e-mail et la relance'; if (k.appel?.length) { st.copy2 = k.appel.join('\n'); st.cl2 = 'Copier le script d\'appel'; } }
+      }
+      return st;
+    });
     if (k) return [
       { t: 'Choisis ton rôle', d: s.strategie },
       { t: 'Signe un partenaire', d: k.partenaire?.qui, copy: k.partenaire?.message, cl: 'Copier le message au partenaire' },
@@ -71,14 +80,20 @@
     if (s.gain_texte && !closed(a)) st.push({ t: 'Encaisse', d: s.gain_texte });
     return st;
   }
+  function gmaps(q) { return 'https://www.google.com/maps/search/' + encodeURIComponent(String(q).replace(/[«»]/g, '').replace(/\s*\+?\s*(dans\s+)?ta ville\s*/ig, ' ').trim()); }
+  function vListe(l) {
+    return `<div class="liste">${l.google_maps?.length ? `<p class="lt">Sur Google Maps (clique, puis ajoute ta ville si besoin) :</p><div class="gm">${l.google_maps.map(q => `<a class="chip" href="${esc(gmaps(q))}" target="_blank" rel="noopener">${esc(String(q).replace(/[«»]/g, '').trim())}</a>`).join('')}</div>` : ''}${l.annuaires?.length ? `<p class="lt">Annuaires gratuits :</p><ul>${l.annuaires.map(z => `<li>${esc(z)}</li>`).join('')}</ul>` : ''}${l.astuce ? `<p class="tip">Astuce : ${esc(l.astuce)}</p>` : ''}</div>`;
+  }
   function prompt(a) {
     const s = syn(a), src = (a.sources || []).find(x => /^https:\/\//.test(x.url || ''));
     const steps = plan(a).map((p, i) => `${i + 1}. ${p.t} : ${short(p.d, 160)}`).join('\n');
-    return `Tu es mon copilote pour lancer un business grâce à une aide publique française. Travaille étape par étape : pour chaque étape, explique en 3 lignes maximum, prépare les livrables concrets (liste de prospects, textes, tableaux, automatisations), puis attends mon « OK » avant de passer à la suivante.
+    return `Tu es mon copilote pour lancer un business grâce à une aide publique française. Travaille étape par étape : pour chaque étape, explique en 3 lignes maximum, prépare les livrables concrets (liste de prospects, textes, tableaux, automatisations), puis attends mon « OK » avant de passer à la suivante. Je débute dans ce domaine : explique chaque sigle ou terme technique en mots simples et concrets, et dis-moi toujours exactement quoi faire.
 
 Aide : ${a.nom} (${a.financeur}).
 Montant : ${short(a.montant_resume, 220)}
-${src ? 'Source officielle : ' + src.url + '\n' : ''}Mon rôle : ${s.strategie || ''}
+${src ? 'Source officielle : ' + src.url + '\n' : ''}En clair : ${s.en_clair || ''}
+${s.glossaire?.length ? 'Mots à connaître : ' + s.glossaire.map(g => g.mot + ' = ' + g.sens).join(' ; ') + '\n' : ''}Mon rôle : ${s.strategie || ''}
+${s.prix_propose ? 'Prix à proposer : ' + s.prix_propose + '\n' : ''}${s.gain_client ? 'Ce que je gagne : ' + s.gain_client + '\n' : ''}${s.liste ? 'Où trouver les entreprises : Google Maps (' + (s.liste.google_maps || []).join(', ') + ') ; ' + (s.liste.annuaires || []).join(' ; ') + '\n' : ''}
 Objectif : premier client en ${s.delai_texte || 'quelques semaines'}, environ ${s.gain_texte || ''}.
 
 Plan :
@@ -255,9 +270,11 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     <div class="bdgs">${badges(a)}</div>
     ${cl ? '' : `<div class="row-btn" style="margin-top:16px"><a class="btn pri big" id="claude" href="${esc(claudeUrl(a))}" target="_blank" rel="noopener">Lancer le projet avec Claude</a><button type="button" class="btn big" id="cprompt">Copier le prompt</button></div>`}
     </header>
+    ${y.en_clair ? `<section class="band" style="padding-top:0"><div class="clair"><h2>En clair</h2><p>${esc(y.en_clair)}</p>${y.glossaire?.length ? `<h3>Les mots à connaître</h3><dl class="glo">${y.glossaire.map(g => `<div><dt>${esc(g.mot)}</dt><dd>${esc(g.sens)}</dd></div>`).join('')}</dl>` : ''}</div>
+      ${y.prix_propose || y.gain_client ? `<div class="money-box">${y.prix_propose ? `<div><span>Prix à proposer</span><b>${esc(y.prix_propose)}</b></div>` : ''}${y.gain_client ? `<div><span>Ce que tu gagnes</span><b>${esc(y.gain_client)}</b></div>` : ''}</div>` : ''}</section>` : ''}
     <section class="band" style="padding-top:0"><h2>Le plan, étape par étape</h2><p class="note">Coche au fur et à mesure. ${done.length}/${pl.length} fait${done.length > 1 ? 'es' : 'e'}.</p>
       <ol class="plan" id="plan">${pl.map((x, i) => `<li class="${done.includes(i) ? 'done' : ''}" style="--i:${i}"><label class="ck"><input type="checkbox" data-i="${i}" ${done.includes(i) ? 'checked' : ''}><span class="num">${i + 1}</span></label>
-        <div><b>${esc(x.t)}</b><p>${esc(x.d || '')}</p>${x.sub?.length ? `<ul>${x.sub.map(z => `<li>${esc(z)}</li>`).join('')}</ul>` : ''}${x.copy ? `<button type="button" class="btn sm cp" data-c="${i}">${esc(x.cl || 'Copier')}</button>` : ''}</div></li>`).join('')}</ol>
+        <div><b>${esc(x.t)}</b><p>${esc(x.d || '')}</p>${x.sub?.length ? `<ul>${x.sub.map(z => `<li>${esc(z)}</li>`).join('')}</ul>` : ''}${x.liste ? vListe(x.liste) : ''}${x.copy || x.copy2 ? `<div class="row-btn">${x.copy ? `<button type="button" class="btn sm cp" data-c="${i}">${esc(x.cl || 'Copier')}</button>` : ''}${x.copy2 ? `<button type="button" class="btn sm cp" data-c="${i}" data-k="2">${esc(x.cl2 || 'Copier')}</button>` : ''}</div>` : ''}</div></li>`).join('')}</ol>
       ${y.attention ? `<p class="warn">${esc(y.attention)}</p>` : ''}
     </section>
     <section class="band" style="padding-top:0"><h2>Pour aller plus loin</h2>
@@ -307,7 +324,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => $('fab') && $('fab').classList.toggle('hide', e.isIntersecting))).observe(document.querySelector('.fs'));
     const pl = plan(a);
     $('plan').addEventListener('change', e => { const c = e.target.closest('input[data-i]'); if (!c) return; const i = +c.dataset.i; let d = stepsDone(a.id).filter(x => x !== i); if (c.checked) d.push(i); ls.set('steps:' + a.id, d); c.closest('li').classList.toggle('done', c.checked); const nn = $('plan').previousElementSibling; if (nn) nn.textContent = `Coche au fur et à mesure. ${d.length}/${pl.length} fait${d.length > 1 ? 'es' : 'e'}.`; if (c.checked && d.length === pl.length) toast('Plan terminé, bravo !'); });
-    $('plan').addEventListener('click', e => { const b = e.target.closest('.cp'); if (b) copyText(pl[+b.dataset.c].copy, 'Copié : colle-le où tu veux'); });
+    $('plan').addEventListener('click', e => { const b = e.target.closest('.cp'); if (b) copyText(b.dataset.k ? pl[+b.dataset.c].copy2 : pl[+b.dataset.c].copy, 'Copié : colle-le où tu veux'); });
     if ($('cprompt')) $('cprompt').onclick = () => copyText(prompt(a), 'Prompt copié : colle-le dans Claude');
     bindAvis(a);
   }
