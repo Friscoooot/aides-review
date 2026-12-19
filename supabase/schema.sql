@@ -54,6 +54,7 @@ create policy ps_all on public.push_subs for all
 
 grant select, insert, update, delete on public.prefs, public.suivi, public.push_subs to authenticated;
 revoke all on public.prefs, public.suivi, public.push_subs from anon;
+grant select, insert, update, delete on public.prefs, public.suivi, public.push_subs to service_role;
 
 -- Vérifications :
 --   * un visiteur non connecté reçoit « permission denied » sur les 3 tables ;
