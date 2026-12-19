@@ -61,3 +61,48 @@ grant select, insert, update, delete on public.prefs, public.suivi, public.push_
 --   * Authentication > Sign In / Providers > Email : désactiver « Allow new users to sign up »
 --     (GET /auth/v1/settings doit renvoyer disable_signup = true) ;
 --   * Authentication > URL Configuration : Site URL = URL GitHub Pages exacte, avec le / final.
+
+-- =====================================================================
+-- v2 : avis partagés de l'équipe (Reda, Nasrat, Samy…) et prénom affiché
+-- =====================================================================
+alter table public.prefs add column if not exists nom text not null default '';
+
+create table if not exists public.avis (
+  aide_id text not null,
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  nom text not null default '',
+  verdict text not null default ''
+    check (verdict in ('','valide','interesse','a_creuser','non')),
+  interet int not null default 0 check (interet between 0 and 5),
+  commentaire text not null default '' check (char_length(commentaire) <= 1000),
+  updated_at timestamptz not null default now(),
+  primary key (aide_id, user_id)
+);
+alter table public.avis enable row level security;
+
+-- Lecture : tout membre connecté voit les avis de l'équipe (l'inscription est fermée : seuls les invités ont un compte).
+drop policy if exists a_read on public.avis;
+create policy a_read on public.avis for select to authenticated using (true);
+-- Écriture : chacun ne crée, modifie ou supprime que son propre avis.
+drop policy if exists a_ins on public.avis;
+create policy a_ins on public.avis for insert to authenticated with check (user_id = auth.uid());
+drop policy if exists a_upd on public.avis;
+create policy a_upd on public.avis for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+drop policy if exists a_del on public.avis;
+create policy a_del on public.avis for delete to authenticated using (user_id = auth.uid());
+
+grant select, insert, update, delete on public.avis to authenticated;
+revoke all on public.avis from anon;
+grant select on public.avis to service_role;
+
+-- v2.1 : le prénom d'un avis vient toujours du profil de son auteur (pas d'usurpation), prénoms uniques, score minimum d'alerte.
+alter table public.prefs add column if not exists min_score int not null default 40;
+create unique index if not exists prefs_nom_unique on public.prefs (lower(nom)) where nom <> '';
+create or replace function public.avis_set_nom() returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  new.nom := coalesce((select nom from public.prefs where user_id = new.user_id), '');
+  new.updated_at := now();
+  return new;
+end $$;
+drop trigger if exists avis_nom on public.avis;
+create trigger avis_nom before insert or update on public.avis for each row execute function public.avis_set_nom();

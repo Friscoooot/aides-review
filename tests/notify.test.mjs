@@ -1,4 +1,4 @@
-import {diff,matches,message} from '../scripts/notify.mjs';
+import {diff,matches,message,telegramText} from '../scripts/notify.mjs';
 import assert from 'node:assert';
 const a={id:'x',nom:'Aide X',montant_resume:'70 %',statut:'ouverte',thematique:'sante-securite',opportunite:{accessibilite:6,score:9}};
 const b={...a,id:'y',nom:'Aide Y',opportunite:{accessibilite:2,score:4},thematique:'export'};
@@ -8,4 +8,7 @@ const pr={notify:true,themes:[],min_acc:5,min_opp:8};
 assert.ok(matches(ev[0],pr));assert.ok(!matches(ev[1],pr));assert.ok(matches({...ev[1],followed:true},pr));
 assert.ok(!matches(ev[0],{...pr,themes:['export']}));assert.ok(!matches(ev[0],{...pr,notify:false}));
 const m=message([ev[0],ev[1]]);assert.ok(m.title.startsWith('Aide modifiée'));assert.ok(m.body.includes('+1 autre'));assert.ok(m.url.endsWith('#/nouveautes'));
+
+{ const t=telegramText([{kind:'new',a:{id:'x<y',nom:'Aide <b>test</b>',synthese:{score_global:72,gain_min:500,gain_max:1000,volume_mois:8,automatisation:8,strategie:'Vendre & monter'}}}],'https://ex.test/');
+  assert.ok(t.includes('Aide &lt;b&gt;test&lt;/b&gt;'));assert.ok(t.includes('6 000 €/mois'));assert.ok(t.includes('Vendre &amp; monter'));assert.ok(t.includes('https://ex.test/#/aide/x&lt;y')); }
 console.log('notify: tous les tests passent');

@@ -1,4 +1,4 @@
-# Veille aides publiques
+# Business Aides de l'État
 
 Application web installable (téléphone et ordinateur) qui recense les aides publiques aux entreprises, explique comment chacune fonctionne et comment en faire une activité, avec un suivi personnel et des notifications push.
 

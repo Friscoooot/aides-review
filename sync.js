@@ -9,7 +9,7 @@
     get(k, d) { try { const v = localStorage.getItem(LS + k); return v == null ? d : JSON.parse(v); } catch (_) { return d; } },
     set(k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (_) {} }
   };
-  const DEF_PREFS = { notify: true, themes: [], min_acc: 5, min_opp: 8, deadlines: true };
+  const DEF_PREFS = { notify: true, themes: [], min_acc: 5, min_opp: 8, min_score: 40, deadlines: true, nom: '' };
   let sb = null, user = null, mode = 'local';
   const timers = {};
 
@@ -25,7 +25,9 @@
     async delSuivi(id) { const all = ls.get('suivi', {}); delete all[id]; ls.set('suivi', all); },
     async prefs() { return Object.assign({}, DEF_PREFS, ls.get('prefs', {})); },
     async savePrefs(p) { ls.set('prefs', p); },
-    async saveSub() {}, async delSub() {}
+    async saveSub() {}, async delSub() {},
+    async avis() { return ls.get('avis', []); },
+    async saveAvis(r) { const all = ls.get('avis', []).filter(x => !(x.aide_id === r.aide_id && x.user_id === 'moi')); all.push(Object.assign({}, r, { user_id: 'moi' })); ls.set('avis', all); }
   };
   // Stockage distant Supabase (RLS : chacun ne voit que ses lignes).
   const remote = {
@@ -40,7 +42,7 @@
     },
     async delSuivi(id) { const { error } = await sb.from('suivi').delete().eq('aide_id', id); if (error) throw error; },
     async prefs() {
-      const { data, error } = await sb.from('prefs').select('notify,themes,min_acc,min_opp,deadlines').maybeSingle();
+      const { data, error } = await sb.from('prefs').select('notify,themes,min_acc,min_opp,min_score,deadlines,nom').maybeSingle();
       if (error) throw error; return Object.assign({}, DEF_PREFS, data || {});
     },
     async savePrefs(p) {
@@ -52,7 +54,16 @@
       const { error } = await sb.from('push_subs').upsert({ endpoint: j.endpoint, user_id: user.id, p256dh: j.keys.p256dh, auth: j.keys.auth, device: navigator.userAgent.slice(0, 120) });
       if (error) throw error;
     },
-    async delSub(endpoint) { await sb.from('push_subs').delete().eq('endpoint', endpoint); }
+    async delSub(endpoint) { await sb.from('push_subs').delete().eq('endpoint', endpoint); },
+    // Avis partagés : tous les membres connectés voient les avis de tous, chacun ne modifie que le sien.
+    async avis() {
+      const { data, error } = await sb.from('avis').select('aide_id,user_id,nom,verdict,interet,commentaire,updated_at');
+      if (error) throw error; return data || [];
+    },
+    async saveAvis(r) {
+      const { error } = await sb.from('avis').upsert({ aide_id: r.aide_id, user_id: user.id, nom: r.nom || '', verdict: r.verdict || '', interet: r.interet || 0, commentaire: r.commentaire || '', updated_at: new Date().toISOString() });
+      if (error) throw error;
+    }
   };
   const store = () => window.__store || (mode === 'cloud' && user ? remote : local);
 
@@ -120,6 +131,11 @@
     async loadPrefs() { try { return await store().prefs(); } catch (e) { return Object.assign({}, DEF_PREFS); } },
     async savePrefs(p) { try { await store().savePrefs(p); this.setStatus('ok'); return true; } catch (e) { this.setStatus('off'); return false; } },
 
+    // Avis de l'équipe.
+    get me() { return mode === 'cloud' && user ? user.id : 'moi'; },
+    async loadAvis() { try { const st = store(); return st.avis ? await st.avis() : []; } catch (e) { this.setStatus('off'); return []; } },
+    async saveAvis(r) { try { this.setStatus('sync'); await store().saveAvis(r); this.setStatus('ok'); return true; } catch (e) { this.setStatus('off'); return false; } },
+
     // Notifications push.
     pushSupported() { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; },
     async pushState() {
@@ -146,7 +162,7 @@
     },
     async testLocalNotif() {
       const reg = await navigator.serviceWorker.ready;
-      return reg.showNotification('Test : veille aides publiques', { body: 'Les alertes arriveront comme ceci.', icon: 'icons/icon-192.png' });
+      return reg.showNotification('Test : Business Aides de l\'État', { body: 'Les alertes arriveront comme ceci.', icon: 'icons/icon-192.png' });
     }
   };
   window.Sync = Sync;

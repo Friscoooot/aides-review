@@ -1,7 +1,8 @@
 // Envoie les notifications push (lancé par GitHub Actions).
 // MODE=diff      : compare data/aides.json avec le commit précédent (nouvelles aides, changements).
 // MODE=deadlines : rappels J-7 et J-1 pour les aides suivies (favori).
-// Secrets requis : SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, APP_URL.
+// Secrets push : SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, APP_URL.
+// Secrets groupe Telegram (facultatifs) : TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (si absent, le bot prend le dernier groupe où on lui a écrit).
 // DRY_RUN=1 : affiche ce qui serait envoyé, sans rien envoyer.
 import fs from 'node:fs';
 import { execSync } from 'node:child_process';
@@ -23,9 +24,11 @@ export function diff(prev, cur) {
 }
 export function matches(ev, prefs) {
   if (!prefs.notify) return false;
-  const a = ev.a, acc = a.opportunite?.accessibilite ?? 0, opp = a.opportunite?.score ?? 0;
+  const a = ev.a, sc = a.synthese?.score_global;
   if (prefs.themes?.length && !prefs.themes.includes(a.thematique)) return false;
-  return acc >= (prefs.min_acc ?? 5) || opp >= (prefs.min_opp ?? 8) || ev.followed;
+  if (ev.followed) return true;
+  if (sc != null) return sc >= (prefs.min_score ?? 40);
+  return (a.opportunite?.accessibilite ?? 0) >= (prefs.min_acc ?? 5) || (a.opportunite?.score ?? 0) >= (prefs.min_opp ?? 8);
 }
 export function message(evs) {
   const e = evs[0], a = e.a;
@@ -38,6 +41,36 @@ export function message(evs) {
     tag: 'aides-' + (evs.length > 1 ? 'lot' : a.id)
   };
 }
+// ---------- Groupe Telegram (toute l'équipe) ----------
+const h = s => String(s ?? '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const eur = n => Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' €';
+export function telegramText(evs, app = APP) {
+  const lines = evs.slice(0, 8).map(e => {
+    const a = e.a, s = a.synthese || {}, g = Math.round(((+s.gain_min || 0) + (+s.gain_max || 0)) / 2 * (+s.volume_mois || 0));
+    const head = e.kind === 'new' ? '🆕 Nouvelle aide' : e.kind === 'deadline' ? `⏰ Date limite dans ${e.days} j` : '✏️ Aide modifiée';
+    return `<b>${head} : ${h(a.nom)}</b>\n` +
+      (s.score_global ? `Score ${s.score_global}/100 · ≈ ${eur(g)}/mois · automatisable ${s.automatisation}/10\n` : '') +
+      (s.strategie ? `💡 ${h(s.strategie)}\n` : `${h(a.montant_resume || '')}\n`) +
+      `<a href="${h(app + '#/aide/' + a.id)}">Voir la fiche et donner son avis</a>`;
+  });
+  if (evs.length > 8) lines.push(`… et ${evs.length - 8} autre(s) : <a href="${h(app + '#/nouveautes')}">toutes les nouveautés</a>`);
+  return lines.join('\n\n');
+}
+async function telegram(evs) {
+  const T = env.TELEGRAM_BOT_TOKEN; if (!T || !evs.length) return;
+  const api = m => 'https://api.telegram.org/bot' + T + '/' + m;
+  let chat = env.TELEGRAM_CHAT_ID;
+  if (!chat) {
+    const u = await fetch(api('getUpdates')).then(r => r.json()).catch(() => ({}));
+    const c = (u.result || []).map(x => (x.message || x.my_chat_member || x.channel_post || {}).chat).filter(c => c && c.type !== 'private').pop();
+    if (!c) { console.log('Telegram : aucun groupe trouvé. Ajoute le bot au groupe puis écris un message dans le groupe.'); return; }
+    chat = c.id;
+  }
+  if (DRY) { console.log('[essai Telegram]\n' + telegramText(evs)); return; }
+  const r = await fetch(api('sendMessage'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text: telegramText(evs), parse_mode: 'HTML', disable_web_page_preview: true }) });
+  console.log('Telegram :', r.ok ? 'message envoyé au groupe' : 'échec HTTP ' + r.status);
+}
+
 const daysTo = d => Math.round((Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) - Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate())) / 864e5);
 
 async function rest(path, opt = {}) {
@@ -55,6 +88,14 @@ async function main() {
     events = diff(prev, cur);
   }
   console.log(`Mode ${MODE} : ${events.length} événement(s) dans la base.`);
+  if (MODE === 'diff') {
+    const team = events.filter(e => e.kind === 'new' || e.fields.some(f => f !== 'montant_resume')).filter(e => e.a.statut !== 'fermée' || e.kind === 'change');
+    team.sort((x, y) => (y.a.synthese?.score_global || 0) - (x.a.synthese?.score_global || 0));
+    await telegram(team).catch(e => console.log('Telegram : erreur', e.message));
+  } else {
+    const soon = cur.filter(a => a.statut !== 'fermée' && (a.synthese?.score_global || 0) >= 40 && /^\d{4}-\d{2}-\d{2}/.test(a.date_limite || '')).map(a => ({ a, kind: 'deadline', days: daysTo(a.date_limite.slice(0, 10)) })).filter(e => e.days === 14 || e.days === 3);
+    await telegram(soon).catch(e => console.log('Telegram : erreur', e.message));
+  }
   if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) { console.log('Supabase non configuré : arrêt.'); return; }
   const [subs, prefs, suivi] = await Promise.all([rest('push_subs?select=*'), rest('prefs?select=*'), rest('suivi?select=user_id,aide_id,favori&favori=eq.true')]);
   const P = new Map(prefs.map(p => [p.user_id, p]));
@@ -62,7 +103,7 @@ async function main() {
   if (!DRY) webpush.setVapidDetails('mailto:noreply@example.com', env.VAPID_PUBLIC_KEY, env.VAPID_PRIVATE_KEY);
   let sent = 0, gone = 0;
   for (const s of subs) {
-    const pr = Object.assign({ notify: true, themes: [], min_acc: 5, min_opp: 8, deadlines: true }, P.get(s.user_id) || {});
+    const pr = Object.assign({ notify: true, themes: [], min_acc: 5, min_opp: 8, min_score: 40, deadlines: true }, P.get(s.user_id) || {});
     const fav = F.get(s.user_id) || new Set();
     let mine;
     if (MODE === 'deadlines') {
@@ -73,7 +114,7 @@ async function main() {
       mine = events.map(e => Object.assign({ followed: fav.has(e.a.id) }, e)).filter(e => matches(e, pr));
     }
     if (!mine.length) continue;
-    mine.sort((x, y) => (y.a.opportunite?.accessibilite ?? 0) - (x.a.opportunite?.accessibilite ?? 0));
+    mine.sort((x, y) => (y.a.synthese?.score_global ?? 0) - (x.a.synthese?.score_global ?? 0));
     const msg = message(mine);
     if (DRY) { console.log('[essai]', s.user_id, JSON.stringify(msg)); sent++; continue; }
     try { await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify(msg), { TTL: 86400 }); sent++; }

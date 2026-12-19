@@ -1,5 +1,5 @@
 // Service worker : hors ligne + notifications push.
-const V = 'aides-v1';
+const V = 'aides-v3';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'sync.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'vendor/marked.min.js', 'vendor/supabase.min.js'];
 
 self.addEventListener('install', e => {
@@ -27,7 +27,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data && e.data.text() }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'Veille aides publiques', {
+  e.waitUntil(self.registration.showNotification(d.title || "Business Aides de l'État", {
     body: d.body || 'Nouvelle information sur les aides que tu suis.',
     icon: 'icons/icon-192.png',
     badge: 'icons/icon-192.png',
