@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'diff ou deadlines'
+        description: 'diff, deadlines ou test (envoie le top 3 au groupe Telegram)'
         default: 'diff'
 permissions:
   contents: read

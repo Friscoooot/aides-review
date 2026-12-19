@@ -88,6 +88,11 @@ async function main() {
     events = diff(prev, cur);
   }
   console.log(`Mode ${MODE} : ${events.length} événement(s) dans la base.`);
+  if (MODE === 'test') {
+    const top = cur.filter(a => (a.synthese?.score_global || 0) > 0).sort((x, y) => y.synthese.score_global - x.synthese.score_global).slice(0, 3).map(a => ({ a, kind: 'new' }));
+    await telegram(top);
+    return;
+  }
   if (MODE === 'diff') {
     const team = events.filter(e => e.kind === 'new' || e.fields.some(f => f !== 'montant_resume')).filter(e => e.a.statut !== 'fermée' || e.kind === 'change');
     team.sort((x, y) => (y.a.synthese?.score_global || 0) - (x.a.synthese?.score_global || 0));
