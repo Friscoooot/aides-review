@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Veille aides publiques</title>
+<meta name="description" content="Les aides publiques aux entreprises, leurs montants, leurs conditions et comment en faire une activité. Mise à jour chaque matin.">
+<meta name="theme-color" content="#171513">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('aides:theme');if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <a class="brand" href="#/">Veille <b>aides</b></a>
+    <nav class="nav" id="nav">
+      <a href="#/" data-v="home">Accueil</a>
+      <a href="#/aides" data-v="aides">Toutes les aides</a>
+      <a href="#/suivi" data-v="suivi">Mon suivi</a>
+      <a href="#/nouveautes" data-v="nouveautes">Nouveautés</a>
+      <a href="#/alertes" data-v="alertes">Alertes</a>
+      <a href="#/guide" data-v="guide">Démarrer</a>
+    </nav>
+    <div class="me" id="me"></div>
+  </aside>
+  <main id="app" tabindex="-1"><p class="pad">Chargement…</p></main>
+</div>
+<nav class="tabs" id="tabs">
+  <a href="#/" data-v="home">Accueil</a>
+  <a href="#/aides" data-v="aides">Aides</a>
+  <a href="#/suivi" data-v="suivi">Suivi</a>
+  <a href="#/alertes" data-v="alertes">Alertes</a>
+  <a href="#/guide" data-v="guide">Démarrer</a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="config.js"></script>
+<script src="vendor/supabase.min.js"></script>
+<script src="vendor/marked.min.js"></script>
+<script src="sync.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

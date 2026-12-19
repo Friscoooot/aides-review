@@ -1,0 +1,11 @@
+import {diff,matches,message} from '../scripts/notify.mjs';
+import assert from 'node:assert';
+const a={id:'x',nom:'Aide X',montant_resume:'70 %',statut:'ouverte',thematique:'sante-securite',opportunite:{accessibilite:6,score:9}};
+const b={...a,id:'y',nom:'Aide Y',opportunite:{accessibilite:2,score:4},thematique:'export'};
+const ev=diff([a],[{...a,montant_resume:'85 %'},b]);
+assert.equal(ev.length,2);assert.equal(ev[0].kind,'change');assert.deepEqual(ev[0].fields,['montant_resume']);assert.equal(ev[1].kind,'new');
+const pr={notify:true,themes:[],min_acc:5,min_opp:8};
+assert.ok(matches(ev[0],pr));assert.ok(!matches(ev[1],pr));assert.ok(matches({...ev[1],followed:true},pr));
+assert.ok(!matches(ev[0],{...pr,themes:['export']}));assert.ok(!matches(ev[0],{...pr,notify:false}));
+const m=message([ev[0],ev[1]]);assert.ok(m.title.startsWith('Aide modifiée'));assert.ok(m.body.includes('+1 autre'));assert.ok(m.url.endsWith('#/nouveautes'));
+console.log('notify: tous les tests passent');

@@ -1,0 +1,37 @@
+import { chromium } from 'playwright-core';
+const B='http://localhost:8765/';
+const br=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+const errs=[];const ok=(c,m)=>{console.log((c?'OK  ':'ÉCHEC ')+m); if(!c) process.exitCode=1;};
+for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['mobile',{width:375,height:812},'light']]){
+ const ctx=await br.newContext({viewport:vp}); const p=await ctx.newPage();
+ p.on('pageerror',e=>errs.push(name+': '+e.message)); p.on('console',m=>{if(m.type()==='error')errs.push(name+' console: '+m.text())});
+ await p.addInitScript(t=>localStorage.setItem('aides:theme',JSON.stringify(t)),theme);
+ await p.goto(B); await p.waitForFunction(()=>window.__ready,null,{timeout:15000});
+ ok(await p.locator('h1').first().innerText().then(t=>/aides publiques/.test(t)),name+' accueil');
+ ok(await p.locator('.card').count()===6,name+' 6 cartes opportunités');
+ await p.screenshot({path:`/home/user/tests/${name}-accueil.png`,fullPage:false});
+ await p.goto(B+'#/aides'); await p.waitForSelector('#lr .row');
+ const n=await p.locator('#lr .row').count(); ok(n>=60,name+' liste '+n+' aides');
+ await p.fill('#q','apprenti'); await p.waitForTimeout(100); const m=await p.locator('#lr .row').count(); ok(m>0&&m<n,name+' recherche "apprenti" -> '+m);
+ await p.fill('#q','');
+ await p.screenshot({path:`/home/user/tests/${name}-liste.png`});
+ const first=await p.locator('#lr .row').first().getAttribute('href');
+ await p.goto(B+first); await p.waitForSelector('#seg');
+ await p.click('#seg button[data-s="prospection"]'); await p.check('#favori'); await p.fill('#note','Appeler 3 OF habilités');
+ await p.waitForTimeout(600);
+ const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('aides:suivi')));
+ const id=first.split('/').pop(); ok(saved[id]?.statut==='prospection'&&saved[id]?.favori&&saved[id]?.note.includes('OF'),name+' suivi enregistré');
+ await p.screenshot({path:`/home/user/tests/${name}-fiche.png`});
+ await p.goto(B+'#/suivi'); await p.waitForTimeout(200); ok(await p.locator('.board .mini').count()===1,name+' tableau de suivi');
+ await p.screenshot({path:`/home/user/tests/${name}-suivi.png`});
+ await p.goto(B+'#/aides'); await p.waitForSelector('#fav'); await p.check('#fav'); await p.waitForTimeout(100); ok(await p.locator('#lr .row').count()===1,name+' filtre aides suivies');
+ await p.uncheck('#fav');
+ await p.goto(B+'#/nouveautes'); await p.waitForTimeout(200); ok(await p.locator('.dead a').count()>10,name+' nouveautés');
+ await p.goto(B+'#/alertes'); await p.waitForTimeout(300); ok(await p.locator('h1').innerText().then(t=>/Alertes|Comptes/.test(t)),name+' alertes');
+ await p.goto(B+'#/guide'); await p.waitForSelector('.md h2',{timeout:8000}); ok(await p.locator('.md h2').count()>3,name+' guide');
+ await p.screenshot({path:`/home/user/tests/${name}-guide.png`});
+ const ow=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1); ok(!ow,name+' pas de défilement horizontal');
+ await ctx.close();
+}
+ok(errs.length===0,'aucune erreur JS'+(errs.length?': '+errs.join(' | '):''));
+await br.close();

@@ -1,0 +1,33 @@
+name: Notifications
+on:
+  push:
+    branches: [main]
+    paths: ['data/aides.json']
+  schedule:
+    - cron: '17 7 * * *'   # rappels de dates limites, chaque matin
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'diff ou deadlines'
+        default: 'diff'
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install --no-save web-push@3.6.7
+      - run: node scripts/notify.mjs
+        env:
+          MODE: ${{ github.event_name == 'schedule' && 'deadlines' || (github.event.inputs.mode || 'diff') }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          APP_URL: ${{ secrets.APP_URL }}
