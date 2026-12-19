@@ -53,50 +53,131 @@
   const dots = id => `<span class="dots">${team(id).map(({ n, r }) => `<i class="av ${r ? (VD[r.verdict] || ['', 'mid'])[1] : 'none'}" title="${esc(n)} : ${esc(r ? (VD[r.verdict]?.[0] || 'avis donné') : 'pas encore d\'avis')}">${esc(n[0])}</i>`).join('')}</span>`;
   const validees = () => D.filter(a => avisOf(a.id).some(r => r.verdict === 'valide')).length;
 
+  // ---------- Plan d'action étape par étape ----------
+  const short = (t, n) => { t = String(t || ''); return t.length > n ? t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : t; };
+  function plan(a) {
+    const s = syn(a), k = a.kit;
+    if (k) return [
+      { t: 'Choisis ton rôle', d: s.strategie },
+      { t: 'Signe un partenaire', d: k.partenaire?.qui, copy: k.partenaire?.message, cl: 'Copier le message au partenaire' },
+      { t: 'Fais ta liste de prospects', d: `Codes NAF : ${(k.cibles?.naf || []).slice(0, 4).map(x => x.split(' ')[0]).join(', ')}${(k.cibles?.naf || []).length > 4 ? '…' : ''} · ${k.cibles?.taille || ''}`, sub: (k.cibles?.ou_trouver || []).slice(0, 3) },
+      { t: 'Prépare tes e-mails', d: 'Objet : ' + (k.email?.objet || ''), copy: k.email ? `Objet : ${k.email.objet}\n\n${k.email.corps}\n\n--- Relance J+5 ---\n${k.relance || ''}` : '', cl: 'Copier l\'e-mail et la relance' },
+      { t: 'Automatise l\'envoi', d: 'Outils gratuits ou peu chers, 30 à 50 e-mails par jour.', sub: (k.automatisation || []).map(x => short(x, 120)) },
+      { t: 'Appelle les intéressés', d: 'Script en 5 répliques.', copy: (k.appel || []).join('\n'), cl: 'Copier le script d\'appel' },
+      { t: 'Encaisse', d: k.prix_conseille }
+    ];
+    const st = (s.etapes || []).map((e, i) => ({ t: 'Étape ' + (i + 1), d: e }));
+    if (s.strategie) st.unshift({ t: 'Choisis ton rôle', d: s.strategie });
+    if (s.gain_texte && !closed(a)) st.push({ t: 'Encaisse', d: s.gain_texte });
+    return st;
+  }
+  function prompt(a) {
+    const s = syn(a), src = (a.sources || []).find(x => /^https:\/\//.test(x.url || ''));
+    const steps = plan(a).map((p, i) => `${i + 1}. ${p.t} : ${short(p.d, 160)}`).join('\n');
+    return `Tu es mon copilote pour lancer un business grâce à une aide publique française. Travaille étape par étape : pour chaque étape, explique en 3 lignes maximum, prépare les livrables concrets (liste de prospects, textes, tableaux, automatisations), puis attends mon « OK » avant de passer à la suivante.
+
+Aide : ${a.nom} (${a.financeur}).
+Montant : ${short(a.montant_resume, 220)}
+${src ? 'Source officielle : ' + src.url + '\n' : ''}Mon rôle : ${s.strategie || ''}
+Objectif : premier client en ${s.delai_texte || 'quelques semaines'}, environ ${s.gain_texte || ''}.
+
+Plan :
+${steps}
+
+Lignes rouges : ${s.attention || ''} Jamais de commission en pourcentage de la subvention, jamais de devis gonflé ni de reste à charge offert, prospection uniquement B2B et conforme au RGPD.
+
+Commence par vérifier sur la source officielle que l'aide est toujours ouverte, puis lance l'étape 1.`;
+  }
+  const claudeUrl = a => 'https://claude.ai/new?q=' + encodeURIComponent(prompt(a));
+  const stepsDone = id => ls.get('steps:' + id, []);
+
   // ---------- Carte d'opportunité ----------
+  const stats = (a, big) => { const s = syn(a), cl = closed(a); return `<div class="stats${big ? ' big' : ''}">
+      <div class="st1 money"><b>${cl ? '—' : '≈ ' + eur(gMois(a))}</b><span>par mois</span></div>
+      <div class="st1"><b>${esc(short(s.temps_texte || '–', 26))}</b><span>par client</span></div>
+      <div class="st1"><b>${+s.automatisation || 0}<small>/10</small></b><span>automatisable</span></div>
+    </div>`; };
+  const badges = a => { const s = syn(a); return `${(s.habilitation || 0) >= 8 ? '<span class="bdg ok">Sans habilitation</span>' : (s.habilitation || 0) >= 5 ? '<span class="bdg">Habilitation légère</span>' : '<span class="bdg warn2">Partenaire habilité requis</span>'}${a.kit ? '<span class="bdg kit">Kit prêt</span>' : ''}`; };
   function opp(a, i) {
-    const s = syn(a), cl = closed(a);
+    const s = syn(a), cl = closed(a), p = plan(a);
     return `<article class="opp${cl ? ' cl' : ''}" style="--i:${Math.min(i, 12)}" data-id="${esc(a.id)}">
-      <div class="ot">${cl ? '<span class="rk">—</span>' : `<span class="rk">#${esc(s.rang)}</span>`}${ring(cl ? 0 : s.score_global)}
-        <div class="oh"><p class="tag">${esc(TH[a.thematique] || a.thematique)} · <span class="st ${stc(a.statut)}">${esc(a.statut)}</span>${S[a.id]?.favori ? ' · <span class="star">★ suivie</span>' : ''}</p><h3><a href="#/aide/${esc(a.id)}">${esc(a.nom)}</a></h3><p class="ac">${esc(s.accroche || a.role_reda || '')}</p></div>${dots(a.id)}</div>
-      <div class="kp">
-        <div class="k hot"><span>Gain estimé</span><b>${cl ? '—' : '≈ ' + eur(gMois(a)) + '<small>/mois</small>'}</b><em>${esc(s.gain_texte || '')}</em></div>
-        <div class="k"><span>Temps / client</span><b class="t">${esc(s.temps_texte || '–')}</b><em>1er euro : ${esc(s.delai_texte || '–')}</em></div>
-        <div class="k"><span>Automatisable</span><b>${+s.automatisation || 0}<small>/10</small></b>${bar(s.automatisation, 10)}</div>
-        <div class="k"><span>Habilitation</span><b>${habL(+s.habilitation || 0)}</b>${bar(s.habilitation, 10)}</div>
-      </div>
-      <button type="button" class="more" aria-expanded="false">Voir la stratégie <i aria-hidden="true"></i></button>
+      <div class="ot"><span class="rk">${cl ? '–' : esc(s.rang)}</span>
+        <div class="oh"><h3><a href="#/aide/${esc(a.id)}">${esc(a.nom)}</a></h3><p class="ac">${esc(s.accroche || '')}</p></div>${ring(cl ? 0 : s.score_global)}</div>
+      ${stats(a)}
+      <div class="obot"><div class="bdgs">${badges(a)}</div>${dots(a.id)}</div>
+      <button type="button" class="more" aria-expanded="false">Voir le plan en ${p.length} étapes <i aria-hidden="true"></i></button>
       <div class="exp"><div>
-        <p class="strat">${esc(s.strategie || '')}</p>
-        ${s.modeles?.length ? `<div class="mods">${s.modeles.map(m => `<div class="mod"><span class="mt ${esc(m.type)}">${esc(MT[m.type] || m.type)}</span><b>${esc(m.titre)}</b><p>${esc(m.comment)}</p><em>${esc(m.gain || '')}</em></div>`).join('')}</div>` : ''}
-        ${s.etapes?.length ? `<h4>Par où commencer</h4><ol class="steps">${s.etapes.map(e => `<li>${esc(e)}</li>`).join('')}</ol>` : ''}
-        ${s.automatisation_comment ? `<p class="note"><b>Ce qui s'automatise :</b> ${esc(s.automatisation_comment)}</p>` : ''}
-        ${s.attention ? `<p class="warn">${esc(s.attention)}</p>` : ''}
-        <a class="btn pri" href="#/aide/${esc(a.id)}">Fiche complète et avis</a>
+        <ol class="mini-steps">${p.map(x => `<li><span><b>${esc(x.t)}</b> ${esc(short(x.d, 110))}</span></li>`).join('')}</ol>
+        <div class="row-btn"><a class="btn pri" href="#/aide/${esc(a.id)}">Ouvrir le plan détaillé</a>${cl ? '' : `<a class="btn" href="${esc(claudeUrl(a))}" target="_blank" rel="noopener">Lancer avec Claude</a>`}</div>
       </div></div></article>`;
   }
   function bindOpps(root) {
-    root.addEventListener('click', e => { const b = e.target.closest('.more'); if (!b) return; const c = b.closest('.opp'), o = !c.classList.contains('open'); c.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.firstChild.textContent = o ? 'Masquer ' : 'Voir la stratégie '; });
+    root.addEventListener('click', e => { const b = e.target.closest('.more'); if (!b) return; const c = b.closest('.opp'), o = !c.classList.contains('open'); c.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.firstChild.textContent = o ? 'Masquer le plan ' : `Voir le plan en ${c.querySelectorAll('.mini-steps li').length} étapes `; });
   }
 
   // ---------- Vues ----------
   function vHome() {
     const L = D.filter(a => !closed(a)).sort(sortScore), top = L.slice(0, 10);
-    const sansHab = L.filter(a => (syn(a).habilitation || 0) >= 8).length;
-    const best = L.length ? Math.max(...L.map(gMois)) : 0;
-    const last = D.map(a => a.verifie_le || '').sort().pop();
-    return `<header class="band hero"><div class="wrap"><p class="kick">Business Aides de l'État</p><h1>Les business les plus rentables, automatisables et accessibles grâce aux aides publiques</h1>
-    <p class="lede">Classement de ${D.length} aides selon ce qu'elles peuvent te rapporter, le temps qu'elles demandent, ce qui s'automatise et l'habilitation nécessaire. Clique sur « Voir la stratégie » pour le détail. Base vérifiée le ${esc(fr(last))}.</p>
-    <div class="kpis">${[[L.length, 'opportunités classées', ''], [eur(best), 'par mois pour la meilleure', 'hot'], [sansHab, 'sans habilitation', ''], [validees(), 'validées par l\'équipe', '']].map(([n, l, c]) => `<div><b class="${c}">${n}</b><span>${l}</span></div>`).join('')}</div></div></header>
-    <section class="band" style="padding-top:0"><div class="wrap"><div class="h2row"><h2>Top 10 à lancer</h2><a href="#/aides">Voir tout le classement</a></div>
-    <p class="note">Score sur 100 : 35 % gain mensuel estimé, 30 % automatisation, 20 % absence d'habilitation, 15 % accessibilité. Les gains sont des estimations prudentes à vérifier sur le terrain.</p>
-    <div class="opps" id="opps">${top.map(opp).join('')}</div></div></section>
-    <section class="band dark"><div class="wrap"><h2>Comment on gagne de l'argent avec une aide</h2><div class="flow">
-      <div><b>1. L'aide existe</b><p>L'Assurance Maladie rembourse par exemple 70 % d'un équipement ou d'une formation de prévention.</p></div>
-      <div><b>2. L'entreprise ne le sait pas</b><p>Elle ignore l'aide ou le dossier à monter, et le prestataire n'a pas le temps de prospecter.</p></div>
-      <div><b>3. Tu fais le lien</b><p>Tu montes le dossier au forfait, ou tu apportes le client au prestataire contre un forfait.</p></div>
-      <div><b>4. Ligne rouge</b><p>Jamais de devis gonflé pour offrir le reste à charge, jamais de commission en pourcentage de la subvention.</p></div>
-    </div></div></section>`;
+    return `<header class="band hero"><div class="wrap"><h1>Les aides de l'État qui rapportent</h1>
+    <p class="lede">Les ${L.length} meilleures opportunités, classées par gain, automatisation et accessibilité.</p>
+    <div class="row-btn"><a class="btn pri big" href="#/decouvrir">Découvrir en glissant</a><a class="btn big" href="#/aides">Tout le classement</a></div>
+    <div class="kpis">${[[L.length, 'opportunités'], [eur(Math.max(0, ...L.map(gMois))), 'par mois, la meilleure'], [L.filter(a => (syn(a).habilitation || 0) >= 8).length, 'sans habilitation'], [validees(), 'validées par l\'équipe']].map(([n, l], i) => `<div><b class="${i === 1 ? 'money' : ''}">${n}</b><span>${l}</span></div>`).join('')}</div></div></header>
+    <section class="band" style="padding-top:0"><div class="wrap"><h2>Top 10</h2>
+    <div class="opps" id="opps">${top.map(opp).join('')}</div>
+    <p class="note" style="margin-top:14px">Score sur 100 : 35 % gain, 30 % automatisation, 20 % sans habilitation, 15 % accessibilité. Gains estimés, à vérifier sur le terrain.</p></div></section>`;
+  }
+
+  // ---------- Découvrir : glisser à droite / à gauche ----------
+  let SW = { hist: [] };
+  const queue = () => D.filter(a => !closed(a) && !A.some(r => r.aide_id === a.id && r.user_id === Sync.me && r.verdict)).sort(sortScore);
+  function swCard(a, cls) {
+    const s = syn(a), p = plan(a);
+    return `<article class="sw ${cls}" data-id="${esc(a.id)}"><span class="lab yes">Ça m'intéresse</span><span class="lab no">Pas pour moi</span>
+      <p class="tag">N° ${esc(s.rang)} · ${esc(TH[a.thematique] || a.thematique)}</p><h2>${esc(a.nom)}</h2><p class="ac">${esc(s.accroche || '')}</p>
+      ${stats(a, true)}<div class="bdgs">${badges(a)}</div>
+      <ol class="mini-steps">${p.slice(0, 4).map(x => `<li><span><b>${esc(x.t)}</b></span></li>`).join('')}</ol>
+      <a class="lnk" href="#/aide/${esc(a.id)}">Voir le plan complet →</a></article>`;
+  }
+  function vSwipe() {
+    const need = Sync.mode === 'cloud' && !Sync.user;
+    if (need) return vLogin('Connecte-toi pour trier les opportunités.');
+    const Q = queue();
+    if (Sync.mode === 'cloud' && !myName()) return `<section class="band"><div class="wrap narrow"><h1>Qui es-tu ?</h1><p class="lede">Ton prénom s'affiche sur tes choix pour l'équipe.</p><div class="row-btn">${TEAM.map(n => `<button class="btn big" data-n="${n}">${n}</button>`).join('')}</div></div></section>`;
+    return `<section class="band swb"><div class="wrap narrow"><h1>Découvrir</h1><p class="lede">Glisse à droite si ça t'intéresse, à gauche sinon. ${Q.length} restante${Q.length > 1 ? 's' : ''}.</p>
+      <div class="deck" id="deck">${Q.length ? Q.slice(0, 2).reverse().map((a, i, arr) => swCard(a, i === arr.length - 1 ? 'top' : 'next')).join('') : `<div class="done"><h2>Tu as tout vu</h2><p>Retrouve tes choix dans <a href="#/suivi">Mon suivi</a> ou dans le <a href="#/aides">classement</a>.</p></div>`}</div>
+      <div class="sw-btns"><button type="button" class="round no" id="swno" aria-label="Pas pour moi" ${Q.length ? '' : 'disabled'}>✕</button><button type="button" class="round undo" id="swun" aria-label="Annuler le dernier choix" ${SW.hist.length ? '' : 'disabled'}>↺</button><button type="button" class="round yes" id="swyes" aria-label="Ça m'intéresse" ${Q.length ? '' : 'disabled'}>♥</button></div>
+      <p class="note center">Raccourcis clavier : flèche gauche / flèche droite.</p></div></section>`;
+  }
+  function bindSwipe() {
+    document.querySelectorAll('[data-n]').forEach(b => b.onclick = async () => { P = Object.assign({}, P || Sync.DEF_PREFS, { nom: b.dataset.n }); await Sync.savePrefs(P); route(); });
+    const deck = $('deck'); if (!deck) return;
+    const top = deck.querySelector('.sw.top');
+    const decide = async (yes) => {
+      const c = deck.querySelector('.sw.top'); if (!c || c.dataset.busy) return; c.dataset.busy = 1;
+      const id = c.dataset.id; c.classList.add(yes ? 'out-r' : 'out-l');
+      const prev = A.find(r => r.aide_id === id && r.user_id === Sync.me) || null;
+      SW.hist.push({ id, prev, fav: S[id] ? Object.assign({}, S[id]) : null });
+      const r = { aide_id: id, user_id: Sync.me, nom: myName() || 'Moi', verdict: yes ? 'interesse' : 'non', interet: prev?.interet || (yes ? 4 : 0), commentaire: prev?.commentaire || '' };
+      A = A.filter(x => !(x.aide_id === id && x.user_id === Sync.me)).concat(r);
+      Sync.saveAvis(r);
+      if (yes) { S[id] = Object.assign({ aide_id: id, statut: 'a_etudier', note: '' }, S[id] || {}, { favori: true }); Sync.saveSuivi(S[id]); }
+      setTimeout(() => { const y = scrollY; route(); scrollTo(0, y); }, 280);
+    };
+    $('swyes').onclick = () => decide(true); $('swno').onclick = () => decide(false);
+    $('swun').onclick = async () => {
+      const h = SW.hist.pop(); if (!h) return;
+      A = A.filter(x => !(x.aide_id === h.id && x.user_id === Sync.me)); const r = h.prev || { aide_id: h.id, user_id: Sync.me, nom: myName(), verdict: '', interet: 0, commentaire: '' };
+      if (h.prev) A.push(h.prev); Sync.saveAvis(r);
+      if (h.fav) { S[h.id] = h.fav; Sync.saveSuivi(h.fav); } else if (S[h.id]) { S[h.id].favori = false; Sync.saveSuivi(S[h.id]); }
+      route();
+    };
+    document.onkeydown = e => { if (!location.hash.startsWith('#/decouvrir')) { document.onkeydown = null; return; } if (e.key === 'ArrowRight') decide(true); if (e.key === 'ArrowLeft') decide(false); };
+    if (!top) return;
+    let x0 = null, dx = 0;
+    top.addEventListener('pointerdown', e => { if (e.target.closest('a')) return; x0 = e.clientX; dx = 0; top.setPointerCapture(e.pointerId); top.classList.add('drag'); });
+    top.addEventListener('pointermove', e => { if (x0 == null) return; dx = e.clientX - x0; top.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`; top.style.setProperty('--yes', Math.max(0, Math.min(1, dx / 110))); top.style.setProperty('--no', Math.max(0, Math.min(1, -dx / 110))); });
+    const end = () => { if (x0 == null) return; x0 = null; top.classList.remove('drag'); if (Math.abs(dx) > 110) decide(dx > 0); else { top.style.transform = ''; top.style.setProperty('--yes', 0); top.style.setProperty('--no', 0); } };
+    top.addEventListener('pointerup', end); top.addEventListener('pointercancel', end);
   }
 
   function rows() {
@@ -116,7 +197,7 @@
   }
   function vAides() {
     const opts = Object.entries(TH).filter(([k]) => D.some(a => a.thematique === k)).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
-    return `<section class="band"><div class="wrap"><h1>Le classement complet</h1><p class="lede">Toutes les aides, de la plus intéressante à la moins intéressante pour toi. Change le tri pour voir d'abord ce qui rapporte le plus ou ce qui s'automatise le mieux.</p>
+    return `<section class="band"><div class="wrap"><h1>Classement</h1><p class="lede">De la plus intéressante à la moins intéressante. Change le tri selon ce qui compte pour toi.</p>
     <div class="bar"><label class="f" for="q">Rechercher<input id="q" type="search" placeholder="FIPU, apprentissage, CEE…"></label>
     <label class="f" for="srt">Trier par<select id="srt"><option value="score">Score global</option><option value="gain">Gain mensuel</option><option value="auto">Automatisation</option><option value="hab">Sans habilitation</option><option value="acc">Accessibilité</option><option value="date">Date limite</option><option value="nom">Nom</option></select></label>
     <label class="f" for="th">Thème<select id="th"><option value="">Tous</option>${opts}</select></label>
@@ -165,42 +246,37 @@
   function vFiche(a) {
     const o = a.opportunite || {}, p = a.prestataire_requis || {}, s = S[a.id] || { aide_id: a.id, statut: 'a_etudier', favori: false, note: '' }, y = syn(a), cl = closed(a);
     const dl = /^\d{4}-\d{2}-\d{2}/.test(a.date_limite || '') ? daysTo(a.date_limite.slice(0, 10)) : null;
-    const n = avisOf(a.id).length;
+    const n = avisOf(a.id).length, pl = plan(a), done = stepsDone(a.id);
     return `<div class="fiche"><div class="fm">
-    <header class="band"><a href="#/aides">← Classement</a><p class="tag" style="margin-top:12px">${esc(TH[a.thematique] || a.thematique)} · ${esc(a.financeur)} · <span class="st ${stc(a.statut)}">${esc(a.statut)}</span>${a.date_limite ? (dl != null ? ` · Date limite ${esc(fr(a.date_limite.slice(0, 10)))}${dl >= 0 ? ` (J-${dl})` : ''}` : ` · Échéance : ${esc(a.date_limite)}`) : ''}</p>
-    <h1>${esc(a.nom)}</h1><p class="big">${esc(y.accroche || a.montant_resume)}</p>
-    <div class="tiles">
-      <div class="tile sc0">${ring(cl ? 0 : y.score_global, true)}<span>${cl ? (a.statut === 'fermée' ? 'Aide fermée' : 'Pas de business rentable identifié') : 'Rang ' + esc(y.rang) + ' sur ' + D.length}</span></div>
-      <div class="tile hot"><span>Gain estimé</span><b>${cl ? '—' : '≈ ' + eur(gMois(a)) + '<small>/mois</small>'}</b><em>${esc(y.gain_texte || '')}${y.volume_mois ? ' · ' + esc(y.volume_mois) + ' clients/mois' : ''}</em></div>
-      <div class="tile"><span>Temps / client</span><b class="t">${esc(y.temps_texte || '–')}</b><em>Effort ${effL(y.effort)}</em></div>
-      <div class="tile"><span>Premier euro</span><b class="t">${esc(y.delai_texte || '–')}</b></div>
-      <div class="tile"><span>Automatisable</span><b>${+y.automatisation || 0}<small>/10</small></b>${bar(y.automatisation, 10)}</div>
-      <div class="tile"><span>Habilitation</span><b>${habL(+y.habilitation || 0)}</b>${bar(y.habilitation, 10)}</div>
-    </div>
-    <p class="mtop"><b>Montant de l'aide :</b> ${esc(a.montant_resume)}</p>
+    <header class="band"><a href="#/aides">← Classement</a>
+    <p class="tag" style="margin-top:12px">${cl ? '' : 'N° ' + esc(y.rang) + ' · '}${esc(TH[a.thematique] || a.thematique)} · <span class="st ${stc(a.statut)}">${esc(a.statut)}</span>${dl != null && dl >= 0 ? ` · Date limite dans ${dl} j` : ''}</p>
+    <h1>${esc(a.nom)}</h1><p class="big">${esc(y.accroche || '')}</p>
+    <div class="fhead">${ring(cl ? 0 : y.score_global, true)}${stats(a, true)}</div>
+    <div class="bdgs">${badges(a)}</div>
+    ${cl ? '' : `<div class="row-btn" style="margin-top:16px"><a class="btn pri big" id="claude" href="${esc(claudeUrl(a))}" target="_blank" rel="noopener">Lancer le projet avec Claude</a><button type="button" class="btn big" id="cprompt">Copier le prompt</button></div>`}
     </header>
-    <section class="band" style="padding-top:0"><h2>La stratégie</h2><p class="strat big2">${esc(y.strategie || o.strategie_type || '')}</p>
-      ${y.modeles?.length ? `<div class="mods">${y.modeles.map(m => `<div class="mod"><span class="mt ${esc(m.type)}">${esc(MT[m.type] || m.type)}</span><b>${esc(m.titre)}</b><p>${esc(m.comment)}</p><em>${esc(m.gain || '')}</em></div>`).join('')}</div>` : ''}
-      ${y.etapes?.length ? `<h3 style="margin-top:22px">Par où commencer</h3><ol class="steps">${y.etapes.map(e => `<li>${esc(e)}</li>`).join('')}</ol>` : ''}
-      ${y.automatisation_comment ? `<p class="note"><b>Ce qui s'automatise :</b> ${esc(y.automatisation_comment)}</p>` : ''}
+    <section class="band" style="padding-top:0"><h2>Le plan, étape par étape</h2><p class="note">Coche au fur et à mesure. ${done.length}/${pl.length} fait${done.length > 1 ? 'es' : 'e'}.</p>
+      <ol class="plan" id="plan">${pl.map((x, i) => `<li class="${done.includes(i) ? 'done' : ''}" style="--i:${i}"><label class="ck"><input type="checkbox" data-i="${i}" ${done.includes(i) ? 'checked' : ''}><span class="num">${i + 1}</span></label>
+        <div><b>${esc(x.t)}</b><p>${esc(x.d || '')}</p>${x.sub?.length ? `<ul>${x.sub.map(z => `<li>${esc(z)}</li>`).join('')}</ul>` : ''}${x.copy ? `<button type="button" class="btn sm cp" data-c="${i}">${esc(x.cl || 'Copier')}</button>` : ''}</div></li>`).join('')}</ol>
       ${y.attention ? `<p class="warn">${esc(y.attention)}</p>` : ''}
     </section>
-    <section class="band" style="padding-top:0"><h2>Les détails</h2>
-      ${a.nouveaute ? `<details class="acc"><summary>Ce qui a changé récemment</summary><div class="dl"><section><p>${esc(a.nouveaute)}</p></section></div></details>` : ''}
+    <section class="band" style="padding-top:0"><h2>Pour aller plus loin</h2>
+      ${y.modeles?.length ? `<details class="acc"><summary>Les ${y.modeles.length} façons de gagner de l'argent</summary><div class="dl1"><div class="mods">${y.modeles.map(m => `<div class="mod"><span class="mt ${esc(m.type)}">${esc(MT[m.type] || m.type)}</span><b>${esc(m.titre)}</b><p>${esc(m.comment)}</p><em>${esc(m.gain || '')}</em></div>`).join('')}</div>${y.automatisation_comment ? `<p class="note"><b>Ce qui s'automatise :</b> ${esc(y.automatisation_comment)}</p>` : ''}</div></details>` : ''}
       <details class="acc"><summary>Comment fonctionne l'aide</summary><div class="dl">
-        <section><h4>Qui peut en bénéficier</h4><p>${esc(a.beneficiaires)}</p><h4>Territoire</h4><p>${esc(a.territoire)}</p></section>
+        <section><h4>Montant</h4><p>${esc(a.montant_resume)}</p><h4>Qui peut en bénéficier</h4><p>${esc(a.beneficiaires)}</p><h4>Territoire</h4><p>${esc(a.territoire)}</p></section>
         <section><h4>Ce qui est financé</h4>${ul(a.depenses_eligibles)}${a.paliers?.length ? '<h4>Paliers</h4>' + ul(a.paliers) : ''}</section>
         <section><h4>Conditions à remplir</h4>${ul(a.conditions_cles)}</section>
-        <section><h4>Qui doit réaliser la prestation</h4><p>${p.oui ? esc(p.type) : 'Pas de prestataire obligatoire'}</p><h4>Démarche</h4><p>${esc(a.demarche)}</p></section>
+        <section><h4>Qui doit réaliser la prestation</h4><p>${p.oui ? esc(p.type) : 'Pas de prestataire obligatoire'}</p><h4>Démarche</h4><p>${esc(a.demarche)}</p>${a.date_limite ? `<h4>Échéance</h4><p>${esc(a.date_limite)}</p>` : ''}</section>
       </div></details>
-      <details class="acc"><summary>Analyse business détaillée</summary><div class="dl">
+      ${a.nouveaute ? `<details class="acc"><summary>Ce qui a changé récemment</summary><div class="dl1"><p>${esc(a.nouveaute)}</p></div></details>` : ''}
+      <details class="acc"><summary>Analyse détaillée</summary><div class="dl">
         <section><h4>Ton rôle</h4><p>${esc(a.role_reda || '—')}</p><h4>Pourquoi cette note</h4><p>${esc(o.pourquoi)}</p></section>
         <section><h4>Services à vendre</h4>${ul(o.services_a_vendre)}<h4>Modèle de revenu</h4><p>${esc(o.modele_revenu)}</p></section>
         <section><h4>Entreprises à prospecter</h4>${ul(o.cibles_a_prospecter)}<h4>Partenaires à trouver</h4>${ul(o.partenaires_a_trouver)}</section>
         <section><h4>Barrière d'entrée</h4><p>${esc(a.barriere_entree || '—')}</p><h4>Concurrence</h4><p>${esc(a.concurrence || '—')}</p><h4>Risque d'arrêt</h4><p>${esc(a.risque_arret || '—')}</p></section>
       </div></details>
       <details class="acc"><summary>Lignes rouges et sources officielles</summary><div class="dl">
-        <section class="warn"><h4>Lignes rouges</h4>${ul(a.risques_lignes_rouges)}</section>
+        <section><h4>Lignes rouges</h4>${ul(a.risques_lignes_rouges)}</section>
         <section><h4>Sources</h4><ul>${(a.sources || []).map(s => `<li>${link(s)}</li>`).join('')}</ul><p class="note">Confiance : ${esc(a.confiance)} · vérifiée le ${esc(fr(a.verifie_le))}</p>${a.historique?.length ? '<h4>Historique</h4>' + ul(a.historique.map(h => fr(h.date) + ' : ' + h.modif)) : ''}</section>
       </div></details>
     </section></div>
@@ -212,6 +288,10 @@
       <span class="note" id="saved">${Sync.mode === 'cloud' && !Sync.user ? 'Connecte-toi pour synchroniser ton suivi.' : ''}</span>
     </div></div></div>
     <button type="button" class="fab" id="fab">Avis de l'équipe${n ? ' (' + n + ')' : ''}</button>`;
+  }
+  async function copyText(t, okMsg) {
+    try { await navigator.clipboard.writeText(t); toast(okMsg || 'Copié'); }
+    catch (_) { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast(okMsg || 'Copié'); } catch (e) { toast('Copie impossible'); } ta.remove(); }
   }
   function bindFiche(a) {
     const cur = () => S[a.id] || { aide_id: a.id, statut: 'a_etudier', favori: false, note: '' };
@@ -225,6 +305,10 @@
     $('note').addEventListener('input', () => save({ note: $('note').value }));
     $('fab').onclick = () => $('avis').scrollIntoView({ behavior: 'smooth', block: 'start' });
     if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => $('fab') && $('fab').classList.toggle('hide', e.isIntersecting))).observe(document.querySelector('.fs'));
+    const pl = plan(a);
+    $('plan').addEventListener('change', e => { const c = e.target.closest('input[data-i]'); if (!c) return; const i = +c.dataset.i; let d = stepsDone(a.id).filter(x => x !== i); if (c.checked) d.push(i); ls.set('steps:' + a.id, d); c.closest('li').classList.toggle('done', c.checked); const nn = $('plan').previousElementSibling; if (nn) nn.textContent = `Coche au fur et à mesure. ${d.length}/${pl.length} fait${d.length > 1 ? 'es' : 'e'}.`; if (c.checked && d.length === pl.length) toast('Plan terminé, bravo !'); });
+    $('plan').addEventListener('click', e => { const b = e.target.closest('.cp'); if (b) copyText(pl[+b.dataset.c].copy, 'Copié : colle-le où tu veux'); });
+    if ($('cprompt')) $('cprompt').onclick = () => copyText(prompt(a), 'Prompt copié : colle-le dans Claude');
     bindAvis(a);
   }
 
@@ -312,7 +396,8 @@
     let title = 'Business Aides de l\'État';
     if (auth.state === 'set-password') { app.innerHTML = vSetPw(); bindSetPw(); }
     else if (v === 'aide') { const a = byId(decodeURIComponent(id || '')); app.innerHTML = a ? vFiche(a) : vHome(); if (a) { bindFiche(a); title = a.nom; } else bindOpps($('opps')); }
-    else if (v === 'aides') { app.innerHTML = vAides(); bindAides(); title = 'Toutes les aides'; }
+    else if (v === 'aides') { app.innerHTML = vAides(); bindAides(); title = 'Classement'; }
+    else if (v === 'decouvrir') { app.innerHTML = vSwipe(); bindSwipe(); bindLogin(); title = 'Découvrir'; }
     else if (v === 'suivi') { app.innerHTML = vSuivi(); bindLogin(); title = 'Mon suivi'; }
     else if (v === 'nouveautes') { app.innerHTML = vNouv(); title = 'Nouveautés'; }
     else if (v === 'alertes') { app.innerHTML = vAlertes(); bindAlertes(); bindLogin(); title = 'Alertes'; }

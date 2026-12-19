@@ -10,23 +10,25 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  p.on('pageerror',e=>errs.push(name+': '+e.message)); p.on('console',m=>{if(m.type()==='error'&&!/ERR_FAILED|net::/.test(m.text()))errs.push(name+' console: '+m.text())});
  await p.addInitScript(t=>localStorage.setItem('aides:theme',JSON.stringify(t)),theme);
  await p.goto(B); await p.waitForFunction(()=>window.__ready,null,{timeout:15000});
- ok(await p.locator('h1').first().innerText().then(t=>/business/i.test(t)),name+' accueil');
+ ok(await p.locator('h1').first().innerText().then(t=>/rapportent/i.test(t)),name+' accueil');
  ok(await p.locator('#opps .opp').count()===10,name+' top 10');
- ok(await p.locator('#opps .opp .rk').first().innerText()==='#1',name+' rang 1 en tête');
+ ok(await p.locator('#opps .opp .rk').first().innerText()==='1',name+' rang 1 en tête');
  await p.waitForTimeout(900); await p.screenshot({path:`/home/user/tests/${name}-accueil.png`});
  await p.click('#opps .opp >> nth=0 >> .more'); await p.waitForTimeout(500);
  const h=await p.locator('#opps .opp >> nth=0 >> .exp').evaluate(e=>e.getBoundingClientRect().height); ok(h>100,name+' dépliage stratégie ('+Math.round(h)+'px)');
  await p.screenshot({path:`/home/user/tests/${name}-deplie.png`});
  await p.goto(B+'#/aides'); await p.waitForSelector('#lr .opp');
- const n=await p.locator('#lr .opp').count(); ok(n===66,name+' classement '+n+' aides');
+ const n=await p.locator('#lr .opp').count(); ok(n===74,name+' classement '+n+' aides');
  await p.fill('#q','apprenti'); await p.waitForTimeout(150); const m=await p.locator('#lr .opp').count(); ok(m>0&&m<n,name+' recherche "apprenti" -> '+m);
  await p.fill('#q','');
  await p.selectOption('#srt','auto'); await p.waitForTimeout(150);
- const autos=await p.locator('#lr .opp:not(.cl) .k:nth-child(3) b').allInnerTexts(); const v=autos.map(t=>parseInt(t)); ok(v.every((x,i)=>i===0||v[i-1]>=x),name+' tri automatisation');
+ const autos=await p.locator('#lr .opp:not(.cl) .st1:nth-child(3) b').allInnerTexts(); const v=autos.map(t=>parseInt(t)); ok(v.every((x,i)=>i===0||v[i-1]>=x),name+' tri automatisation');
  await p.selectOption('#srt','score');
  const first=await p.locator('#lr .opp h3 a').first().getAttribute('href');
  await p.goto(B+first); await p.waitForSelector('#seg');
- ok(await p.locator('.tile').count()===6,name+' 6 tuiles de synthèse');
+ ok(await p.locator('#plan > li').count()>=5,name+' plan étape par étape ('+await p.locator('#plan > li').count()+')');
+ ok((await p.locator('#claude').getAttribute('href')).startsWith('https://claude.ai/new?q='),name+' bouton Lancer avec Claude');
+ await p.check('#plan input[data-i="0"]'); ok(await p.locator('#plan > li.done').count()===1,name+' étape cochée');
  ok(await p.locator('details.acc').count()>=3,name+' sections de détails');
  await p.click('details.acc >> nth=0 >> summary'); ok(await p.locator('details.acc >> nth=0').evaluate(d=>d.open),name+' détails dépliables');
  await p.click('#seg button[data-s="prospection"]'); await p.check('#favori'); await p.fill('#note','Appeler 3 OF habilités');
@@ -40,14 +42,25 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  ok(await p.locator('#avis .stars').first().innerText().then(t=>t.startsWith('★★★★')),name+' intérêt 4/5 affiché');
  const fabv=await p.locator('#fab').isVisible(); ok(name==='desktop'?!fabv:fabv,name+' bouton avis flottant '+(fabv?'visible':'masqué'));
  await p.screenshot({path:`/home/user/tests/${name}-fiche.png`,fullPage:name==='desktop'});
+ // Découvrir
+ await p.goto(B+'#/decouvrir'); await p.waitForSelector('#deck .sw.top');
+ const first2=await p.locator('#deck .sw.top').getAttribute('data-id');
+ await p.screenshot({path:`/home/user/tests/${name}-decouvrir.png`});
+ await p.click('#swyes'); await p.waitForTimeout(700);
+ const av=await p.evaluate(()=>JSON.parse(localStorage.getItem('aides:avis')||'[]')); ok(av.some(r=>r.aide_id===first2&&r.verdict==='interesse'),name+' glisser à droite = intéressé');
+ const sv=await p.evaluate(()=>JSON.parse(localStorage.getItem('aides:suivi'))); ok(sv[first2]?.favori===true,name+' ajouté au suivi');
+ const second=await p.locator('#deck .sw.top').getAttribute('data-id'); ok(second!==first2,name+' carte suivante');
+ await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(700);
+ const av2=await p.evaluate(()=>JSON.parse(localStorage.getItem('aides:avis')||'[]')); ok(av2.some(r=>r.aide_id===second&&r.verdict==='non'),name+' flèche gauche = pas pour moi');
+ await p.click('#swun'); await p.waitForTimeout(300); ok(await p.locator('#deck .sw.top').getAttribute('data-id')===second,name+' annuler');
  await p.goto(B+'#/aides'); await p.waitForSelector('#val'); await p.check('#val'); await p.waitForTimeout(150); ok(await p.locator('#lr .opp').count()===1,name+' filtre validées par l\'équipe');
  await p.uncheck('#val');
  await p.goto(B+'#/'); await p.waitForSelector('#opps'); ok(await p.locator('.kpis b').nth(3).innerText()==='1',name+' compteur validées');
- await p.goto(B+'#/suivi'); await p.waitForTimeout(200); ok(await p.locator('.board .mini').count()===1,name+' tableau de suivi');
+ await p.goto(B+'#/suivi'); await p.waitForTimeout(200); ok(await p.locator('.board .mini').count()===2,name+' tableau de suivi');
  await p.goto(B+'#/nouveautes'); await p.waitForTimeout(200); ok(await p.locator('.dead a').count()>10,name+' nouveautés');
  await p.goto(B+'#/alertes'); await p.waitForTimeout(300); ok(await p.locator('h1').innerText().then(t=>/Alertes|Comptes/.test(t)),name+' alertes');
  await p.goto(B+'#/guide'); await p.waitForSelector('.md h2',{timeout:8000}); ok(await p.locator('.md h2').count()>3,name+' guide');
- for (const r of ['#/','#/aides',first]) { await p.goto(B+r); await p.waitForTimeout(400); const ow=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1); ok(!ow,name+' pas de défilement horizontal '+r); }
+ for (const r of ['#/','#/aides','#/decouvrir',first]) { await p.goto(B+r); await p.waitForTimeout(400); const ow=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1); ok(!ow,name+' pas de défilement horizontal '+r); }
  await ctx.close();
 }
 ok(errs.length===0,'aucune erreur JS'+(errs.length?': '+errs.join(' | '):''));

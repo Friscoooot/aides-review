@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Business Aides de l'État</title>
 <meta name="description" content="Les business les plus rentables, automatisables et accessibles grâce aux aides publiques. Mise à jour chaque matin.">
-<meta name="theme-color" content="#171513">
+<meta name="theme-color" content="#1f2a37">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>try{const t=localStorage.getItem('aides:theme');if(t)document.documentElement.dataset.theme=JSON.parse(t)}catch(e){}</script>
 </head>
@@ -20,7 +20,8 @@
     <a class="brand" href="#/">Business <b>Aides de l'État</b><small>Les aides publiques qui rapportent</small></a>
     <nav class="nav" id="nav">
       <a href="#/" data-v="home">Top 10</a>
-      <a href="#/aides" data-v="aides">Classement complet</a>
+      <a href="#/decouvrir" data-v="decouvrir">Découvrir</a>
+      <a href="#/aides" data-v="aides">Classement</a>
       <a href="#/suivi" data-v="suivi">Mon suivi</a>
       <a href="#/nouveautes" data-v="nouveautes">Nouveautés</a>
       <a href="#/alertes" data-v="alertes">Alertes</a>
@@ -32,10 +33,10 @@
 </div>
 <nav class="tabs" id="tabs">
   <a href="#/" data-v="home">Top 10</a>
+  <a href="#/decouvrir" data-v="decouvrir">Découvrir</a>
   <a href="#/aides" data-v="aides">Classement</a>
   <a href="#/suivi" data-v="suivi">Suivi</a>
   <a href="#/alertes" data-v="alertes">Alertes</a>
-  <a href="#/guide" data-v="guide">Démarrer</a>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="config.js"></script>
