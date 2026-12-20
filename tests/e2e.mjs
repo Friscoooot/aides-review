@@ -9,7 +9,7 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  await p.route('https://fonts.googleapis.com/**',r=>r.abort()); await p.route('https://fonts.gstatic.com/**',r=>r.abort());
  p.on('pageerror',e=>errs.push(name+': '+e.message)); p.on('console',m=>{if(m.type()==='error'&&!/ERR_FAILED|net::/.test(m.text()))errs.push(name+' console: '+m.text())});
  await p.addInitScript(t=>localStorage.setItem('aides:theme',JSON.stringify(t)),theme);
- await p.goto(B); await p.waitForFunction(()=>window.__ready,null,{timeout:15000});
+ await p.goto(B); await p.waitForSelector('#opps .opp',{timeout:15000}); ok(await p.evaluate(()=>window.__ready===true),name+' app prête');
  ok(await p.locator('h1').first().innerText().then(t=>/rapportent/i.test(t)),name+' accueil');
  ok(await p.locator('#opps .opp').count()===10,name+' top 10');
  ok(await p.locator('#opps .opp .rk').first().innerText()==='1',name+' rang 1 en tête');
@@ -40,7 +40,9 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  await p.click('#sav'); await p.waitForTimeout(400);
  ok(await p.locator('#avis .vd.ok').count()===1,name+' avis « Validé » affiché');
  ok(await p.locator('#avis .stars').first().innerText().then(t=>t.startsWith('★★★★')),name+' intérêt 4/5 affiché');
- const fabv=await p.locator('#fab').isVisible(); ok(name==='desktop'?!fabv:fabv,name+' bouton avis flottant '+(fabv?'visible':'masqué'));
+ const fabv=await p.locator('#fab').evaluate(e=>getComputedStyle(e).display!=='none'); ok(name==='desktop'?!fabv:fabv,name+' bouton avis flottant '+(fabv?'présent':'absent'));
+ if(name!=='desktop'){ await p.evaluate(()=>scrollTo(0,0)); await p.waitForTimeout(400); ok(!(await p.locator('#fab').isVisible()),name+' bouton avis caché en haut de fiche');
+  await p.locator('#plan > li').nth(2).scrollIntoViewIfNeeded(); await p.waitForTimeout(400); ok(await p.locator('#fab').isVisible(),name+' bouton avis visible dans le plan'); }
  await p.screenshot({path:`/home/user/tests/${name}-fiche.png`,fullPage:name==='desktop'});
  // Découvrir
  await p.goto(B+'#/decouvrir'); await p.waitForSelector('#deck .sw.top');
@@ -53,12 +55,14 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(700);
  const av2=await p.evaluate(()=>JSON.parse(localStorage.getItem('aides:avis')||'[]')); ok(av2.some(r=>r.aide_id===second&&r.verdict==='non'),name+' flèche gauche = pas pour moi');
  await p.click('#swun'); await p.waitForTimeout(300); ok(await p.locator('#deck .sw.top').getAttribute('data-id')===second,name+' annuler');
- await p.goto(B+'#/aides'); await p.waitForSelector('#val'); await p.check('#val'); await p.waitForTimeout(150); ok(await p.locator('#lr .opp').count()===1,name+' filtre validées par l\'équipe');
+ await p.goto(B+'#/aides'); await p.waitForSelector('#val',{state:'attached'}); await p.evaluate(()=>{const d=document.getElementById('filt'); if(d) d.open=true;}); await p.check('#val'); await p.waitForTimeout(150); ok(await p.locator('#lr .opp').count()===1,name+' filtre validées par l\'équipe');
  await p.uncheck('#val');
  await p.goto(B+'#/'); await p.waitForSelector('#opps'); ok(await p.locator('.kpis b').nth(3).innerText()==='1',name+' compteur validées');
  await p.goto(B+'#/suivi'); await p.waitForTimeout(200); ok(await p.locator('.board .mini').count()===2,name+' tableau de suivi');
  await p.goto(B+'#/nouveautes'); await p.waitForTimeout(200); ok(await p.locator('.dead a').count()>10,name+' nouveautés');
  await p.goto(B+'#/alertes'); await p.waitForTimeout(300); ok(await p.locator('h1').innerText().then(t=>/Alertes|Comptes/.test(t)),name+' alertes');
+ await p.goto(B+'#/plus'); await p.waitForTimeout(200); ok(await p.locator('.plus a').count()===3,name+' page Plus');
+ if(name==='mobile'){ ok(await p.locator('#tabs a[data-v="plus"]').isVisible(),name+' onglet Plus visible'); }
  await p.goto(B+'#/guide'); await p.waitForSelector('.md h2',{timeout:8000}); ok(await p.locator('.md h2').count()>3,name+' guide');
  for (const r of ['#/','#/aides','#/decouvrir',first]) { await p.goto(B+r); await p.waitForTimeout(400); const ow=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1); ok(!ow,name+' pas de défilement horizontal '+r); }
  await ctx.close();

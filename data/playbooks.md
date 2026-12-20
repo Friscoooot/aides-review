@@ -1,6 +1,4 @@
-# Playbooks business : 4 façons de démarrer en gagnant de l'argent légalement avec les aides publiques
-
-*Rédigé le 19 décembre 2026 pour Reda. Sources internes : `data/aides.json` (65 aides au moment de la critique n°2, 66 depuis l'ajout de l'aide carburant BTP) et `data/critique-1-business.md` (sections 3 et 4). Version corrigée le 19/12/2026 d'après `data/critique-2.md` (section B) ; l'ancienne version est dans `playbooks-business-v1.md`. Les montants d'aides viennent de la base. Les commissions et les prix sont des ordres de grandeur de marché, pas des chiffres officiels : il faut les valider en parlant à de vrais prestataires.*
+# Les 4 façons de gagner de l'argent avec les aides publiques
 
 ---
 

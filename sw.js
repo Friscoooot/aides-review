@@ -1,6 +1,6 @@
 // Service worker : hors ligne + notifications push.
-const V = 'aides-v10';
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'sync.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'vendor/marked.min.js', 'vendor/supabase.min.js'];
+const V = 'aides-v11';
+const SHELL = ['./', 'index.html', 'theme.js', 'style.css', 'app.js', 'sync.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'vendor/marked.min.js', 'vendor/supabase.min.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));

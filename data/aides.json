@@ -189,7 +189,7 @@
    "automatisation_comment": "Tu peux automatiser la recherche d'entreprises par NAF (code d'activité) où l'on porte des charges, les e-mails, le formulaire et le dossier net-entreprises à partir d'un modèle. La formation ou le diagnostic est fait par le partenaire.",
    "habilitation": 9,
    "volume_mois": 8,
-   "score_global": 72,
+   "score_global": 66,
    "rang": 1,
    "en_clair": "Le FIPU (fonds de l'Assurance maladie contre l'usure au travail) aide les entreprises à prévenir les TMS (douleurs aux muscles et articulations dues au travail). Il paie 70 % des dépenses hors taxes, ou 85 % si le métier de l'entreprise a signé un accord étendu. L'aide va de 500 € minimum à 25 000 € par type d'achat, et jusqu'à 75 000 € au total sur 2024-2027 pour les moins de 200 salariés (25 000 € pour 200 salariés et plus). Elle paie un diagnostic, des formations ou du matériel.",
    "glossaire": [
@@ -491,7 +491,7 @@
    "automatisation_comment": "Tu peux automatiser la campagne vers les garages, le formulaire et le dossier à partir d'un modèle. Les armoires et fontaines sont livrées par le vendeur.",
    "habilitation": 9,
    "volume_mois": 10,
-   "score_global": 67,
+   "score_global": 65,
    "rang": 2,
    "en_clair": "L'Assurance maladie aide les entreprises de 1 à 49 salariés dont le personnel touche des produits chimiques dangereux. Elle paie 70 % hors taxes du matériel de protection et de ses contrôles (contre 50 % avant 2026). L'aide va de 500 € minimum à 25 000 € maximum.",
    "glossaire": [
@@ -757,8 +757,8 @@
    "automatisation_comment": "Tu peux automatiser la recherche d'entreprises dans SIRENE, les e-mails et le dossier à partir d'un modèle. La mission est faite par le consultant.",
    "habilitation": 9,
    "volume_mois": 5,
-   "score_global": 64,
-   "rang": 3,
+   "score_global": 58,
+   "rang": 10,
    "en_clair": "La Région Hauts-de-France paie 50 % hors taxes d'une mission de conseil faite par un consultant référencé Rev3 (programme régional pour la transition écologique). Elle concerne les PME (moins de 250 salariés) de la région, par exemple pour un bilan carbone, l'énergie ou le numérique. L'aide va jusqu'à 10 000 € par mission, avec 2 missions par an sur des sujets différents.",
    "glossaire": [
     {
@@ -980,8 +980,8 @@
    "automatisation_comment": "Tu peux automatiser la recherche dans SIRENE par NAF (code d'activité) et par région, les e-mails et le modèle de proposition. La mission est faite par le consultant.",
    "habilitation": 9,
    "volume_mois": 3,
-   "score_global": 64,
-   "rang": 4,
+   "score_global": 58,
+   "rang": 11,
    "en_clair": "La Région Normandie, via l'AD Normandie (son agence de développement économique), paie jusqu'à 50 % hors taxes d'une mission de conseil faite par un expert extérieur. Elle vise les PME (entreprise de moins de 250 salariés) normandes qui vendent surtout à d'autres entreprises, en priorité l'industrie. Le prix pris en compte est limité à 1 000 € hors taxes par jour, avec une aide maximale de 15 000 € par demande et 25 000 € par entreprise sur 3 ans.",
    "glossaire": [
     {
@@ -1211,8 +1211,8 @@
    "automatisation_comment": "Tu peux automatiser les e-mails et messages LinkedIn aux PME, le formulaire qui vérifie si elles ont droit à l'aide et l'envoi au consultant. Seul l'appel pour vérifier le besoin reste à faire à la main.",
    "habilitation": 9,
    "volume_mois": 6,
-   "score_global": 63,
-   "rang": 5,
+   "score_global": 59,
+   "rang": 9,
    "en_clair": "Le Diagnostic Data IA fait partie du plan « Osez l'IA » de l'État, géré par Bpifrance (la banque publique des entreprises). Un consultant agréé passe 8 jours dans une entreprise de 10 à 2 000 salariés pour voir comment elle peut utiliser l'intelligence artificielle. La mission coûte 10 000 € hors taxes : l'État en paie 40 % (4 000 €) et l'entreprise paie 6 000 € hors taxes.",
    "glossaire": [
     {
@@ -1499,8 +1499,8 @@
    "automatisation_comment": "Tu peux automatiser la recherche de restaurants et d'entrepôts, les e-mails et le dossier à partir d'un modèle. Le matériel est fourni par le vendeur.",
    "habilitation": 9,
    "volume_mois": 10,
-   "score_global": 63,
-   "rang": 6,
+   "score_global": 62,
+   "rang": 3,
    "en_clair": "L'Assurance maladie aide les entreprises de 1 à 49 salariés à éviter les chutes au travail, de plain-pied (glissades) ou de hauteur. Elle paie 50 % hors taxes du matériel : sols antidérapants, escabeaux et plateformes sécurisés. L'aide va de 500 € minimum (soit 1 000 € hors taxes d'achat) à 25 000 € hors taxes maximum.",
    "glossaire": [
     {
@@ -1791,8 +1791,8 @@
    "automatisation_comment": "Tu peux automatiser les e-mails aux artisans du bâtiment, le formulaire et le dossier à partir d'un modèle. Le matériel et la formation sont fournis par le vendeur.",
    "habilitation": 9,
    "volume_mois": 10,
-   "score_global": 63,
-   "rang": 7,
+   "score_global": 62,
+   "rang": 4,
    "en_clair": "L'aide TOP BTP de l'Assurance maladie aide les artisans du bâtiment de 1 à 49 salariés à travailler en sécurité. Elle paie 50 % hors taxes du matériel, comme les échafaudages, et 70 % hors taxes des formations. L'aide va de 500 € minimum à 25 000 € maximum. Les constructeurs de maisons individuelles y ont aussi droit.",
    "glossaire": [
     {
@@ -2058,7 +2058,7 @@
    "automatisation_comment": "Tout peut être automatisé : vente du kit numérique en ligne, e-mails et commissions de la plateforme partenaire.",
    "habilitation": 9,
    "volume_mois": 10,
-   "score_global": 62,
+   "score_global": 60,
    "rang": 8,
    "en_clair": "Le forfait mobilités durables (FMD) permet à un employeur de payer à ses salariés leurs trajets maison-travail à vélo, en covoiturage ou en trottinette partagée, par exemple. Jusqu'à 600 € par salarié et par an, cette somme n'a ni cotisations sociales (Urssaf) ni impôt sur le revenu. C'est 900 € si l'employeur paie aussi l'abonnement de transport public, et 1 000 € pour les sommes versées du 1er octobre au 31 décembre 2026.",
    "glossaire": [
@@ -2266,8 +2266,8 @@
    "automatisation_comment": "Tu peux automatiser les e-mails aux PME. Le diagnostic et l'installation sont faits par des partenaires.",
    "habilitation": 10,
    "volume_mois": 4,
-   "score_global": 62,
-   "rang": 9,
+   "score_global": 61,
+   "rang": 5,
    "en_clair": "La Région Sud (Provence-Alpes-Côte d'Azur) paie à 100 % une mission de conseil sur l'intelligence artificielle pour ses PME (entreprise de moins de 250 salariés). L'entreprise doit exister depuis plus d'un an, avoir au moins 2 salariés et être installée dans la région. L'aide est donnée une seule fois par établissement (SIRET).",
    "glossaire": [
     {
@@ -2503,8 +2503,8 @@
    "automatisation_comment": "Tu peux automatiser les e-mails aux entreprises exposées, le formulaire et les dossiers OPCO et Assurance maladie à partir de modèles. La formation est faite par l'organisme partenaire.",
    "habilitation": 9,
    "volume_mois": 8,
-   "score_global": 62,
-   "rang": 10,
+   "score_global": 61,
+   "rang": 6,
    "en_clair": "L'Assurance maladie aide les entreprises de 1 à 49 salariés à former leur personnel à la sécurité. L'OPCO (organisme qui finance la formation selon le métier) paie d'abord une partie, puis l'Assurance maladie paie 70 % du reste. Les dépenses sont limitées à 25 000 € hors taxes sur 2023-2028, donc l'aide va de 500 € à environ 17 500 € sur cette période.",
    "glossaire": [
     {
@@ -2793,8 +2793,8 @@
    "automatisation_comment": "Tu peux automatiser la recherche d'ateliers et le dossier à partir d'un modèle. La visite technique et la pose sont faites par l'installateur.",
    "habilitation": 9,
    "volume_mois": 6,
-   "score_global": 60,
-   "rang": 11,
+   "score_global": 56,
+   "rang": 12,
    "en_clair": "L'Assurance maladie aide les entreprises de 1 à 49 salariés à aspirer les fumées et poussières dangereuses : soudure, diesel, peinture, bois, farine. Elle paie 70 % hors taxes du système d'aspiration et de son contrôle. L'aide va de 500 € minimum à 25 000 € maximum par demande. Elle vise par exemple les métalleries, garages, menuiseries, boulangeries et laboratoires dentaires.",
    "glossaire": [
     {
@@ -3059,8 +3059,8 @@
    "automatisation_comment": "Tu peux automatiser la recherche de commerces par commune dans SIRENE, les e-mails et le dossier à partir d'un modèle.",
    "habilitation": 10,
    "volume_mois": 5,
-   "score_global": 59,
-   "rang": 12,
+   "score_global": 61,
+   "rang": 7,
    "en_clair": "Le Pass Commerce et Artisanat aide les petits commerces et artisans de Bretagne qui vendent surtout à des particuliers. La Région et l'intercommunalité paient ensemble 30 % des dépenses (site web, vitrine, travaux), limitées à 25 000 € hors taxes, soit 7 500 € d'aide au maximum. Il faut 7 salariés en CDI (contrat sans date de fin) à temps plein au plus (sans compter le patron) et un chiffre d'affaires de 1 million d'euros hors taxes au plus.",
    "glossaire": [
     {
@@ -3279,8 +3279,8 @@
    "automatisation_comment": "Tu peux automatiser la recherche dans SIRENE et les e-mails. La mission est entièrement faite par l'expert.",
    "habilitation": 9,
    "volume_mois": 4,
-   "score_global": 59,
-   "rang": 13,
+   "score_global": 55,
+   "rang": 14,
    "en_clair": "La Région Grand Est aide les entreprises de production, de logistique ou du bâtiment à découvrir l'intelligence artificielle et l'usage de leurs données. Elle paie 100 % hors taxes de la phase de découverte et 50 % hors taxes des phases de préparation du projet, jusqu'à 10 000 € par module. La mission doit être faite par un prestataire choisi par la Région.",
    "glossaire": [
     {
@@ -3505,8 +3505,8 @@
    "automatisation_comment": "Tu peux automatiser la recherche des métiers AKTO et Atlas et les e-mails. L'organisme de formation monte le dossier FSE+. La vérification du besoin reste à faire à la main.",
    "habilitation": 9,
    "volume_mois": 4,
-   "score_global": 58,
-   "rang": 14,
+   "score_global": 56,
+   "rang": 13,
    "en_clair": "Le FSE+ (Fonds social européen) paie, via les OPCO (organismes qui financent la formation selon le métier), jusqu'à 50 % des formations de salariés en 2026-2027. Chez l'OPCO AKTO, il paie les cours jusqu'à 50 € hors taxes de l'heure par stagiaire, plus 12 € de l'heure par stagiaire pour le salaire. Le reste est payé par un versement volontaire de l'entreprise ou par les fonds du métier. Toutes les entreprises y ont droit, si elles ne sont pas en difficulté.",
    "glossaire": [
     {
@@ -3793,7 +3793,7 @@
    "automatisation_comment": "Tu peux automatiser les e-mails aux PME, le formulaire qui vérifie leur droit à l'aide et l'envoi à l'expert. Le rendez-vous de signature reste à faire à la main.",
    "habilitation": 9,
    "volume_mois": 5,
-   "score_global": 57,
+   "score_global": 54,
    "rang": 15,
    "en_clair": "Le Diag Décarbon'Action aide une entreprise à mesurer et réduire ses émissions de gaz à effet de serre. Il est financé par Bpifrance (banque publique des entreprises), l'ADEME (agence de l'environnement) et le programme PACTE Entreprises. La mission coûte 10 000 € hors taxes : l'aide paie 40 % (4 000 €) et l'entreprise paie 6 000 € hors taxes. Il vise les entreprises de moins de 500 salariés (250 en outre-mer).",
    "glossaire": [
@@ -4056,7 +4056,7 @@
    "automatisation_comment": "Tu peux automatiser les e-mails aux start-up et PME, le formulaire et l'envoi vers le bon expert. La signature reste à faire à la main.",
    "habilitation": 9,
    "volume_mois": 4,
-   "score_global": 56,
+   "score_global": 54,
    "rang": 16,
    "en_clair": "Bpifrance (banque publique des entreprises) aide les start-up, PME (entreprise de moins de 250 salariés) et ETI à se faire conseiller sur leurs projets innovants : brevets, design, Europe, industrialisation. Elle paie 50 % de la mission faite par un expert agréé, ou 80 % pour l'Amorçage industriel. Les devis vont de 3 000 € à 25 000 € hors taxes, et l'aide peut monter à 139 000 € pour le Diag Dispositif médical.",
    "glossaire": [
@@ -4348,8 +4348,8 @@
    "automatisation_comment": "Tu peux automatiser les e-mails aux PME de 50 à 199 salariés et le dossier à partir d'un modèle. La formation du préventeur est faite par un partenaire.",
    "habilitation": 9,
    "volume_mois": 5,
-   "score_global": 55,
-   "rang": 17,
+   "score_global": 52,
+   "rang": 19,
    "en_clair": "Le FIPU (fonds de l'Assurance maladie contre l'usure au travail) donne une somme fixe à une entreprise qui emploie un salarié uniquement chargé de prévenir les TMS (douleurs aux muscles et articulations dues au travail). Le montant est de 8 235 €, ou 10 000 € si le métier de l'entreprise a signé un accord étendu (accord valable pour toute la profession) sur ces risques. Toutes les tailles d'entreprise y ont droit, une seule fois sur 2024-2027, et cette somme compte dans le plafond total des aides FIPU.",
    "glossaire": [
     {
@@ -4632,8 +4632,8 @@
    "automatisation_comment": "Tu peux automatiser le repérage des lancements de produits et les e-mails. Le dossier CII est fait par le cabinet.",
    "habilitation": 8,
    "volume_mois": 4,
-   "score_global": 54,
-   "rang": 18,
+   "score_global": 49,
+   "rang": 21,
    "en_clair": "Le CII (crédit d'impôt innovation) baisse l'impôt des PME (entreprise de moins de 250 salariés) qui créent des prototypes ou des installations test de nouveaux produits. L'État rend 20 % des dépenses d'innovation (30 % avant 2025). Les dépenses comptent jusqu'à 400 000 € par an, soit 80 000 € de crédit d'impôt au maximum par an.",
    "glossaire": [
     {
@@ -4905,8 +4905,8 @@
    "automatisation_comment": "Tu peux réutiliser des modèles de dossier. Mais chaque dossier PM'up demande 4 à 8 jours de rédaction sur mesure.",
    "habilitation": 9,
    "volume_mois": 2,
-   "score_global": 53,
-   "rang": 19,
+   "score_global": 49,
+   "rang": 22,
    "en_clair": "PM'up est une aide de la Région Île-de-France pour les PME (entreprise de moins de 250 salariés) de 5 à 250 salariés qui investissent dans un projet écologique ou de production en France. Elle paie jusqu'à 50 % des dépenses, avec un maximum de 250 000 €. Le maximum passe à 375 000 € dans une zone de reconquête économique (zone que la Région veut relancer) ou pour un projet très bon pour l'écologie. Beaucoup de secteurs sont exclus, comme le commerce de gros, le conseil, la restauration ou la logistique.",
    "glossaire": [
     {
@@ -5192,8 +5192,8 @@
    "automatisation_comment": "Le registre national des copropriétés et les DPE sont publics. Tu peux automatiser le tri des immeubles et les e-mails aux syndics. Le travail d'AMO est confié à un partenaire.",
    "habilitation": 9,
    "volume_mois": 2,
-   "score_global": 52,
-   "rang": 20,
+   "score_global": 43,
+   "rang": 34,
    "en_clair": "MaPrimeRénov' Copropriété est une aide de l'Anah (Agence nationale de l'habitat) pour rénover les immeubles en copropriété. L'Anah paie 30 % ou 45 % des travaux d'économie d'énergie, dans la limite de 25 000 € HT par logement. Elle paie aussi 50 % de l'AMO (l'assistant qui guide la copropriété), jusqu'à 1 000 € par logement (600 € au-delà de 20 logements), avec un minimum de 3 000 € par copropriété.",
    "glossaire": [
     {
@@ -5417,8 +5417,8 @@
    "automatisation_comment": "Tu peux automatiser la recherche d'entreprises dans SIRENE (le fichier officiel des entreprises) et l'envoi d'e-mails. La mission est faite par un partenaire.",
    "habilitation": 9,
    "volume_mois": 2,
-   "score_global": 52,
-   "rang": 21,
+   "score_global": 49,
+   "rang": 23,
    "en_clair": "La Région Pays de la Loire paie 30 % HT du prix d'un consultant extérieur pour les PME (petites et moyennes entreprises) de la région. La mission doit coûter au moins 5 000 € HT. L'aide va jusqu'à 15 000 € par projet et 30 000 € par entreprise sur 3 ans.",
    "glossaire": [
     {
@@ -5635,8 +5635,8 @@
    "automatisation_comment": "Tu peux automatiser les e-mails aux ateliers et la préparation du dossier. L'évaluation est faite par l'intervenant agréé.",
    "habilitation": 9,
    "volume_mois": 6,
-   "score_global": 52,
-   "rang": 22,
+   "score_global": 54,
+   "rang": 17,
    "en_clair": "L'Assurance maladie paie 70 % HT d'une évaluation des risques liés aux produits chimiques. L'aide est pour les entreprises de 1 à 49 salariés qui utilisent ces produits, comme les garages, pressings ou ateliers. Elle va de 500 € minimum à 25 000 € maximum.",
    "glossaire": [
     {
@@ -5917,8 +5917,8 @@
    "automatisation_comment": "Tu peux automatiser les e-mails aux TPE des Hauts-de-France et la préparation du dossier. Le travail sur le DUERP est fait par le consultant agréé.",
    "habilitation": 9,
    "volume_mois": 4,
-   "score_global": 51,
-   "rang": 23,
+   "score_global": 53,
+   "rang": 18,
    "en_clair": "La Carsat Hauts-de-France (caisse régionale de l'Assurance maladie pour les risques au travail) aide les entreprises de 1 à 49 salariés de la région à prévenir les accidents. Elle paie 70 % HT des formations et de l'accompagnement, et 50 % HT du matériel. L'aide va de 500 € minimum à 25 000 € maximum par SIRET (numéro de l'établissement).",
    "glossaire": [
     {
@@ -6143,7 +6143,7 @@
    "automatisation_comment": "Tu peux automatiser la recherche d'entreprises avec camionnettes, les e-mails et le formulaire. La pose et la prime sont gérées par l'installateur labellisé.",
    "habilitation": 8,
    "volume_mois": 5,
-   "score_global": 51,
+   "score_global": 49,
    "rang": 24,
    "en_clair": "ADVENIR aide à payer l'installation de bornes de recharge pour véhicules électriques. Il est financé par les CEE (certificats d'économies d'énergie, payés par les fournisseurs d'énergie) et géré par l'Avere-France. La prime est une somme fixe par point de recharge, selon le type de parking, et les montants ont augmenté le 01/04/2026 : vérifie-les sur advenir.mobi.",
    "glossaire": [
@@ -6380,8 +6380,8 @@
    "automatisation_comment": "Tu peux automatiser le questionnaire en ligne « Suis-je concerné par NIS 2 ? » et les e-mails. L'audit est fait par le prestataire labellisé.",
    "habilitation": 7,
    "volume_mois": 4,
-   "score_global": 51,
-   "rang": 25,
+   "score_global": 44,
+   "rang": 31,
    "en_clair": "NIS 2 est une loi qui oblige environ 15 000 organisations et 1 500 collectivités à mieux protéger leur informatique. MonAideCyber, de l'ANSSI (l'agence nationale de sécurité informatique), offre un diagnostic gratuit. Les Régions et Bpifrance (banque publique) paient une partie des audits et des achats de solutions, notamment avec Cyber PME (programme d'investissement de l'État France 2030, budget total de 12,5 M€).",
    "glossaire": [
     {
@@ -6647,8 +6647,8 @@
    "automatisation_comment": "Tu peux automatiser un calculateur de contribution OETH en ligne et les e-mails. Le choix des achats auprès des ESAT se fait à la main.",
    "habilitation": 7,
    "volume_mois": 5,
-   "score_global": 50,
-   "rang": 26,
+   "score_global": 43,
+   "rang": 35,
    "en_clair": "Les entreprises d'au moins 20 salariés doivent employer 6 % de travailleurs handicapés, sinon elles paient une contribution à l'Urssaf : l'OETH. Certaines dépenses réduisent cette contribution, dans la limite de 10 % de son montant brut. Les achats auprès d'ESAT, d'EA ou de TIH (structures et indépendants qui emploient ou sont des personnes handicapées) donnent une réduction à part.",
    "glossaire": [
     {
@@ -6881,8 +6881,8 @@
    "automatisation_comment": "Tu peux automatiser les e-mails aux entreprises qui ont des postes en tension et l'envoi des contacts à l'OF Qualiopi. La vérification des besoins se fait à la main.",
    "habilitation": 9,
    "volume_mois": 4,
-   "score_global": 50,
-   "rang": 27,
+   "score_global": 48,
+   "rang": 26,
    "en_clair": "La période de reconversion permet à un salarié du privé de se former à un nouveau métier, avec l'accord de son employeur. Depuis 2026, elle remplace Pro-A et Transitions collectives. L'OPCO (organisme qui finance la formation des salariés) paie la formation : 150 à 450 heures sur 12 mois maximum (jusqu'à 2 100 heures sur 36 mois si un accord le prévoit), et le salaire est maintenu si le salarié change de poste dans la même entreprise.",
    "glossaire": [
     {
@@ -7116,8 +7116,8 @@
    "automatisation_comment": "Tu peux automatiser la recherche d'artisans et le dossier. La formation SS4 et le matériel s'organisent avec le fournisseur.",
    "habilitation": 8,
    "volume_mois": 5,
-   "score_global": 50,
-   "rang": 28,
+   "score_global": 45,
+   "rang": 29,
    "en_clair": "L'Assurance maladie paie 70 % HT de certains équipements de protection contre l'amiante. L'aide est pour les entreprises de 1 à 49 salariés qui font des travaux d'entretien pouvant libérer des fibres d'amiante (SS4). La liste est fermée : aspirateur à filtre très haute efficacité (THE), système d'air respirable, masque TM3P, unité de décontamination, et le minimum et le plafond sont à confirmer car ils ne sont pas affichés sur ameli.",
    "glossaire": [
     {
@@ -7349,8 +7349,8 @@
    "automatisation_comment": "Tu peux automatiser les e-mails aux TPE et l'envoi des contacts au consultant Carsat. Le diagnostic RPS reste fait par le consultant.",
    "habilitation": 8,
    "volume_mois": 5,
-   "score_global": 50,
-   "rang": 29,
+   "score_global": 49,
+   "rang": 25,
    "en_clair": "L'Assurance maladie paie 70 % HT d'un accompagnement sur les RPS (stress, mal-être, conflits au travail). L'aide est pour les entreprises de 1 à 49 salariés. Elle va de 500 € minimum à 25 000 € maximum.",
    "glossaire": [
     {
@@ -7573,8 +7573,8 @@
    "automatisation_comment": "Tu peux automatiser la recherche des gros consommateurs et les e-mails. L'audit est fait par un partenaire. La vérification des clients se fait à la main.",
    "habilitation": 8,
    "volume_mois": 3,
-   "score_global": 49,
-   "rang": 30,
+   "score_global": 41,
+   "rang": 42,
    "en_clair": "Toute entreprise qui consomme plus de 2,75 GWh d'énergie par an doit faire un audit énergétique tous les 4 ans. Au-delà de 23,6 GWh par an, elle doit mettre en place la norme ISO 50001 (méthode pour bien gérer son énergie). Le programme PRO-SMEn peut verser une prime pour cette certification, mais son montant reste à vérifier.",
    "glossaire": [
     {
@@ -7811,8 +7811,8 @@
    "automatisation_comment": "Tu peux automatiser la recherche de PME avec bureau d'études et les e-mails. Le dossier est fait par le cabinet partenaire.",
    "habilitation": 8,
    "volume_mois": 3,
-   "score_global": 49,
-   "rang": 31,
+   "score_global": 41,
+   "rang": 43,
    "en_clair": "Le crédit d'impôt recherche (CIR) rembourse une partie des dépenses de recherche et développement (R&D) d'une entreprise. L'État rend 30 % de ces dépenses jusqu'à 100 M€, puis 5 % au-delà. Les PME (entreprise de moins de 250 salariés), les JEI (jeunes entreprises innovantes) et les jeunes entreprises peuvent être remboursées tout de suite.",
    "glossaire": [
     {
@@ -8033,8 +8033,8 @@
    "automatisation_comment": "Tu peux automatiser les e-mails aux TPE selon leur OPCO et le formulaire. Le dossier est monté par l'OF. Les budgets 2027 restent incertains.",
    "habilitation": 9,
    "volume_mois": 6,
-   "score_global": 49,
-   "rang": 32,
+   "score_global": 51,
+   "rang": 20,
    "en_clair": "Les OPCO (organismes qui financent la formation des salariés) paient tout ou une partie des formations des entreprises de moins de 50 salariés. Les règles changent selon l'OPCO et le secteur : par exemple, chez Uniformation en 2027, c'est 1 demande par an, jusqu'à 5 000 €. Plusieurs secteurs de AKTO (l'OPCO des services : hôtels, restaurants, propreté, intérim) ont suspendu ce financement fin 2026.",
    "glossaire": [
     {
@@ -8249,8 +8249,8 @@
    "automatisation_comment": "Tu peux automatiser les e-mails aux fabricants et le formulaire. Le diagnostic est fait par un partenaire. L'offre Bpifrance reste à confirmer.",
    "habilitation": 9,
    "volume_mois": 2,
-   "score_global": 48,
-   "rang": 33,
+   "score_global": 47,
+   "rang": 28,
    "en_clair": "Le Diag Écoconception aide une PME (entreprise de moins de 250 salariés) ou une ETI à réduire l'impact de ses produits sur l'environnement. Un expert fait le diagnostic, et l'ADEME (agence publique de la transition écologique) en paie une partie, avec Bpifrance (banque publique). Le taux et le coût sont à vérifier : environ 50 %, pour un coût de quelques milliers à environ 20 000 €.",
    "glossaire": [
     {
@@ -8484,8 +8484,8 @@
    "automatisation_comment": "Tu peux automatiser la liste des bâtiments concernés par le décret BACS et les e-mails. La vérification technique et le suivi se font à la main.",
    "habilitation": 7,
    "volume_mois": 3,
-   "score_global": 47,
-   "rang": 34,
+   "score_global": 43,
+   "rang": 36,
    "en_clair": "La prime CEE BAT-TH-116 aide à payer une GTB, un système qui pilote tout seul le chauffage, la clim et l'éclairage d'un bâtiment. Elle vise les bâtiments tertiaires existants (bureaux, écoles, commerces, hôtels, restaurants, santé) et son montant dépend de la surface, du niveau du système, de la zone climatique et des usages. L'obligation BACS impose ce système si le chauffage ou la clim dépasse 70 kW (puissance d'une grosse chaudière d'immeuble), avec une date limite reportée à 2030 (c'est déjà obligatoire au-delà de 290 kW).",
    "glossaire": [
     {
@@ -8719,8 +8719,8 @@
    "automatisation_comment": "Tu peux automatiser la recherche des ETI. L'audit et le plan d'alternance restent du conseil sur mesure.",
    "habilitation": 8,
    "volume_mois": 1,
-   "score_global": 47,
-   "rang": 35,
+   "score_global": 42,
+   "rang": 40,
    "en_clair": "La CSA (contribution supplémentaire à l'apprentissage) est une taxe payée à l'Urssaf par les entreprises de 250 salariés et plus. Elle va de 0,05 % à 0,6 % de la masse salariale (total des salaires), selon la part d'alternants. L'entreprise ne la paie plus du tout si elle a au moins 5 % d'alternants (ou 3 % avec une hausse d'au moins 10 % en un an).",
    "glossaire": [
     {
@@ -8942,8 +8942,8 @@
    "automatisation_comment": "Tu peux automatiser la recherche de PME industrielles. Le projet avec l'intégrateur et le dossier pour la Région se font à la main.",
    "habilitation": 8,
    "volume_mois": 2,
-   "score_global": 46,
-   "rang": 36,
+   "score_global": 43,
+   "rang": 37,
    "en_clair": "France 2030 régionalisé aide les entreprises industrielles (des plus petites jusqu'à 5 000 salariés) à acheter des machines et des logiciels de production modernes. L'État (via Bpifrance) et la Région paient chacun la moitié, sous forme de subvention ou d'avance. Les montants et taux dépendent du règlement de chaque région, par exemple 8 M€ en Grand Est, et environ 100 M€ en France selon la presse.",
    "glossaire": [
     {
@@ -9170,8 +9170,8 @@
    "automatisation_comment": "Tu peux automatiser la recherche de start-up dans les incubateurs et le formulaire. Le rescrit est fait par l'expert-comptable.",
    "habilitation": 8,
    "volume_mois": 4,
-   "score_global": 46,
-   "rang": 37,
+   "score_global": 45,
+   "rang": 30,
    "en_clair": "Le statut JEI (jeune entreprise innovante) aide les PME (entreprise de moins de 250 salariés) de moins de 8 ans qui font beaucoup de recherche. L'entreprise ne paie pas les cotisations patronales sur les salaires de ses chercheurs, dans la limite de 8 538,07 € de salaire par mois et de 240 300 € par établissement et par an. Les collectivités peuvent aussi supprimer la CFE et la taxe foncière pendant 7 ans, et les investisseurs ont une réduction d'impôt de 30 % à 50 %.",
    "glossaire": [
     {
@@ -9375,8 +9375,8 @@
    "automatisation_comment": "Tu peux automatiser le formulaire et les démarches en ligne. Mais chaque client rapporte très peu.",
    "habilitation": 9,
    "volume_mois": 10,
-   "score_global": 44,
-   "rang": 38,
+   "score_global": 48,
+   "rang": 27,
    "en_clair": "L'ACRE (aide aux créateurs et repreneurs d'entreprise) supprime une partie des cotisations sociales la première année. Elle vise notamment les demandeurs d'emploi, les bénéficiaires de minima sociaux, les jeunes et les habitants des QPV (quartiers prioritaires de la ville). Pour les micro-entrepreneurs qui créent à partir du 01/07/2026, la réduction passe de 50 % à 25 %.",
    "glossaire": [
     {
@@ -9600,8 +9600,8 @@
    "automatisation_comment": "Tu peux repérer les industriels au gaz avec des outils automatiques. Vérifier les projets et travailler avec le bureau d'études se fait à la main.",
    "habilitation": 7,
    "volume_mois": 2,
-   "score_global": 43,
-   "rang": 39,
+   "score_global": 41,
+   "rang": 44,
    "en_clair": "DÉCARB FLASH est une aide de l'ADEME (l'agence publique de l'environnement et de l'énergie). Elle aide les usines à rejeter moins de CO2, par exemple en changeant un four ou une chaudière au gaz. Le projet doit coûter entre 100 000 € et 3 M€ d'équipements (25 000 € minimum en Corse et en outre-mer), et l'aide est calculée par une somme fixe pour chaque action.",
    "glossaire": [
     {
@@ -9819,7 +9819,7 @@
    "habilitation": 7,
    "volume_mois": 3,
    "score_global": 43,
-   "rang": 40,
+   "rang": 38,
    "en_clair": "Bpifrance (la banque publique des entreprises) avance de l'argent aux entreprises qui partent chercher des clients à l'étranger. L'avance couvre 50 % du budget (65 % pour les industriels ou les entreprises engagées dans la transition), et l'entreprise la rembourse selon ses ventes à l'étranger, au minimum 30 %. La version APA, pour les petites entreprises qui exportent pour la première fois, avance 65 % d'un budget de 10 000 à 40 000 €.",
    "glossaire": [
     {
@@ -10060,8 +10060,8 @@
    "automatisation_comment": "Tu peux automatiser le repérage des bâtiments au gaz et l'envoi d'e-mails. Les visites, les rendez-vous et le suivi sur 6 à 18 mois se font à la main.",
    "habilitation": 6,
    "volume_mois": 2,
-   "score_global": 41,
-   "rang": 41,
+   "score_global": 39,
+   "rang": 49,
    "en_clair": "Les CEE (certificats d'économies d'énergie) obligent les fournisseurs d'énergie à payer une partie des travaux qui font baisser la consommation. Ce « Coup de pouce » multiplie la prime par 3, 4 ou 5 quand un bâtiment de bureaux, commerce, santé, école ou hôtel, construit depuis au moins 2 ans, remplace sa chaudière au gaz, fioul ou charbon par une pompe à chaleur ou par la géothermie (chaleur du sol). Le montant dépend de l'offre du fournisseur et du prix des CEE : souvent plusieurs dizaines de milliers d'euros par bâtiment.",
    "glossaire": [
     {
@@ -10274,8 +10274,8 @@
    "automatisation_comment": "Tu peux automatiser le modèle de dossier Agefiph et l'envoi d'e-mails. Repérer les embauches de personnes RQTH se fait à la main.",
    "habilitation": 8,
    "volume_mois": 3,
-   "score_global": 40,
-   "rang": 42,
+   "score_global": 41,
+   "rang": 45,
    "en_clair": "L'Agefiph (organisme qui aide l'emploi des personnes handicapées) rembourse jusqu'à 3 150 € à un employeur privé. Elle paie les vraies dépenses pour accueillir et intégrer un salarié handicapé : information des équipes, encadrement, tutorat. Il faut l'embaucher en CDI (contrat sans date de fin) ou en CDD (contrat à durée limitée) d'au moins 6 mois, ou l'aider à évoluer dans son travail.",
    "glossaire": [
     {
@@ -10482,8 +10482,8 @@
    "automatisation_comment": "Tu peux réutiliser des modèles de prévisionnel. Le business plan et la préparation du comité se font sur mesure.",
    "habilitation": 9,
    "volume_mois": 3,
-   "score_global": 40,
-   "rang": 43,
+   "score_global": 42,
+   "rang": 41,
    "en_clair": "Le prêt d'honneur est un prêt personnel à taux zéro, sans garantie, pour les personnes qui créent ou reprennent une entreprise. Des associations comme Initiative France ou Réseau Entreprendre l'accordent, avec Bpifrance (la banque publique des entreprises). Il va de quelques milliers d'euros à 80 000 € et aide ensuite à obtenir un prêt de la banque.",
    "glossaire": [
     {
@@ -10694,8 +10694,8 @@
    "automatisation_comment": "Il y a peu de constructeurs à contacter. Le contrat-cadre se négocie à la main, puis le suivi est léger.",
    "habilitation": 9,
    "volume_mois": 4,
-   "score_global": 40,
-   "rang": 44,
+   "score_global": 41,
+   "rang": 46,
    "en_clair": "L'Assurance maladie paie une partie de l'échafaudage commun installé tout autour d'une maison en construction. Cela concerne les constructeurs de maisons, les lotisseurs et les maîtres d'œuvre de 1 à 49 salariés. Elle rembourse 70 % du prix HT, jusqu'à 2 200 € par maison et 25 000 € au total, avec un minimum de 500 €.",
    "glossaire": [
     {
@@ -10922,8 +10922,8 @@
    "automatisation_comment": "Tu peux en partie automatiser les annonces et le tri des CV. Choisir le bon candidat pour la bonne entreprise reste un travail humain.",
    "habilitation": 8,
    "volume_mois": 4,
-   "score_global": 39,
-   "rang": 45,
+   "score_global": 44,
+   "rang": 32,
    "en_clair": "L'État donne jusqu'à 5 000 € pour la 1re année de contrat d'un apprenti (6 000 € si l'apprenti est reconnu travailleur handicapé). L'aide vise les entreprises de moins de 250 salariés dont l'apprenti prépare un diplôme de niveau 3 ou 4 (CAP, bac pro, BP), ou de niveau 5 en outre-mer. L'ASP (l'organisme public qui verse les aides) paie chaque mois.",
    "glossaire": [
     {
@@ -11145,8 +11145,8 @@
    "automatisation_comment": "Tout part d'une recommandation du médecin du travail. Le repérage et le dossier se font donc au cas par cas.",
    "habilitation": 8,
    "volume_mois": 3,
-   "score_global": 39,
-   "rang": 46,
+   "score_global": 41,
+   "rang": 47,
    "en_clair": "Le FIPU (fonds de l'Assurance maladie contre l'usure au travail) aide les entreprises à adapter le poste d'un salarié qui risque de perdre son emploi à cause de gestes ou postures pénibles. Il faut que le médecin du travail l'ait recommandé. Le FIPU paie 70 % des aménagements (85 % s'il existe un accord de branche (accord signé pour tout un métier)), jusqu'à 25 000 €, dans un total de 75 000 € pour les entreprises de moins de 200 salariés.",
    "glossaire": [
     {
@@ -11357,8 +11357,8 @@
    "automatisation_comment": "Tu peux automatiser les e-mails aux associations et l'envoi des contacts aux organismes de formation. Mais ces associations ont peu d'argent, et les relances se font à la main.",
    "habilitation": 9,
    "volume_mois": 3,
-   "score_global": 39,
-   "rang": 47,
+   "score_global": 44,
+   "rang": 33,
    "en_clair": "Le PEC (parcours emploi compétences) est un contrat aidé réservé aux associations, collectivités, structures publiques, de santé ou d'action sociale. L'employeur embauche une personne éloignée de l'emploi, orientée par France Travail, Cap emploi ou la mission locale. L'État paie environ 35 à 40 % du SMIC brut horaire (37 % en moyenne en métropole en 2025), pour environ 20 à 21 heures par semaine, pendant 6 mois renouvelables.",
    "glossaire": [
     {
@@ -11575,7 +11575,7 @@
    "automatisation_comment": "Tu peux automatiser les e-mails aux PME. Mais Team France Export gère déjà l'aide, donc tu apportes peu de valeur en plus.",
    "habilitation": 8,
    "volume_mois": 3,
-   "score_global": 38,
+   "score_global": 40,
    "rang": 48,
    "en_clair": "Les Régions et la Team France Export (le service public qui aide les entreprises à vendre à l'étranger) paient environ la moitié de certains frais pour exporter. En Nouvelle-Aquitaine, par exemple, une PME (entreprise de moins de 250 salariés) peut avoir jusqu'à 50 000 € déduits des factures Team France Export, plus jusqu'à 50 000 € de subvention sur 2 ans (conseil, salons, déplacements). Il existe aussi une aide jusqu'à 30 000 € pour un V.I.E.",
    "glossaire": [
@@ -11792,8 +11792,8 @@
    "automatisation_comment": "Tu peux automatiser le repérage des entreprises du secteur. La vente prend du temps, et la relation avec le fiscaliste se fait à la main.",
    "habilitation": 8,
    "volume_mois": 1,
-   "score_global": 37,
-   "rang": 49,
+   "score_global": 33,
+   "rang": 59,
    "en_clair": "Le C3IV (crédit d'impôt pour l'industrie verte) fait baisser les impôts des usines qui fabriquent des batteries, éoliennes, panneaux solaires, pompes à chaleur ou leurs composants. Il vaut de 20 % à 60 % de l'investissement, selon la taille de l'entreprise et la zone (taux 2026 à reconfirmer). Il faut d'abord un agrément de l'État, et l'enveloppe est d'environ 1,1 milliard d'euros pour environ 40 projets d'ici 2030.",
    "glossaire": [
     {
@@ -12008,8 +12008,8 @@
    "automatisation_comment": "Tu peux automatiser le repérage des offres d'emploi non pourvues. Monter la session avec l'organisme de formation et France Travail se fait à la main.",
    "habilitation": 8,
    "volume_mois": 2,
-   "score_global": 37,
-   "rang": 50,
+   "score_global": 43,
+   "rang": 39,
    "en_clair": "France Travail paie la formation d'un demandeur d'emploi avant son embauche, jusqu'à 400 heures. L'employeur doit avoir une offre en CDI (contrat sans date de fin), CDD (contrat à durée limitée) d'au moins 12 mois, contrat pro ou apprentissage pour la POEI, ou en CDD de 6 à 12 mois pour l'AFPR. France Travail paie selon un tarif à l'heure (historiquement 5 € de l'heure si la formation est faite dans l'entreprise, 8 € de l'heure avec un organisme extérieur).",
    "glossaire": [
     {
@@ -12226,7 +12226,7 @@
    "automatisation_comment": "Tu peux en partie standardiser le montage avec l'organisme de formation. Le recrutement des seniors reste un travail humain.",
    "habilitation": 8,
    "volume_mois": 2,
-   "score_global": 36,
+   "score_global": 37,
    "rang": 51,
    "en_clair": "France Travail aide l'employeur qui embauche un demandeur d'emploi en contrat de professionnalisation (contrat qui mêle travail et formation). L'AFE donne jusqu'à 2 000 € pour une personne de 26 ans et plus, et l'aide 45 ans et plus ajoute jusqu'à 2 000 €, soit 4 000 € au total. Pour une personne qui peut suivre un parcours IAE, l'aide est de 4 000 €, sans cumul possible.",
    "glossaire": [
@@ -12435,8 +12435,8 @@
    "automatisation_comment": "Tu peux réutiliser un modèle de prévisionnel (tableau des chiffres prévus). Le business plan se rédige toujours avec le créateur.",
    "habilitation": 9,
    "volume_mois": 4,
-   "score_global": 36,
-   "rang": 52,
+   "score_global": 38,
+   "rang": 50,
    "en_clair": "L'ARCE permet à un chômeur qui crée ou reprend une entreprise de toucher une partie de son chômage en capital, au lieu de chaque mois. Il reçoit 60 % de ses droits ARE restants (moins 3 % pour la retraite complémentaire), en deux fois : 50 % au démarrage et 50 % six mois plus tard. Il faut être indemnisé par France Travail et avoir l'ACRE.",
    "glossaire": [
     {
@@ -12864,8 +12864,8 @@
    "automatisation_comment": "Tu peux automatiser le repérage des entreprises. Les dossiers handicap sont sensibles : l'ergonome partenaire les traite au cas par cas.",
    "habilitation": 8,
    "volume_mois": 2,
-   "score_global": 35,
-   "rang": 54,
+   "score_global": 34,
+   "rang": 57,
    "en_clair": "L'AETH est une aide de l'Agefiph (organisme qui aide l'emploi des personnes handicapées) pour les employeurs privés. Elle compense les coûts en plus quand le handicap d'un salarié pèse fortement sur son poste, même après l'avoir aménagé au mieux : c'est la RLH. Elle verse 6 880,50 € par an pour un temps plein (13 698,45 € au taux majoré), selon le temps de travail, pendant 3 ans renouvelables.",
    "glossaire": [
     {
@@ -13077,8 +13077,8 @@
    "automatisation_comment": "Tu peux automatiser le repérage des employeurs. Le parcours de chaque salarié et le travail avec l'organisme de formation se font au cas par cas.",
    "habilitation": 8,
    "volume_mois": 2,
-   "score_global": 33,
-   "rang": 55,
+   "score_global": 37,
+   "rang": 52,
    "en_clair": "Cette aide du FIPU (fonds de l'Assurance maladie contre l'usure au travail) paie la reconversion d'un salarié usé par des gestes ou des postures pénibles. Elle couvre le coût de la formation et le salaire pendant le projet, environ 30 000 € en moyenne, avec 40 M€ pour toute la France en 2026. C'est le salarié lui-même qui fait la demande auprès de Transitions Pro, pas l'employeur.",
    "glossaire": [
     {
@@ -13302,8 +13302,8 @@
    "automatisation_comment": "Tu peux automatiser le repérage des professionnels qui s'installent. La mise en relation avec le bailleur se fait à la main.",
    "habilitation": 7,
    "volume_mois": 2,
-   "score_global": 32,
-   "rang": 56,
+   "score_global": 36,
+   "rang": 54,
    "en_clair": "Une entreprise créée ou reprise dans un QPV (quartier prioritaire de la ville) ne paie pas d'impôt sur ses bénéfices pendant 5 ans. Ensuite, elle a une réduction de 60 %, puis 40 %, puis 20 %, soit 8 ans en tout. Cela vise les entreprises de moins de 50 salariés, avec moins de 10 M€ de chiffre d'affaires ou de bilan, dans le commerce, l'artisanat ou la santé (médecins, pharmaciens, sages-femmes, auxiliaires médicaux).",
    "glossaire": [
     {
@@ -13518,8 +13518,8 @@
    "automatisation_comment": "Tu peux automatiser le repérage des PME aux métiers pénibles. La situation de chaque salarié se traite à la main.",
    "habilitation": 8,
    "volume_mois": 2,
-   "score_global": 31,
-   "rang": 57,
+   "score_global": 35,
+   "rang": 55,
    "en_clair": "Quand le handicap d'un salarié menace son emploi, l'Agefiph (organisme qui aide l'emploi des personnes handicapées) et Cap emploi aident l'employeur privé. Il y a d'abord 2 100 € fixes pour chercher, avec Cap emploi, une solution pour garder le salarié. Ensuite, l'Agefiph paie au cas par cas le matériel, les logiciels, le tutorat et la formation nécessaires.",
    "glossaire": [
     {
@@ -13727,8 +13727,8 @@
    "automatisation_comment": "Difficile à automatiser : chaque reprise de commerce se suit au cas par cas.",
    "habilitation": 7,
    "volume_mois": 2,
-   "score_global": 31,
-   "rang": 58,
+   "score_global": 35,
+   "rang": 56,
    "en_clair": "Les zones FRR (France Ruralités Revitalisation) sont des communes rurales fragiles. Une entreprise de moins de 11 salariés qui s'y crée ou y est reprise ne paie pas d'impôt sur ses bénéfices pendant 5 ans. Ensuite, la réduction baisse : 75 %, puis 50 %, puis 25 %. Elle peut aussi éviter certaines taxes locales (CFE, TFPB) et certaines cotisations sur ses embauches.",
    "glossaire": [
     {
@@ -13957,8 +13957,8 @@
    "automatisation_comment": "Difficile à automatiser : les maquettes sont faites sur mesure et la relation avec l'incubateur est humaine.",
    "habilitation": 7,
    "volume_mois": 1,
-   "score_global": 30,
-   "rang": 59,
+   "score_global": 34,
+   "rang": 58,
    "en_clair": "La Bourse French Tech (BFT) est une subvention de Bpifrance, la banque publique des entreprises. Elle donne jusqu'à 30 000 € à une start-up innovante de moins d'un an et de moins de 50 salariés, dans la limite de 70 % de ses dépenses. La version Émergence vise les projets issus de la recherche : jusqu'à 90 000 €, de 50 % à 70 % des dépenses (chiffres non confirmés par une source officielle).",
    "glossaire": [
     {
@@ -14181,7 +14181,7 @@
    "automatisation_comment": "Difficile à automatiser : le recrutement RQTH est sensible et se coordonne au cas par cas avec Cap emploi et le CFA.",
    "habilitation": 7,
    "volume_mois": 1,
-   "score_global": 28,
+   "score_global": 32,
    "rang": 60,
    "en_clair": "L'Agefiph est l'organisme qui aide l'emploi des personnes handicapées. Elle verse jusqu'à 3 000 € selon la durée du contrat à un employeur privé qui embauche en alternance une personne reconnue handicapée (RQTH, ou demande en cours). Le montant dépend de la durée du contrat : 900 € pour 12 mois, 1 700 € pour 24 mois, 2 500 € pour 36 mois. Pour un apprenti, elle s'ajoute aux 6 000 € de l'État (pas pour un contrat de professionnalisation).",
    "glossaire": [
@@ -14393,7 +14393,7 @@
    "automatisation_comment": "Difficile à automatiser : le CVE n'est qu'un argument en plus dans un recrutement fait à la main.",
    "habilitation": 8,
    "volume_mois": 1,
-   "score_global": 27,
+   "score_global": 31,
    "rang": 61,
    "en_clair": "Le CVE (contrat de valorisation de l'expérience) est un CDI pour un demandeur d'emploi d'au moins 60 ans (57 ans si un accord de branche étendu le prévoit). L'employeur peut mettre ce salarié à la retraite dès qu'il a droit à sa retraite complète. Il paie aussi moins, au moins en partie, de cotisation sur l'indemnité de départ à la retraite (taux et durée à vérifier).",
    "glossaire": [
@@ -14615,7 +14615,7 @@
    "automatisation_comment": "Difficile à automatiser : les dépôts sont suspendus, seules les études préalables restent possibles, au cas par cas.",
    "habilitation": 7,
    "volume_mois": 1,
-   "score_global": 26,
+   "score_global": 27,
    "rang": 62,
    "en_clair": "Le Fonds chaleur est une aide de l'ADEME, l'agence publique de l'environnement et de l'énergie. Il paie une partie des installations qui produisent de la chaleur propre : jusqu'à 65 % (géothermie, pompes à chaleur, réseaux de chaleur), 60 % (chaleur fatale) et 45 % (biomasse), primes CEE comprises. Il vise entreprises, industriels, collectivités et bailleurs. Les dépôts de dossier sont suspendus : seules les études préalables restent financées.",
    "glossaire": [
@@ -14814,7 +14814,7 @@
    "automatisation_comment": "Difficile à automatiser : être référencé prend du temps et les missions IA se font sur mesure, en personne.",
    "habilitation": 4,
    "volume_mois": 1,
-   "score_global": 18,
+   "score_global": 20,
    "rang": 63,
    "en_clair": "Les Accélérateurs IA de Bpifrance, la banque publique des entreprises, accompagnent des PME (entreprise de moins de 250 salariés) et ETI pendant 18 mois. Au programme : un bilan complet de l'entreprise, du conseil, des formations en groupe et un réseau. France 2030, le plan d'investissement de l'État, paie 46 % du coût.",
    "glossaire": [

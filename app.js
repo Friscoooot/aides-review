@@ -22,13 +22,14 @@
 
   // ---------- En-tête utilisateur ----------
   function renderMe() {
-    const s = Sync.status, lab = s === 'sync' ? 'Synchronisation…' : s === 'off' ? 'Hors ligne' : (Sync.mode === 'cloud' && Sync.user ? 'Synchronisé' : 'Mode local');
-    const who = Sync.user ? esc(Sync.user.email) : (Sync.mode === 'cloud' ? '<a href="#/connexion">Se connecter</a>' : 'Sur cet appareil');
+    const s = Sync.status, lab = s === 'sync' ? 'Synchronisation…' : s === 'off' ? 'Hors ligne' : (Sync.mode === 'cloud' && Sync.user ? 'Synchronisé' : 'Tes choix sont enregistrés sur cet appareil');
+    const who = Sync.user ? esc(Sync.user.email) : (Sync.mode === 'cloud' ? '<a href="#/connexion">Se connecter</a>' : '');
     const th = document.documentElement.dataset.theme === 'dark' ? 'Thème clair' : 'Thème sombre';
-    $('me').innerHTML = `<span class="sync ${s}"><i></i>${lab}</span><span>${who}</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button id="thm" type="button">${th}</button>${Sync.user ? '<button id="out" type="button">Déconnexion</button>' : ''}</span>`;
-    $('thm').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; ls.set('theme', t); renderMe(); };
+    $('me').innerHTML = `<span class="sync ${s}"><i aria-hidden="true"></i>${lab}</span><span>${who}</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button id="thm" type="button">${th}</button>${Sync.user ? '<button id="out" type="button">Déconnexion</button>' : ''}</span>`;
+    $('thm').onclick = toggleTheme;
     if ($('out')) $('out').onclick = async () => { await Sync.signOut(); if (Sync.mode === 'cloud') { S = {}; A = []; P = null; } location.hash = '#/'; renderMe(); route(); };
   }
+  function toggleTheme() { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; ls.set('theme', t); renderMe(); const b = $('thm2'); if (b) b.textContent = t === 'dark' ? 'Passer en thème clair' : 'Passer en thème sombre'; }
   Sync.onStatus = renderMe;
 
   // ---------- Synthèse business ----------
@@ -39,7 +40,7 @@
   const habL = h => h >= 8 ? 'Aucune' : h >= 5 ? 'Légère' : 'Lourde';
   const effL = e => ['', 'Faible', 'Moyen', 'Élevé'][e] || '–';
   const MT = { prestataire: 'Prestataire', apporteur: 'Apporteur', montage: 'Montage de dossier', original: 'Idée originale' };
-  const ring = (v, big) => { const r = big ? 34 : 22, c = 2 * Math.PI * r, w = big ? 84 : 56; return `<span class="ring${big ? ' big' : ''}" title="Score global ${+v || 0}/100"><svg viewBox="0 0 ${w} ${w}" width="${w}" height="${w}" aria-hidden="true"><circle cx="${w / 2}" cy="${w / 2}" r="${r}" class="bg"/><circle cx="${w / 2}" cy="${w / 2}" r="${r}" class="fg" style="--c:${c.toFixed(1)};--o:${(c * (1 - (+v || 0) / 100)).toFixed(1)}"/></svg><b>${+v || 0}</b></span>`; };
+  const ring = (v, big) => { const r = big ? 34 : 22, c = 2 * Math.PI * r, w = big ? 84 : 56; return `<span class="ring${big ? ' big' : ''}" role="img" aria-label="Score ${+v || 0} sur 100" title="Score global ${+v || 0}/100"><svg viewBox="0 0 ${w} ${w}" width="${w}" height="${w}" aria-hidden="true"><circle cx="${w / 2}" cy="${w / 2}" r="${r}" class="bg"/><circle cx="${w / 2}" cy="${w / 2}" r="${r}" class="fg" style="--c:${c.toFixed(1)};--o:${(c * (1 - (+v || 0) / 100)).toFixed(1)}"/></svg><b aria-hidden="true">${+v || 0}<small>score</small></b></span>`; };
   const bar = (v, max) => `<span class="bar10" aria-label="${v} sur ${max}"><i style="--w:${Math.max(0, Math.min(1, (+v || 0) / max)) * 100}%"></i></span>`;
   const eur0 = n => Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' €';
   const gUnit = a => { const s = syn(a), t = s.gain_texte || '', m = t.match(/€\s*(par\s+[^(,;]+)/i), mn = +s.gain_min || 0, mx = +s.gain_max || 0;
@@ -53,7 +54,8 @@
   const myName = () => (P && P.nom) || '';
   const avisOf = id => A.filter(r => r.aide_id === id && (r.verdict || r.interet || r.commentaire));
   const team = id => { const L = avisOf(id), out = L.map(r => ({ n: r.nom || 'Membre', r })); TEAM.forEach(n => { if (!out.some(x => x.n.toLowerCase() === n.toLowerCase())) out.push({ n, r: null }); }); return out.sort((x, y) => { const ix = TEAM.indexOf(x.n), iy = TEAM.indexOf(y.n); return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy) || x.n.localeCompare(y.n, 'fr'); }); };
-  const dots = id => `<span class="dots">${team(id).map(({ n, r }) => `<i class="av ${r ? (VD[r.verdict] || ['', 'mid'])[1] : 'none'}" title="${esc(n)} : ${esc(r ? (VD[r.verdict]?.[0] || 'avis donné') : 'pas encore d\'avis')}">${esc(n[0])}</i>`).join('')}</span>`;
+  const avL = r => r ? (VD[r.verdict]?.[0] || 'avis donné') : 'pas encore d\'avis';
+  const dots = id => { const T = team(id); return `<span class="dots" role="img" aria-label="${esc('Avis de l\'équipe : ' + T.map(({ n, r }) => n + ' ' + avL(r).toLowerCase()).join(', '))}">${T.map(({ n, r }) => `<i class="av ${r ? (VD[r.verdict] || ['', 'mid'])[1] : 'none'}" aria-hidden="true" title="${esc(n)} : ${esc(avL(r))}">${esc(n[0])}</i>`).join('')}</span>`; };
   const closR = id => { const L = A.filter(r => r.aide_id === id && r.verdict).sort((x, y) => String(y.updated_at || '').localeCompare(String(x.updated_at || ''))); const r = L[0]; return r && (r.verdict === 'clos' || (r.verdict === 'non' && /^\[CLOS\]/.test(r.commentaire || ''))) ? Object.assign({}, r, { commentaire: String(r.commentaire || '').replace(/^\[CLOS\]\s*/, '') }) : null; };
   const off = a => closed(a) || (!!F.hc && !!closR(a.id));
   async function setClos(id, yes, com) {
@@ -119,13 +121,16 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
   const stepsDone = id => ls.get('steps:' + id, []);
 
   // ---------- Carte d'opportunité ----------
+  const tps = s => { const t = String(s.temps_court || s.temps_texte || '–').replace(/\s*\([^)]*\)\s*/g, ' ').trim(), m = t.match(/^(.*?)\s+(par\s+.+)$/i);
+    const b = m ? m[1] : t; return { b: b.charAt(0).toUpperCase() + b.slice(1), u: 'de travail ' + (m ? m[2] : 'par client') }; };
+  const dfN = s => Math.max(0, Math.min(5, +s.difficulte | 0));
   const stats = (a, big) => { const s = syn(a), cl = closed(a); return `<div class="stats${big ? ' big' : ''}">
       <div class="st1 money"><b>${cl ? '—' : esc(gUnit(a).r)}</b><span>${esc(gUnit(a).u)}${cl || !gMois(a) ? '' : ' · ≈ ' + eur(gMois(a)) + '/mois'}</span></div>
-      <div class="st1"><b>${esc(short(s.temps_texte || '–', 26))}</b><span>par client</span></div>
+      <div class="st1"><b>${esc(tps(s).b)}</b><span>${esc(tps(s).u)}</span></div>
       <div class="st1"><b>${+s.automatisation || 0}<small>/10</small></b><span>automatisable</span></div>
     </div>`; };
   const DF = ['', 'Très facile', 'Facile', 'Moyen', 'Difficile', 'Très difficile'];
-  const badges = a => { const s = syn(a); return `${s.difficulte ? `<span class="bdg df d${s.difficulte}" title="${esc(s.difficulte_texte || '')}">Débutant : ${DF[s.difficulte]}</span>` : ''}${s.nature ? (s.nature === 'produit' ? '<span class="bdg prod">Matériel / produit</span>' : '<span class="bdg serv">Service / formation / en ligne</span>') : ''}${s.lien ? '<span class="bdg lien">Business de lien</span>' : ''}${s.invest_texte ? `<span class="bdg inv">Mise de départ : ${esc(String(s.invest_texte).split(' (')[0])}</span>` : ''}${(s.habilitation || 0) >= 8 ? '<span class="bdg ok">Sans habilitation</span>' : (s.habilitation || 0) >= 5 ? '<span class="bdg">Habilitation légère</span>' : '<span class="bdg warn2">Partenaire habilité requis</span>'}${a.kit ? '<span class="bdg kit">Kit prêt</span>' : ''}${closR(a.id) ? '<span class="bdg warn2">Clos : déjà essayé</span>' : ''}`; };
+  const badges = a => { const s = syn(a); return `${dfN(s) ? `<span class="bdg df d${dfN(s)}" title="${esc(s.difficulte_texte || '')}">Débutant : ${DF[dfN(s)]}</span>` : ''}${s.nature ? (s.nature === 'produit' ? '<span class="bdg prod">Matériel / produit</span>' : '<span class="bdg serv">Service / formation / en ligne</span>') : ''}${s.lien ? '<span class="bdg lien">Business de lien</span>' : ''}${s.invest_texte ? `<span class="bdg inv">Mise de départ : ${esc(String(s.invest_texte).split(' (')[0])}</span>` : ''}${(s.habilitation || 0) >= 8 ? '<span class="bdg ok">Sans habilitation</span>' : (s.habilitation || 0) >= 5 ? '<span class="bdg">Habilitation légère</span>' : '<span class="bdg warn2">Partenaire habilité requis</span>'}${a.kit ? '<span class="bdg kit">Messages prêts à copier</span>' : ''}${closR(a.id) ? '<span class="bdg warn2">Clos : déjà essayé</span>' : ''}`; };
   function opp(a, i) {
     const s = syn(a), cl = closed(a), p = plan(a);
     return `<article class="opp${cl ? ' cl' : ''}${closR(a.id) ? ' clos' : ''}" style="--i:${Math.min(i, 12)}" data-id="${esc(a.id)}">
@@ -148,12 +153,13 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
   function vHome() {
     const L = D.filter(a => !off(a)).sort(sortScore), top = L.slice(0, 10);
     return `<header class="band hero"><div class="wrap"><h1>Les aides de l'État qui rapportent</h1>
-    <p class="lede">Les ${L.length} meilleures opportunités, classées par gain, automatisation et accessibilité.</p>
+    <p class="lede">Des idées de petits business, déjà classées, où l'État paie une partie de la facture de tes clients.</p>
+    <ol class="how3" aria-label="Comment ça marche en 3 étapes"><li><b>Choisis une idée.</b> Chaque carte est un petit business que tu peux lancer grâce à une aide de l'État.</li><li><b>Ouvre son plan.</b> Tout est expliqué étape par étape, avec les messages à copier.</li><li><b>Suis ton avancée</b> dans <a href="#/suivi">Mon suivi</a>.</li></ol>
     <div class="row-btn"><a class="btn pri big" href="#/decouvrir">Découvrir en glissant</a><a class="btn big" href="#/aides">Tout le classement</a></div>
-    <div class="kpis">${[[L.length, 'opportunités'], [eur(Math.max(0, ...L.map(gMois))), 'par mois estimés, la meilleure'], [L.filter(a => (syn(a).habilitation || 0) >= 8).length, 'sans habilitation'], [validees(), 'validées par l\'équipe']].map(([n, l], i) => `<div><b class="${i === 1 ? 'money' : ''}">${n}</b><span>${l}</span></div>`).join('')}</div></div></header>
+    <div class="kpis">${[[L.length, 'idées actives'], [top[0] ? eur(gMois(top[0])) : '—', 'par mois possibles avec l\'idée n° 1'], [L.filter(a => (syn(a).habilitation || 0) >= 8).length, 'sans habilitation'], [validees(), 'validées par l\'équipe']].map(([n, l], i) => `<div><b class="${i === 1 ? 'money' : ''}">${n}</b><span>${l}</span></div>`).join('')}</div></div></header>
     <section class="band" style="padding-top:0"><div class="wrap"><h2>Top 10</h2>
     <div class="opps" id="opps">${top.map(opp).join('')}</div>
-    <p class="note" style="margin-top:14px">Score sur 100 : 35 % gain, 30 % automatisation, 20 % sans habilitation, 15 % accessibilité. Gains estimés, à vérifier sur le terrain.</p></div></section>`;
+    <p class="note" style="margin-top:14px">Le score sur 100 résume l'intérêt de l'idée (<a href="#/guide">explication</a>) : 30 % gain, 20 % automatisation, 15 % sans habilitation, 15 % facilité pour un débutant, 10 % accessibilité, 10 % petite mise de départ. Gains estimés, à vérifier sur le terrain.</p></div></section>`;
   }
 
   // ---------- Découvrir : glisser à droite / à gauche ----------
@@ -164,7 +170,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     return `<article class="sw ${cls}${closR(a.id) ? ' clos' : ''}" data-id="${esc(a.id)}"><span class="lab yes">Ça m'intéresse</span><span class="lab no">Pas pour moi</span>
       <p class="tag">N° ${esc(s.rang)} · ${esc(TH[a.thematique] || a.thematique)}</p><h2>${esc(a.nom)}</h2><p class="ac">${esc(s.accroche || '')}</p>
       ${stats(a, true)}<div class="bdgs">${badges(a)}</div>
-      <ol class="mini-steps">${p.slice(0, 4).map(x => `<li><span><b>${esc(x.t)}</b></span></li>`).join('')}</ol>
+      <ol class="mini-steps">${p.slice(0, 3).map(x => `<li><span><b>${esc(x.t)}</b></span></li>`).join('')}</ol>
       <a class="lnk" href="#/aide/${esc(a.id)}">Voir le plan complet →</a></article>`;
   }
   function vSwipe() {
@@ -221,7 +227,10 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
   }
   function drawRows() {
     const r = rows();
-    $('cnt').textContent = r.length + ' aide' + (r.length > 1 ? 's' : '');
+    const on = r.filter(a => !closed(a) && !closR(a.id)).length, offN = r.length - on;
+    $('cnt').textContent = `${on} idée${on > 1 ? 's' : ''} active${on > 1 ? 's' : ''}${offN ? ` · ${offN} fermée${offN > 1 ? 's' : ''} ou close${offN > 1 ? 's' : ''}` : ''}`;
+    const nf = ['th', 'st', 'dif', 'nat'].filter(k => F[k]).length + ['val', 'hc', 'fav'].filter(k => F[k]).length;
+    if ($('nf')) $('nf').textContent = nf ? `(${nf} actif${nf > 1 ? 's' : ''})` : '';
     $('lr').innerHTML = r.length ? r.map(opp).join('') : '<p class="pad empty">Aucune aide ne correspond à ces filtres.</p>';
   }
   function vAides() {
@@ -229,13 +238,15 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     return `<section class="band"><div class="wrap"><h1>Classement</h1><p class="lede">De la plus intéressante à la moins intéressante. Change le tri selon ce qui compte pour toi.</p>
     <div class="bar"><label class="f" for="q">Rechercher<input id="q" type="search" placeholder="FIPU, apprentissage, CEE…"></label>
     <label class="f" for="srt">Trier par<select id="srt"><option value="score">Score global</option><option value="gain">Gain mensuel</option><option value="auto">Automatisation</option><option value="facile">Le plus facile</option><option value="hab">Sans habilitation</option><option value="acc">Accessibilité</option><option value="date">Date limite</option><option value="nom">Nom</option></select></label>
+    <span class="count" id="cnt" aria-live="polite"></span>
+    <details class="filt" id="filt"${matchMedia('(max-width: 860px)').matches ? '' : ' open'}><summary>Filtres <span id="nf"></span></summary><div class="fbody">
     <label class="f" for="th">Thème<select id="th"><option value="">Tous</option>${opts}</select></label>
     <label class="f" for="st">Statut<select id="st"><option value="">Tous</option><option value="ouverte">Ouverte</option><option value="à venir">À venir</option><option value="à confirmer">À confirmer</option><option value="fermée">Fermée</option></select></label>
     <label class="f" for="dif">Difficulté<select id="dif"><option value="">Toutes</option><option value="2">Facile ou très facile</option><option value="3">Jusqu'à moyen</option><option value="4">Jusqu'à difficile</option></select></label>
     <label class="f" for="nat">Type<select id="nat"><option value="">Tous</option><option value="produit">Matériel / produit</option><option value="service">Service / formation / en ligne</option><option value="lien">Business de lien</option></select></label>
     <label class="chk"><input id="val" type="checkbox"> Validées par l'équipe</label>
     <label class="chk"><input id="hc" type="checkbox"> Masquer les projets clos</label>
-    <label class="chk"><input id="fav" type="checkbox"> Mes aides suivies</label><span class="count" id="cnt"></span></div>
+    <label class="chk"><input id="fav" type="checkbox"> Mes aides suivies</label></div></details></div>
     <div class="opps" id="lr"></div></div></section>`;
   }
   function bindAides() {
@@ -280,7 +291,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const dl = /^\d{4}-\d{2}-\d{2}/.test(a.date_limite || '') ? daysTo(a.date_limite.slice(0, 10)) : null;
     const n = avisOf(a.id).length, pl = plan(a), done = stepsDone(a.id);
     return `<div class="fiche"><div class="fm">
-    <header class="band"><a href="#/aides">← Classement</a>
+    <header class="band"><a href="#/aides" id="back">← Retour</a>
     <p class="tag" style="margin-top:12px">${cl ? '' : 'N° ' + esc(y.rang) + ' · '}${esc(TH[a.thematique] || a.thematique)} · <span class="st ${stc(a.statut)}">${esc(a.statut)}</span>${dl != null && dl >= 0 ? ` · Date limite dans ${dl} j` : ''}</p>
     <h1>${esc(a.nom)}</h1><p class="big">${esc(y.accroche || '')}</p>
     <div class="fhead">${ring(cl ? 0 : y.score_global, true)}${stats(a, true)}</div>
@@ -289,7 +300,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     ${(c => c ? `<div class="closban"><p><b>Projet clos</b> par ${esc(c.nom || 'un membre')}${c.updated_at ? ' le ' + esc(fr(String(c.updated_at).slice(0, 10))) : ''}${c.commentaire ? ' : « ' + esc(c.commentaire) + ' »' : ''}</p><button type="button" class="btn" id="reopen">Rouvrir le projet</button></div>` : `<div class="closzone"><button type="button" class="btn ghost" id="closbtn">Déjà essayé ? Clore ce projet</button><div id="closf" hidden><label class="f" for="closc">Qu'avez-vous essayé, et pourquoi on arrête ? (facultatif)<textarea id="closc" maxlength="1000" placeholder="Ex. 20 entreprises appelées, aucune intéressée"></textarea></label><div class="row-btn"><button type="button" class="btn pri" id="closok">Clore le projet</button><button type="button" class="btn" id="closno">Annuler</button></div></div></div>`)(closR(a.id))}
     </header>
     ${y.en_clair ? `<section class="band" style="padding-top:0"><div class="clair"><h2>En clair</h2><p>${esc(y.en_clair)}</p>${y.glossaire?.length ? `<h3>Les mots à connaître</h3><dl class="glo">${y.glossaire.map(g => `<div><dt>${esc(g.mot)}</dt><dd>${esc(g.sens)}</dd></div>`).join('')}</dl>` : ''}</div>
-      ${y.prix_propose || y.gain_client || y.invest_texte ? `<div class="money-box">${y.prix_propose ? `<div><span>Prix à proposer</span><b>${esc(y.prix_propose)}</b></div>` : ''}${y.gain_client ? `<div><span>Ce que tu gagnes</span><b>${esc(y.gain_client)}</b></div>` : ''}${y.difficulte ? `<div class="dfb d${y.difficulte}"><span>Difficulté pour un débutant</span><b>${DF[y.difficulte]}</b><small>${esc(y.difficulte_texte || '')}</small></div>` : ''}${y.invest_texte ? `<div class="inv"><span>Mise de départ</span><b>${esc(y.invest_texte)}</b>${y.invest_revente_texte ? `<small>${esc(y.invest_revente_texte)}</small>` : ''}</div>` : ''}</div>` : ''}</section>` : ''}
+      ${y.prix_propose || y.gain_client || y.invest_texte ? `<div class="money-box">${y.prix_propose ? `<div><span>Prix à proposer</span><b>${esc(y.prix_propose)}</b></div>` : ''}${y.gain_client ? `<div><span>Ce que tu gagnes</span><b>${esc(y.gain_client)}</b></div>` : ''}${dfN(y) ? `<div class="dfb d${dfN(y)}"><span>Difficulté pour un débutant</span><b>${DF[dfN(y)]}</b><small>${esc(y.difficulte_texte || '')}</small></div>` : ''}${y.invest_texte ? `<div class="inv"><span>Mise de départ</span><b>${esc(y.invest_texte)}</b>${y.invest_revente_texte ? `<small>${esc(y.invest_revente_texte)}</small>` : ''}</div>` : ''}</div>` : ''}</section>` : ''}
     <section class="band" style="padding-top:0"><h2>Le plan, étape par étape</h2><p class="note">Coche au fur et à mesure. ${done.length}/${pl.length} fait${done.length > 1 ? 'es' : 'e'}.</p>
       <ol class="plan" id="plan">${pl.map((x, i) => `<li class="${done.includes(i) ? 'done' : ''}" style="--i:${i}"><label class="ck"><input type="checkbox" data-i="${i}" ${done.includes(i) ? 'checked' : ''}><span class="num">${i + 1}</span></label>
         <div><b>${esc(x.t)}</b><p>${esc(x.d || '')}</p>${x.sub?.length ? `<ul>${x.sub.map(z => `<li>${esc(z)}</li>`).join('')}</ul>` : ''}${x.liste ? vListe(x.liste) : ''}${x.copy || x.copy2 ? `<div class="row-btn">${x.copy ? `<button type="button" class="btn sm cp" data-c="${i}">${esc(x.cl || 'Copier')}</button>` : ''}${x.copy2 ? `<button type="button" class="btn sm cp" data-c="${i}" data-k="2">${esc(x.cl2 || 'Copier')}</button>` : ''}</div>` : ''}</div></li>`).join('')}</ol>
@@ -312,7 +323,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
       </div></details>
       <details class="acc"><summary>Lignes rouges et sources officielles</summary><div class="dl">
         <section><h4>Lignes rouges</h4>${ul(a.risques_lignes_rouges)}</section>
-        <section><h4>Sources</h4><ul>${(a.sources || []).map(s => `<li>${link(s)}</li>`).join('')}</ul><p class="note">Confiance : ${esc(a.confiance)} · vérifiée le ${esc(fr(a.verifie_le))}</p>${a.historique?.length ? '<h4>Historique</h4>' + ul(a.historique.map(h => fr(h.date) + ' : ' + h.modif)) : ''}</section>
+        <section><h4>Sources</h4><ul>${(a.sources || []).map(s => `<li>${link(s)}</li>`).join('')}</ul><p class="note">Confiance : ${esc(a.confiance)} · vérifiée le ${esc(fr(a.verifie_le))}</p>${a.historique?.length ? '<h4>Historique</h4>' + ul(a.historique.map(h => fr(h.date) + ' : ' + clean(h.modif))) : ''}</section>
       </div></details>
     </section></div>
     <div class="fs">${vAvis(a)}
@@ -322,7 +333,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
       <label class="f" for="note">Mes notes<textarea id="note">${esc(s.note)}</textarea></label>
       <span class="note" id="saved">${Sync.mode === 'cloud' && !Sync.user ? 'Connecte-toi pour synchroniser ton suivi.' : ''}</span>
     </div></div></div>
-    <button type="button" class="fab" id="fab">Avis de l'équipe${n ? ' (' + n + ')' : ''}</button>`;
+    <button type="button" class="fab hide" id="fab">Avis de l'équipe${n ? ' (' + n + ')' : ''}</button>`;
   }
   async function copyText(t, okMsg) {
     try { await navigator.clipboard.writeText(t); toast(okMsg || 'Copié'); }
@@ -331,6 +342,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
   function bindFiche(a) {
     const rr = () => { const y = scrollY; route(); scrollTo(0, y); };
     if ($('closbtn')) { $('closbtn').onclick = () => { $('closf').hidden = false; $('closbtn').hidden = true; $('closc').focus(); }; $('closno').onclick = () => { $('closf').hidden = true; $('closbtn').hidden = false; }; $('closok').onclick = async () => { await setClos(a.id, true, $('closc').value.trim().slice(0, 1000)); rr(); }; }
+    $('back').onclick = e => { if (NAV > 0) { e.preventDefault(); history.back(); } };
     if ($('reopen')) $('reopen').onclick = async () => { await setClos(a.id, false); rr(); };
     const cur = () => S[a.id] || { aide_id: a.id, statut: 'a_etudier', favori: false, note: '' };
     const save = async patch => {
@@ -342,7 +354,9 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     $('favori').addEventListener('change', () => save({ favori: $('favori').checked }));
     $('note').addEventListener('input', () => save({ note: $('note').value }));
     $('fab').onclick = () => $('avis').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => $('fab') && $('fab').classList.toggle('hide', e.isIntersecting))).observe(document.querySelector('.fs'));
+    if ('IntersectionObserver' in window) { const vis = new Map(), fh = document.querySelector('.fhead'), fs = document.querySelector('.fs'); vis.set(fh, true);
+      const io = new IntersectionObserver(es => { es.forEach(e => vis.set(e.target, e.isIntersecting)); $('fab') && $('fab').classList.toggle('hide', [...vis.values()].some(Boolean)); });
+      [fh, fs].forEach(x => x && io.observe(x)); } else $('fab').classList.remove('hide');
     const pl = plan(a);
     $('plan').addEventListener('change', e => { const c = e.target.closest('input[data-i]'); if (!c) return; const i = +c.dataset.i; let d = stepsDone(a.id).filter(x => x !== i); if (c.checked) d.push(i); ls.set('steps:' + a.id, d); c.closest('li').classList.toggle('done', c.checked); const nn = $('plan').previousElementSibling; if (nn) nn.textContent = `Coche au fur et à mesure. ${d.length}/${pl.length} fait${d.length > 1 ? 'es' : 'e'}.`; if (c.checked && d.length === pl.length) toast('Plan terminé, bravo !'); });
     $('plan').addEventListener('click', e => { const b = e.target.closest('.cp'); if (b) copyText(b.dataset.k ? pl[+b.dataset.c].copy2 : pl[+b.dataset.c].copy, 'Copié : colle-le où tu veux'); });
@@ -354,17 +368,21 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const items = Object.values(S).filter(r => byId(r.aide_id) && !closR(r.aide_id) && (r.favori || r.statut !== 'a_etudier' || r.note)), CL = D.filter(a => closR(a.id));
     if (Sync.mode === 'cloud' && !Sync.user) return vLogin('Connecte-toi pour voir ton suivi.');
     return `<section class="band"><div class="wrap"><h1>Mon suivi</h1><p class="lede">Les aides sur lesquelles tu travailles, par étape. Change l'étape depuis la fiche de chaque aide.</p>
-    ${items.length ? '' : '<p class="empty">Rien pour l\'instant. Ouvre une aide et clique sur « Suivre cette aide » ou choisis une étape.</p>'}
+    ${items.length ? '' : '<p class="empty">Rien pour l\'instant. Dans <a href="#/decouvrir">Découvrir</a>, clique sur ♥ ; ou ouvre une aide et coche « Suivre ».</p>'}
     <div class="board">${ST.map(([k, l]) => { const its = items.filter(r => r.statut === k); return `<div class="col"><h3>${l}<span class="sub">${its.length}</span></h3>${its.map(r => { const a = byId(r.aide_id); return `<a class="mini" href="#/aide/${esc(a.id)}">${r.favori ? '<span class="star">★</span> ' : ''}<b>${esc(a.nom)}</b><div class="sub">${esc(fr(a.date_limite) || '')}${r.note ? ' · ' + esc(r.note.slice(0, 80)) : ''}</div></a>`; }).join('') || '<span class="empty">Aucune</span>'}</div>`; }).join('')}</div>
     <h2 style="margin-top:28px">Projets clos <span class="sub">${CL.length}</span></h2><p class="note">Les projets déjà essayés par l'équipe. Ils ne sont plus proposés. Ouvre-en un pour le rouvrir.</p>
     <div class="dead" id="clos-list">${CL.map(a => { const c = closR(a.id); return `<a href="#/aide/${esc(a.id)}"><b>${esc(fr(String(c.updated_at || '').slice(0, 10)) || '')}</b><span><b style="color:inherit;min-width:0">${esc(a.nom)}</b><br><span class="sub">Clos par ${esc(c.nom || 'un membre')}${c.commentaire ? ' : ' + esc(c.commentaire.slice(0, 120)) : ''}</span></span></a>`; }).join('') || '<p class="pad empty">Aucun projet clos.</p>'}</div></div></section>`;
   }
 
+  const clean = m => { const t = String(m || '').trim(); if (/^ajout\s*\(tour d'amélioration n°\s*\d+\)$/i.test(t)) return 'Nouvelle aide ajoutée';
+    const c = t.replace(/\(?tour d'amélioration n°\s*\d+\)?/gi, '').replace(/\s*\((?:lacune signalée par )?critique[^)]*\)/gi, '').replace(/ajout accessibilité Reda et champs business/gi, '').replace(/\(?fusion de [a-z0-9-]+\)?(\s*\([^)]*\))?/gi, 'regroupement avec une fiche proche')
+      .replace(/\s*;\s*(?=;|$)/g, '').replace(/^\s*;\s*/, '').replace(/\s{2,}/g, ' ').trim();
+    return c ? c.charAt(0).toUpperCase() + c.slice(1) : 'Fiche mise à jour'; };
   function vNouv() {
     const ev = [];
-    D.forEach(a => (a.historique || []).forEach(h => ev.push({ d: h.date, a, m: h.modif })));
+    D.forEach(a => (a.historique || []).forEach(h => ev.push({ d: h.date, a, m: h.modif_simple || clean(h.modif) })));
     ev.sort((x, y) => (y.d || '').localeCompare(x.d || ''));
-    return `<section class="band"><div class="wrap"><h1>Nouveautés</h1><p class="lede">Chaque création ou modification d'aide repérée par la veille, la plus récente en haut.</p>
+    return `<section class="band"><div class="wrap"><h1>Nouveautés</h1><p class="lede">Ce qui a changé dans les aides (nouvelles aides, montants, dates), le plus récent en haut. Clique sur une ligne pour ouvrir l'aide.</p>
     <div class="dead">${ev.slice(0, 150).map(e => `<a href="#/aide/${esc(e.a.id)}"><b>${esc(fr(e.d))}</b><span><b style="color:inherit;min-width:0">${esc(e.a.nom)}</b><br><span class="sub">${esc(e.m)}</span></span></a>`).join('') || '<p class="pad empty">Aucune nouveauté.</p>'}</div></div></section>`;
   }
 
@@ -399,10 +417,33 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
 
   function vGuide() {
     if (PB === null) { fetch('data/playbooks.md').then(r => r.ok ? r.text() : '').then(t => { PB = t; if (location.hash === '#/guide') route(); }).catch(() => { PB = ''; route(); }); return '<p class="pad">Chargement du guide…</p>'; }
-    const html = PB && window.marked ? marked.parse(PB.replace(/<[^>]*>/g, '')) : '<p>Le guide n\'a pas pu être chargé.</p>';
-    return `<section class="band"><div class="wrap"><div class="md">${html}</div></div></section>`;
+    let html = PB && window.marked ? marked.parse(PB.replace(/<[^>]*>/g, '')) : '<p>Le guide n\'a pas pu être chargé.</p>';
+    html = html.replace(/<a\s+href="([^"]*)"/gi, (m0, u) => /^https:/i.test(u) ? `<a href="${u}" target="_blank" rel="noopener"` : /^#/.test(u) ? m0 : '<a');
+    return `<section class="band"><div class="wrap"><h1>Comment ça marche</h1><p class="lede">Ce site te propose des idées de petits business qui marchent grâce aux aides de l'État. Voici comment lire une carte, puis les méthodes pour démarrer.</p>
+    <div class="md lire"><h2>Lire une carte</h2>
+    <h3>Le score sur 100</h3><p>Plus il est haut, plus l'idée est intéressante pour nous. Il mélange : 30 % le gain possible, 20 % ce qu'on peut automatiser, 15 % le fait de ne pas avoir besoin d'un diplôme ou d'un agrément (« habilitation »), 15 % la facilité pour un débutant, 10 % l'accessibilité, 10 % une petite mise de départ.</p>
+    <h3>Les badges</h3><dl class="glo">
+      <div><dt>Débutant : Facile, Moyen…</dt><dd>À quel point c'est dur à lancer quand on n'y connaît rien.</dd></div>
+      <div><dt>Matériel / produit</dt><dd>Tu vends un objet : il faut souvent l'acheter avant.</dd></div>
+      <div><dt>Service / formation / en ligne</dt><dd>Tu vends ton temps ou un service, sans stock.</dd></div>
+      <div><dt>Business de lien</dt><dd>Tu mets en relation une entreprise et un prestataire, et tu touches une commission.</dd></div>
+      <div><dt>Mise de départ</dt><dd>L'argent à sortir avant de gagner quelque chose.</dd></div>
+      <div><dt>Sans habilitation</dt><dd>Pas besoin de diplôme ou d'agrément officiel pour le faire.</dd></div>
+      <div><dt>Messages prêts à copier</dt><dd>Les e-mails et le script d'appel sont déjà écrits dans le plan.</dd></div>
+    </dl>
+    <h3>Les pastilles R, N, S</h3><p>C'est l'avis de Reda, Nasrat et Samy. Vert = validé, bleu = intéressé, jaune = à creuser, gris plein = pas pour nous, gris vide = pas encore d'avis.</p>
+    <h3>Clore un projet</h3><p>Si l'équipe a déjà essayé une idée et qu'on arrête, ouvre-la et clique sur « Déjà essayé ? Clore ce projet ». Elle reste visible mais grisée, et tu peux la rouvrir depuis Mon suivi. Pour ne plus la voir du tout, coche « Masquer les projets clos » dans le Classement.</p></div>
+    <div class="md">${html}</div></div></section>`;
   }
 
+  function vPlus() {
+    const dk = document.documentElement.dataset.theme === 'dark';
+    return `<section class="band"><div class="wrap narrow"><h1>Plus</h1><div class="plus">
+      <a href="#/nouveautes"><b>Nouveautés</b><span>Ce qui a changé dans les aides</span></a>
+      <a href="#/alertes"><b>Alertes et profil</b><span>Notifications sur ton téléphone et ton prénom</span></a>
+      <a href="#/guide"><b>Comment ça marche</b><span>Lire une carte, le score, les badges</span></a>
+      <button type="button" id="thm2">${dk ? 'Passer en thème clair' : 'Passer en thème sombre'}</button></div></div></section>`;
+  }
   function vLogin(msg, err) {
     if (Sync.mode !== 'cloud') return `<section class="band"><div class="wrap"><h1>Comptes pas encore activés</h1><p class="lede">L'application fonctionne pour l'instant sur cet appareil uniquement. Les comptes arrivent dès que la base Supabase est branchée.</p></div></section>`;
     return `<section class="band"><div class="wrap"><h1>Connexion</h1><p class="lede">${esc(msg || 'Accès sur invitation uniquement.')}</p>
@@ -424,15 +465,15 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
   }
 
   // ---------- Routeur ----------
-  const SY = new Map(); let lastH = location.hash;
+  const SY = new Map(); let lastH = location.hash, NAV = 0;
   window.addEventListener('scroll', () => { SY.set(lastH, scrollY); }, { passive: true });
   function route() {
     if (location.hash.startsWith('#/aide/')) SY.delete(location.hash);
     lastH = location.hash;
     const h = location.hash.replace(/^#\/?/, '');
     const [v, id] = h.split('/');
-    const key = v === 'aide' ? 'aides' : (v || 'home');
-    document.querySelectorAll('#nav a,#tabs a').forEach(a => a.classList.toggle('on', a.dataset.v === key));
+    const key = v === 'aide' ? 'aides' : (v || 'home'), tk = ['nouveautes', 'alertes', 'guide'].includes(key) ? 'plus' : key;
+    document.querySelectorAll('#nav a,#tabs a').forEach(a => { const on = a.dataset.v === (a.closest('#tabs') ? tk : key); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     let title = 'Business Aides de l\'État';
     if (auth.state === 'set-password') { app.innerHTML = vSetPw(); bindSetPw(); }
     else if (v === 'aide') { const a = byId(decodeURIComponent(id || '')); app.innerHTML = a ? vFiche(a) : vHome(); if (a) { bindFiche(a); title = a.nom; } else bindOpps($('opps')); }
@@ -441,7 +482,8 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     else if (v === 'suivi') { app.innerHTML = vSuivi(); bindLogin(); title = 'Mon suivi'; }
     else if (v === 'nouveautes') { app.innerHTML = vNouv(); title = 'Nouveautés'; }
     else if (v === 'alertes') { app.innerHTML = vAlertes(); bindAlertes(); bindLogin(); title = 'Alertes'; }
-    else if (v === 'guide') { app.innerHTML = vGuide(); title = 'Démarrer une activité'; }
+    else if (v === 'guide') { app.innerHTML = vGuide(); title = 'Comment ça marche'; }
+    else if (v === 'plus') { app.innerHTML = vPlus(); $('thm2').onclick = toggleTheme; title = 'Plus'; }
     else if (v === 'connexion') { app.innerHTML = vLogin(null, auth.error); bindLogin(); title = 'Connexion'; }
     else { app.innerHTML = vHome(); bindOpps($('opps')); }
     document.title = title;
@@ -458,7 +500,8 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     renderMe();
     try { const r = await fetch('data/aides.json', { cache: 'no-cache' }); D = await r.json(); } catch (e) { app.innerHTML = '<p class="pad">La base n\'a pas pu être chargée. Vérifie ta connexion.</p>'; return; }
     if (auth.state === 'in' || auth.state === 'local' || window.__store) await loadUser();
-    window.addEventListener('hashchange', route);
+    window.addEventListener('hashchange', () => { NAV++; route(); app.focus({ preventScroll: true }); });
+    document.querySelector('.skip')?.addEventListener('click', e => { e.preventDefault(); app.focus(); });
     window.addEventListener('focus', async () => { if (Sync.user) { S = await Sync.loadSuivi(); A = await Sync.loadAvis(); } });
     if (auth.error) location.hash = '#/connexion';
     route();
