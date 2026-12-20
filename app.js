@@ -44,16 +44,25 @@
   const eur0 = n => Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' €';
   const gUnit = a => { const s = syn(a), t = s.gain_texte || '', m = t.match(/€\s*(par\s+[^(,;]+)/i), mn = +s.gain_min || 0, mx = +s.gain_max || 0;
     return { r: mx ? (mn && mn !== mx ? eur0(mn).replace(/\s*€$/, '') + ' à ' + eur0(mx) : eur0(mx)) : '—', u: m ? m[1].trim() : 'par contrat' }; };
-  const sortScore = (x, y) => closed(x) - closed(y) || (syn(y).score_global || 0) - (syn(x).score_global || 0) || gMois(y) - gMois(x);
+  const sortScore = (x, y) => off(x) - off(y) || (syn(y).score_global || 0) - (syn(x).score_global || 0) || gMois(y) - gMois(x);
 
   // ---------- Avis de l'équipe ----------
   const TEAM = ['Reda', 'Nasrat', 'Samy'];
-  const VD = { valide: ['Validé', 'ok'], interesse: ['Intéressé', 'int'], a_creuser: ['À creuser', 'mid'], non: ['Pas pour nous', 'no'] };
+  const VD = { valide: ['Validé', 'ok'], interesse: ['Intéressé', 'int'], a_creuser: ['À creuser', 'mid'], non: ['Pas pour nous', 'no'], clos: ['Clos (déjà essayé)', 'no'] };
   let A = [];
   const myName = () => (P && P.nom) || '';
   const avisOf = id => A.filter(r => r.aide_id === id && (r.verdict || r.interet || r.commentaire));
   const team = id => { const L = avisOf(id), out = L.map(r => ({ n: r.nom || 'Membre', r })); TEAM.forEach(n => { if (!out.some(x => x.n.toLowerCase() === n.toLowerCase())) out.push({ n, r: null }); }); return out.sort((x, y) => { const ix = TEAM.indexOf(x.n), iy = TEAM.indexOf(y.n); return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy) || x.n.localeCompare(y.n, 'fr'); }); };
   const dots = id => `<span class="dots">${team(id).map(({ n, r }) => `<i class="av ${r ? (VD[r.verdict] || ['', 'mid'])[1] : 'none'}" title="${esc(n)} : ${esc(r ? (VD[r.verdict]?.[0] || 'avis donné') : 'pas encore d\'avis')}">${esc(n[0])}</i>`).join('')}</span>`;
+  const closR = id => { const L = A.filter(r => r.aide_id === id && r.verdict).sort((x, y) => String(y.updated_at || '').localeCompare(String(x.updated_at || ''))); const r = L[0]; return r && (r.verdict === 'clos' || (r.verdict === 'non' && /^\[CLOS\]/.test(r.commentaire || ''))) ? Object.assign({}, r, { commentaire: String(r.commentaire || '').replace(/^\[CLOS\]\s*/, '') }) : null; };
+  const off = a => closed(a) || !!closR(a.id);
+  async function setClos(id, yes, com) {
+    const prev = A.find(r => r.aide_id === id && r.user_id === Sync.me) || {};
+    const r = { aide_id: id, user_id: Sync.me, nom: myName() || prev.nom || 'Moi', verdict: yes ? 'clos' : 'a_creuser', interet: prev.interet || 0, commentaire: yes ? (com || prev.commentaire || '') : (prev.commentaire || ''), updated_at: new Date().toISOString() };
+    A = A.filter(x => !(x.aide_id === id && x.user_id === Sync.me)).concat(r);
+    if (!(await Sync.saveAvis(r)) && yes && Sync.mode === 'cloud') { Object.assign(r, { verdict: 'non', commentaire: ('[CLOS] ' + r.commentaire).slice(0, 1000) }); await Sync.saveAvis(r); }
+    toast(yes ? 'Projet clos. Tu peux le rouvrir depuis Mon suivi.' : 'Projet rouvert.');
+  }
   const validees = () => D.filter(a => avisOf(a.id).some(r => r.verdict === 'valide')).length;
 
   // ---------- Plan d'action étape par étape ----------
@@ -115,7 +124,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
       <div class="st1"><b>${esc(short(s.temps_texte || '–', 26))}</b><span>par client</span></div>
       <div class="st1"><b>${+s.automatisation || 0}<small>/10</small></b><span>automatisable</span></div>
     </div>`; };
-  const badges = a => { const s = syn(a); return `${(s.habilitation || 0) >= 8 ? '<span class="bdg ok">Sans habilitation</span>' : (s.habilitation || 0) >= 5 ? '<span class="bdg">Habilitation légère</span>' : '<span class="bdg warn2">Partenaire habilité requis</span>'}${a.kit ? '<span class="bdg kit">Kit prêt</span>' : ''}`; };
+  const badges = a => { const s = syn(a); return `${(s.habilitation || 0) >= 8 ? '<span class="bdg ok">Sans habilitation</span>' : (s.habilitation || 0) >= 5 ? '<span class="bdg">Habilitation légère</span>' : '<span class="bdg warn2">Partenaire habilité requis</span>'}${a.kit ? '<span class="bdg kit">Kit prêt</span>' : ''}${closR(a.id) ? '<span class="bdg warn2">Clos : déjà essayé</span>' : ''}`; };
   function opp(a, i) {
     const s = syn(a), cl = closed(a), p = plan(a);
     return `<article class="opp${cl ? ' cl' : ''}" style="--i:${Math.min(i, 12)}" data-id="${esc(a.id)}">
@@ -126,16 +135,17 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
       <button type="button" class="more" aria-expanded="false">Voir le plan en ${p.length} étapes <i aria-hidden="true"></i></button>
       <div class="exp"><div>
         <ol class="mini-steps">${p.map(x => `<li><span><b>${esc(x.t)}</b> ${esc(short(x.d, 110))}</span></li>`).join('')}</ol>
-        <div class="row-btn"><a class="btn pri" href="#/aide/${esc(a.id)}">Ouvrir le plan détaillé</a>${cl ? '' : `<a class="btn" href="${esc(claudeUrl(a))}" target="_blank" rel="noopener">Lancer avec Claude</a>`}</div>
+        <div class="row-btn"><a class="btn pri" href="#/aide/${esc(a.id)}">Ouvrir le plan détaillé</a>${cl ? '' : `<a class="btn" href="${esc(claudeUrl(a))}" target="_blank" rel="noopener">Lancer avec Claude</a>`}<button type="button" class="btn clos-b" data-clos="${closR(a.id) ? 0 : 1}">${closR(a.id) ? 'Rouvrir le projet' : 'Déjà essayé, clore'}</button></div>
       </div></div></article>`;
   }
   function bindOpps(root) {
+    root.addEventListener('click', async e => { const cb = e.target.closest('.clos-b'); if (cb) { const id = cb.closest('.opp').dataset.id; await setClos(id, cb.dataset.clos === '1'); const y = scrollY; route(); scrollTo(0, y); } });
     root.addEventListener('click', e => { const b = e.target.closest('.more'); if (!b) return; const c = b.closest('.opp'), o = !c.classList.contains('open'); c.classList.toggle('open', o); b.setAttribute('aria-expanded', o); b.firstChild.textContent = o ? 'Masquer le plan ' : `Voir le plan en ${c.querySelectorAll('.mini-steps li').length} étapes `; });
   }
 
   // ---------- Vues ----------
   function vHome() {
-    const L = D.filter(a => !closed(a)).sort(sortScore), top = L.slice(0, 10);
+    const L = D.filter(a => !off(a)).sort(sortScore), top = L.slice(0, 10);
     return `<header class="band hero"><div class="wrap"><h1>Les aides de l'État qui rapportent</h1>
     <p class="lede">Les ${L.length} meilleures opportunités, classées par gain, automatisation et accessibilité.</p>
     <div class="row-btn"><a class="btn pri big" href="#/decouvrir">Découvrir en glissant</a><a class="btn big" href="#/aides">Tout le classement</a></div>
@@ -147,7 +157,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
 
   // ---------- Découvrir : glisser à droite / à gauche ----------
   let SW = { hist: [] };
-  const queue = () => D.filter(a => !closed(a) && !A.some(r => r.aide_id === a.id && r.user_id === Sync.me && r.verdict)).sort(sortScore);
+  const queue = () => D.filter(a => !off(a) && !A.some(r => r.aide_id === a.id && r.user_id === Sync.me && r.verdict)).sort(sortScore);
   function swCard(a, cls) {
     const s = syn(a), p = plan(a);
     return `<article class="sw ${cls}" data-id="${esc(a.id)}"><span class="lab yes">Ça m'intéresse</span><span class="lab no">Pas pour moi</span>
@@ -236,10 +246,10 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const mine = A.find(r => r.aide_id === a.id && r.user_id === Sync.me) || { verdict: '', interet: 0, commentaire: '' };
     const need = Sync.mode === 'cloud' && !Sync.user;
     return `<aside class="panel" id="avis"><h3>Avis de l'équipe</h3>
-      <div class="tm">${team(a.id).map(({ n, r }) => `<div class="tr"><i class="av ${r ? (VD[r.verdict] || ['', 'mid'])[1] : 'none'}">${esc(n[0])}</i><div><b>${esc(n)}</b> ${r && VD[r.verdict] ? `<span class="vd ${VD[r.verdict][1]}">${VD[r.verdict][0]}</span>` : '<span class="sub">pas encore d\'avis</span>'}${r && r.interet ? (k => `<div class="stars" aria-label="Intérêt ${k} sur 5">${'★'.repeat(k)}<span>${'★'.repeat(5 - k)}</span></div>`)(Math.max(0, Math.min(5, r.interet | 0))) : ''}${r && r.commentaire ? `<p class="cm">${esc(r.commentaire)}</p>` : ''}</div></div>`).join('')}</div>
+      <div class="tm">${team(a.id).map(({ n, r }) => `<div class="tr"><i class="av ${r ? (VD[r.verdict] || ['', 'mid'])[1] : 'none'}">${esc(n[0])}</i><div><b>${esc(n)}</b> ${r && VD[r.verdict] ? `<span class="vd ${VD[r.verdict][1]}">${VD[r.verdict][0]}</span>` : '<span class="sub">pas encore d\'avis</span>'}${r && r.interet ? (k => `<div class="stars" aria-label="Intérêt ${k} sur 5">${'★'.repeat(k)}<span>${'★'.repeat(5 - k)}</span></div>`)(Math.max(0, Math.min(5, r.interet | 0))) : ''}${r && r.commentaire ? `<p class="cm">${esc(String(r.commentaire).replace(/^\[CLOS\]\s*/, ''))}</p>` : ''}</div></div>`).join('')}</div>
       ${need ? '<p class="note"><a href="#/connexion">Connecte-toi</a> pour donner ton avis.</p>' : `<div class="my"><h4>Mon avis${myName() ? ' (' + esc(myName()) + ')' : ''}</h4>
         ${myName() ? '' : `<label class="f" for="who">Je suis<select id="who"><option value="">Choisir…</option>${TEAM.map(n => `<option>${n}</option>`).join('')}<option value="Autre">Autre</option></select></label>`}
-        <div class="seg sm" id="vd">${Object.entries(VD).map(([k, [l, c]]) => `<button type="button" class="${c}" data-v="${k}" aria-pressed="${mine.verdict === k}">${l}</button>`).join('')}</div>
+        <div class="seg sm" id="vd">${Object.entries(VD).filter(([k]) => k !== 'clos').map(([k, [l, c]]) => `<button type="button" class="${c}" data-v="${k}" aria-pressed="${mine.verdict === k}">${l}</button>`).join('')}</div>
         <div class="rate" id="rate" role="group" aria-label="Intérêt">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}" aria-pressed="${n <= mine.interet}" aria-label="Intérêt ${n} sur 5">★</button>`).join('')}<span class="note">intérêt</span></div>
         <textarea id="cmt" placeholder="Un commentaire pour l'équipe (facultatif)" maxlength="1000">${esc(mine.commentaire)}</textarea>
         <button class="pri" id="sav" type="button">Enregistrer mon avis</button><span class="note" id="amsg"></span></div>`}
@@ -272,6 +282,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     <div class="fhead">${ring(cl ? 0 : y.score_global, true)}${stats(a, true)}</div>
     <div class="bdgs">${badges(a)}</div>
     ${cl ? '' : `<div class="row-btn" style="margin-top:16px"><a class="btn pri big" id="claude" href="${esc(claudeUrl(a))}" target="_blank" rel="noopener">Lancer le projet avec Claude</a><button type="button" class="btn big" id="cprompt">Copier le prompt</button></div>`}
+    ${(c => c ? `<div class="closban"><p><b>Projet clos</b> par ${esc(c.nom || 'un membre')}${c.updated_at ? ' le ' + esc(fr(String(c.updated_at).slice(0, 10))) : ''}${c.commentaire ? ' : « ' + esc(c.commentaire) + ' »' : ''}</p><button type="button" class="btn" id="reopen">Rouvrir le projet</button></div>` : `<div class="closzone"><button type="button" class="btn ghost" id="closbtn">Déjà essayé ? Clore ce projet</button><div id="closf" hidden><label class="f" for="closc">Qu'avez-vous essayé, et pourquoi on arrête ? (facultatif)<textarea id="closc" maxlength="1000" placeholder="Ex. 20 entreprises appelées, aucune intéressée"></textarea></label><div class="row-btn"><button type="button" class="btn pri" id="closok">Clore le projet</button><button type="button" class="btn" id="closno">Annuler</button></div></div></div>`)(closR(a.id))}
     </header>
     ${y.en_clair ? `<section class="band" style="padding-top:0"><div class="clair"><h2>En clair</h2><p>${esc(y.en_clair)}</p>${y.glossaire?.length ? `<h3>Les mots à connaître</h3><dl class="glo">${y.glossaire.map(g => `<div><dt>${esc(g.mot)}</dt><dd>${esc(g.sens)}</dd></div>`).join('')}</dl>` : ''}</div>
       ${y.prix_propose || y.gain_client ? `<div class="money-box">${y.prix_propose ? `<div><span>Prix à proposer</span><b>${esc(y.prix_propose)}</b></div>` : ''}${y.gain_client ? `<div><span>Ce que tu gagnes</span><b>${esc(y.gain_client)}</b></div>` : ''}</div>` : ''}</section>` : ''}
@@ -314,6 +325,9 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     catch (_) { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast(okMsg || 'Copié'); } catch (e) { toast('Copie impossible'); } ta.remove(); }
   }
   function bindFiche(a) {
+    const rr = () => { const y = scrollY; route(); scrollTo(0, y); };
+    if ($('closbtn')) { $('closbtn').onclick = () => { $('closf').hidden = false; $('closbtn').hidden = true; $('closc').focus(); }; $('closno').onclick = () => { $('closf').hidden = true; $('closbtn').hidden = false; }; $('closok').onclick = async () => { await setClos(a.id, true, $('closc').value.trim().slice(0, 1000)); rr(); }; }
+    if ($('reopen')) $('reopen').onclick = async () => { await setClos(a.id, false); rr(); };
     const cur = () => S[a.id] || { aide_id: a.id, statut: 'a_etudier', favori: false, note: '' };
     const save = async patch => {
       const r = Object.assign({}, cur(), patch, { aide_id: a.id }); S[a.id] = r;
@@ -333,11 +347,13 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
   }
 
   function vSuivi() {
-    const items = Object.values(S).filter(r => byId(r.aide_id) && (r.favori || r.statut !== 'a_etudier' || r.note));
+    const items = Object.values(S).filter(r => byId(r.aide_id) && !closR(r.aide_id) && (r.favori || r.statut !== 'a_etudier' || r.note)), CL = D.filter(a => closR(a.id));
     if (Sync.mode === 'cloud' && !Sync.user) return vLogin('Connecte-toi pour voir ton suivi.');
     return `<section class="band"><div class="wrap"><h1>Mon suivi</h1><p class="lede">Les aides sur lesquelles tu travailles, par étape. Change l'étape depuis la fiche de chaque aide.</p>
     ${items.length ? '' : '<p class="empty">Rien pour l\'instant. Ouvre une aide et clique sur « Suivre cette aide » ou choisis une étape.</p>'}
-    <div class="board">${ST.map(([k, l]) => { const its = items.filter(r => r.statut === k); return `<div class="col"><h3>${l}<span class="sub">${its.length}</span></h3>${its.map(r => { const a = byId(r.aide_id); return `<a class="mini" href="#/aide/${esc(a.id)}">${r.favori ? '<span class="star">★</span> ' : ''}<b>${esc(a.nom)}</b><div class="sub">${esc(fr(a.date_limite) || '')}${r.note ? ' · ' + esc(r.note.slice(0, 80)) : ''}</div></a>`; }).join('') || '<span class="empty">Aucune</span>'}</div>`; }).join('')}</div></div></section>`;
+    <div class="board">${ST.map(([k, l]) => { const its = items.filter(r => r.statut === k); return `<div class="col"><h3>${l}<span class="sub">${its.length}</span></h3>${its.map(r => { const a = byId(r.aide_id); return `<a class="mini" href="#/aide/${esc(a.id)}">${r.favori ? '<span class="star">★</span> ' : ''}<b>${esc(a.nom)}</b><div class="sub">${esc(fr(a.date_limite) || '')}${r.note ? ' · ' + esc(r.note.slice(0, 80)) : ''}</div></a>`; }).join('') || '<span class="empty">Aucune</span>'}</div>`; }).join('')}</div>
+    <h2 style="margin-top:28px">Projets clos <span class="sub">${CL.length}</span></h2><p class="note">Les projets déjà essayés par l'équipe. Ils ne sont plus proposés. Ouvre-en un pour le rouvrir.</p>
+    <div class="dead" id="clos-list">${CL.map(a => { const c = closR(a.id); return `<a href="#/aide/${esc(a.id)}"><b>${esc(fr(String(c.updated_at || '').slice(0, 10)) || '')}</b><span><b style="color:inherit;min-width:0">${esc(a.nom)}</b><br><span class="sub">Clos par ${esc(c.nom || 'un membre')}${c.commentaire ? ' : ' + esc(c.commentaire.slice(0, 120)) : ''}</span></span></a>`; }).join('') || '<p class="pad empty">Aucun projet clos.</p>'}</div></div></section>`;
   }
 
   function vNouv() {

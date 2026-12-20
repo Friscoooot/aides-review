@@ -106,3 +106,7 @@ begin
 end $$;
 drop trigger if exists avis_nom on public.avis;
 create trigger avis_nom before insert or update on public.avis for each row execute function public.avis_set_nom();
+
+-- v2.2 : verdict « clos » (projet déjà essayé, clos pour l'équipe ; rouvrir = nouvel avis plus récent).
+alter table public.avis drop constraint if exists avis_verdict_check;
+alter table public.avis add constraint avis_verdict_check check (verdict in ('','valide','interesse','a_creuser','non','clos'));
