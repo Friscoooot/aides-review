@@ -15,7 +15,7 @@
   const ls = { get(k, d) { try { const v = localStorage.getItem('aides:' + k); return v == null ? d : JSON.parse(v); } catch (_) { return d; } }, set(k, v) { try { localStorage.setItem('aides:' + k, JSON.stringify(v)); } catch (_) {} } };
   const link = s => /^https:\/\//.test(s?.url || '') ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.titre || s.url)}</a>` : esc(s?.titre || '');
 
-  let D = [], S = {}, P = null, PB = null, auth = { state: 'local' }, F = Object.assign({ q: '', th: '', st: '', srt: 'score', fav: false, val: false }, ls.get('filters', {}));
+  let D = [], S = {}, P = null, PB = null, auth = { state: 'local' }, F = Object.assign({ q: '', th: '', st: '', srt: 'score', nat: '', fav: false, val: false }, ls.get('filters', {}));
   const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); };
   const live = () => D.filter(a => a.statut !== 'fermée');
   const byId = id => D.find(a => a.id === id);
@@ -124,7 +124,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
       <div class="st1"><b>${esc(short(s.temps_texte || '–', 26))}</b><span>par client</span></div>
       <div class="st1"><b>${+s.automatisation || 0}<small>/10</small></b><span>automatisable</span></div>
     </div>`; };
-  const badges = a => { const s = syn(a); return `${(s.habilitation || 0) >= 8 ? '<span class="bdg ok">Sans habilitation</span>' : (s.habilitation || 0) >= 5 ? '<span class="bdg">Habilitation légère</span>' : '<span class="bdg warn2">Partenaire habilité requis</span>'}${a.kit ? '<span class="bdg kit">Kit prêt</span>' : ''}${closR(a.id) ? '<span class="bdg warn2">Clos : déjà essayé</span>' : ''}`; };
+  const badges = a => { const s = syn(a); return `${s.nature ? (s.nature === 'produit' ? '<span class="bdg prod">Matériel / produit</span>' : '<span class="bdg serv">Service / formation / en ligne</span>') : ''}${s.lien ? '<span class="bdg lien">Business de lien</span>' : ''}${s.invest_texte ? `<span class="bdg inv">Mise de départ : ${esc(String(s.invest_texte).split(' (')[0])}</span>` : ''}${(s.habilitation || 0) >= 8 ? '<span class="bdg ok">Sans habilitation</span>' : (s.habilitation || 0) >= 5 ? '<span class="bdg">Habilitation légère</span>' : '<span class="bdg warn2">Partenaire habilité requis</span>'}${a.kit ? '<span class="bdg kit">Kit prêt</span>' : ''}${closR(a.id) ? '<span class="bdg warn2">Clos : déjà essayé</span>' : ''}`; };
   function opp(a, i) {
     const s = syn(a), cl = closed(a), p = plan(a);
     return `<article class="opp${cl ? ' cl' : ''}" style="--i:${Math.min(i, 12)}" data-id="${esc(a.id)}">
@@ -210,7 +210,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
 
   function rows() {
     const q = F.q.trim().toLowerCase();
-    const r = D.filter(a => (!F.th || a.thematique === F.th) && (!F.st || a.statut === F.st) && (!F.fav || S[a.id]?.favori) && (!F.val || avisOf(a.id).some(x => x.verdict === 'valide')) && (!q || [a.nom, a.financeur, a.montant_resume, a.beneficiaires, a.id, syn(a).accroche].join(' ').toLowerCase().includes(q)));
+    const r = D.filter(a => (!F.th || a.thematique === F.th) && (!F.st || a.statut === F.st) && (!F.nat || (F.nat === 'lien' ? syn(a).lien : syn(a).nature === F.nat)) && (!F.fav || S[a.id]?.favori) && (!F.val || avisOf(a.id).some(x => x.verdict === 'valide')) && (!q || [a.nom, a.financeur, a.montant_resume, a.beneficiaires, a.id, syn(a).accroche].join(' ').toLowerCase().includes(q)));
     const k = { gain: a => gMois(a), auto: a => syn(a).automatisation || 0, hab: a => syn(a).habilitation || 0, acc: a => acc(a) }[F.srt];
     if (F.srt === 'nom') r.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
     else if (F.srt === 'date') r.sort((a, b) => (/^\d/.test(a.date_limite || '') ? a.date_limite : '9').localeCompare(/^\d/.test(b.date_limite || '') ? b.date_limite : '9'));
@@ -230,13 +230,14 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     <label class="f" for="srt">Trier par<select id="srt"><option value="score">Score global</option><option value="gain">Gain mensuel</option><option value="auto">Automatisation</option><option value="hab">Sans habilitation</option><option value="acc">Accessibilité</option><option value="date">Date limite</option><option value="nom">Nom</option></select></label>
     <label class="f" for="th">Thème<select id="th"><option value="">Tous</option>${opts}</select></label>
     <label class="f" for="st">Statut<select id="st"><option value="">Tous</option><option value="ouverte">Ouverte</option><option value="à venir">À venir</option><option value="à confirmer">À confirmer</option><option value="fermée">Fermée</option></select></label>
+    <label class="f" for="nat">Type<select id="nat"><option value="">Tous</option><option value="produit">Matériel / produit</option><option value="service">Service / formation / en ligne</option><option value="lien">Business de lien</option></select></label>
     <label class="chk"><input id="val" type="checkbox"> Validées par l'équipe</label>
     <label class="chk"><input id="fav" type="checkbox"> Mes aides suivies</label><span class="count" id="cnt"></span></div>
     <div class="opps" id="lr"></div></div></section>`;
   }
   function bindAides() {
     if (!['score', 'gain', 'auto', 'hab', 'acc', 'date', 'nom'].includes(F.srt)) F.srt = 'score';
-    ['q', 'th', 'st', 'srt'].forEach(i => { $(i).value = F[i]; $(i).addEventListener('input', () => { F[i] = $(i).value; ls.set('filters', F); drawRows(); }); });
+    ['q', 'th', 'st', 'srt', 'nat'].forEach(i => { $(i).value = F[i]; $(i).addEventListener('input', () => { F[i] = $(i).value; ls.set('filters', F); drawRows(); }); });
     ['fav', 'val'].forEach(i => { $(i).checked = !!F[i]; $(i).addEventListener('change', () => { F[i] = $(i).checked; ls.set('filters', F); drawRows(); }); });
     bindOpps($('lr'));
     drawRows();
@@ -285,7 +286,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     ${(c => c ? `<div class="closban"><p><b>Projet clos</b> par ${esc(c.nom || 'un membre')}${c.updated_at ? ' le ' + esc(fr(String(c.updated_at).slice(0, 10))) : ''}${c.commentaire ? ' : « ' + esc(c.commentaire) + ' »' : ''}</p><button type="button" class="btn" id="reopen">Rouvrir le projet</button></div>` : `<div class="closzone"><button type="button" class="btn ghost" id="closbtn">Déjà essayé ? Clore ce projet</button><div id="closf" hidden><label class="f" for="closc">Qu'avez-vous essayé, et pourquoi on arrête ? (facultatif)<textarea id="closc" maxlength="1000" placeholder="Ex. 20 entreprises appelées, aucune intéressée"></textarea></label><div class="row-btn"><button type="button" class="btn pri" id="closok">Clore le projet</button><button type="button" class="btn" id="closno">Annuler</button></div></div></div>`)(closR(a.id))}
     </header>
     ${y.en_clair ? `<section class="band" style="padding-top:0"><div class="clair"><h2>En clair</h2><p>${esc(y.en_clair)}</p>${y.glossaire?.length ? `<h3>Les mots à connaître</h3><dl class="glo">${y.glossaire.map(g => `<div><dt>${esc(g.mot)}</dt><dd>${esc(g.sens)}</dd></div>`).join('')}</dl>` : ''}</div>
-      ${y.prix_propose || y.gain_client ? `<div class="money-box">${y.prix_propose ? `<div><span>Prix à proposer</span><b>${esc(y.prix_propose)}</b></div>` : ''}${y.gain_client ? `<div><span>Ce que tu gagnes</span><b>${esc(y.gain_client)}</b></div>` : ''}</div>` : ''}</section>` : ''}
+      ${y.prix_propose || y.gain_client || y.invest_texte ? `<div class="money-box">${y.prix_propose ? `<div><span>Prix à proposer</span><b>${esc(y.prix_propose)}</b></div>` : ''}${y.gain_client ? `<div><span>Ce que tu gagnes</span><b>${esc(y.gain_client)}</b></div>` : ''}${y.invest_texte ? `<div class="inv"><span>Mise de départ</span><b>${esc(y.invest_texte)}</b>${y.invest_revente_texte ? `<small>${esc(y.invest_revente_texte)}</small>` : ''}</div>` : ''}</div>` : ''}</section>` : ''}
     <section class="band" style="padding-top:0"><h2>Le plan, étape par étape</h2><p class="note">Coche au fur et à mesure. ${done.length}/${pl.length} fait${done.length > 1 ? 'es' : 'e'}.</p>
       <ol class="plan" id="plan">${pl.map((x, i) => `<li class="${done.includes(i) ? 'done' : ''}" style="--i:${i}"><label class="ck"><input type="checkbox" data-i="${i}" ${done.includes(i) ? 'checked' : ''}><span class="num">${i + 1}</span></label>
         <div><b>${esc(x.t)}</b><p>${esc(x.d || '')}</p>${x.sub?.length ? `<ul>${x.sub.map(z => `<li>${esc(z)}</li>`).join('')}</ul>` : ''}${x.liste ? vListe(x.liste) : ''}${x.copy || x.copy2 ? `<div class="row-btn">${x.copy ? `<button type="button" class="btn sm cp" data-c="${i}">${esc(x.cl || 'Copier')}</button>` : ''}${x.copy2 ? `<button type="button" class="btn sm cp" data-c="${i}" data-k="2">${esc(x.cl2 || 'Copier')}</button>` : ''}</div>` : ''}</div></li>`).join('')}</ol>

@@ -286,7 +286,13 @@
      "finess.esante.gouv.fr (fichier officiel des établissements de santé) : liste des EHPAD de ton département"
     ],
     "astuce": "Copie nom, téléphone et site de chaque entreprise dans un tableur : tu fais 20 entreprises en 30 minutes."
-   }
+   },
+   "nature": "produit",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": "3 000 à 15 000 € de stock si tu revends toi-même le matériel (tables élévatrices, chariots électriques, aides à la manutention)"
   },
   "kit": {
    "cibles": {
@@ -571,7 +577,13 @@
      "Annuaire de la CMA (chambre de métiers et de l'artisanat) de ton département"
     ],
     "astuce": "Regroupe les garages par quartier dans ton tableur : tu en visites 15 dans la même journée."
-   }
+   },
+   "nature": "produit",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": "3 000 à 10 000 € de stock si tu revends toi-même armoires ventilées, fontaines de dégraissage et aspirateurs"
   },
   "kit": {
    "cibles": {
@@ -829,7 +841,13 @@
      "Annuaire de la CCI Hauts-de-France (chambre de commerce et d'industrie)"
     ],
     "astuce": "Commence par une seule ville : 20 PME industrielles notées dans un tableur en 30 minutes."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -1047,7 +1065,13 @@
      "Annuaire de la CCI Normandie (chambre de commerce et d'industrie)"
     ],
     "astuce": "Écarte tout de suite les secteurs exclus dans ton tableur : tu gagnes du temps au téléphone."
-   }
+   },
+   "nature": "service",
+   "lien": false,
+   "invest_min": 300,
+   "invest_max": 1000,
+   "invest_texte": "300 à 1 000 € (assurance pro, contrat type avec le consultant)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -1263,7 +1287,13 @@
      "Annuaire de la CCI (chambre de commerce et d'industrie) de ton département"
     ],
     "astuce": "Note dans ton tableur le site web de chaque PME : ceux qui parlent de numérique répondent plus vite."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 150,
+   "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
+   "invest_revente_texte": ""
   },
   "kit": {
    "cibles": {
@@ -1542,7 +1572,13 @@
      "Annuaire de la CCI (chambre de commerce et d'industrie) de ton département"
     ],
     "astuce": "Prends une seule rue commerçante : tu notes 20 restaurants en 30 minutes sur Google Maps."
-   }
+   },
+   "nature": "produit",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": "5 000 à 20 000 € de stock si tu revends toi-même garde-corps, plateformes et mini-nacelles"
   },
   "kit": {
    "cibles": {
@@ -1836,7 +1872,13 @@
      "Annuaire de la CAPEB ou de la CMA (chambre de métiers et de l'artisanat) de ton département"
     ],
     "astuce": "Note les artisans qui montrent des chantiers en hauteur sur leurs photos Google : ce sont les plus intéressés."
-   }
+   },
+   "nature": "produit",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": "10 000 à 40 000 € de stock si tu revends toi-même échafaudages et garde-corps (plus un local et un véhicule pour livrer)"
   },
   "kit": {
    "cibles": {
@@ -2085,7 +2127,13 @@
      "Liste des entreprises d'un parc d'activités, souvent sur le site de la mairie ou de l'intercommunalité"
     ],
     "astuce": "Vise les entreprises proches d'une piste cyclable : regarde la carte vélo de Google Maps. Pour la zone industrielle, note les entreprises visibles sur la carte."
-   }
+   },
+   "nature": "produit",
+   "lien": false,
+   "invest_min": 50,
+   "invest_max": 300,
+   "invest_texte": "50 à 300 € (petit site, paiement en ligne, modèles de documents)",
+   "invest_revente_texte": "5 000 à 20 000 € de stock si tu revends toi-même des vélos électriques aux entreprises"
   }
  },
  {
@@ -2283,7 +2331,13 @@
      "Liste des consultants IA retenus : à demander à la Région Sud"
     ],
     "astuce": "Vérifie la date de création dans l'annuaire : garde seulement les entreprises de plus d'un an."
-   }
+   },
+   "nature": "service",
+   "lien": false,
+   "invest_min": 100,
+   "invest_max": 300,
+   "invest_texte": "100 à 300 € (assurance pro, démonstration de l'outil IA)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -2519,7 +2573,13 @@
      "Annuaire de la CMA (chambre de métiers et de l'artisanat) de ton département"
     ],
     "astuce": "Prépare un tableur avec le calcul type : part OPCO, puis 70 % du reste. Tu le montres en 2 minutes."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": ""
   },
   "kit": {
    "cibles": {
@@ -2797,7 +2857,13 @@
      "Plan de la zone artisanale de ta ville, souvent sur le site de l'intercommunalité"
     ],
     "astuce": "Prends une zone artisanale entière : tu notes tous les ateliers en 30 minutes et tu les visites en une journée."
-   }
+   },
+   "nature": "produit",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": "5 000 à 25 000 € de stock si tu revends toi-même tables aspirantes et systèmes de captage (plus un installateur pour la pose)"
   },
   "kit": {
    "cibles": {
@@ -3058,7 +3124,13 @@
      "Liste des intercommunalités participantes sur region.bretagne.bzh/passcommerce"
     ],
     "astuce": "Sur Google Maps, repère les commerces sans site web : ce sont tes premiers clients."
-   }
+   },
+   "nature": "produit",
+   "lien": false,
+   "invest_min": 100,
+   "invest_max": 500,
+   "invest_texte": "100 à 500 € (outil de création de site, nom de domaine)",
+   "invest_revente_texte": "Peu adapté à la revente : ce sont surtout des travaux (vitrine, enseigne, mise aux normes) ; il faudrait être artisan ou sous-traiter, 2 000 à 10 000 € d'avance de chantier"
   }
  },
  {
@@ -3271,7 +3343,13 @@
      "Liste des experts DATA/IA : à demander à la Région Grand Est"
     ],
     "astuce": "Écarte d'emblée le négoce et le conseil dans ton tableur : ils sont exclus."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -3492,7 +3570,13 @@
      "Liste publique des organismes certifiés Qualiopi sur data.gouv.fr, pour trouver ton partenaire"
     ],
     "astuce": "Note dans ton tableur l'OPCO probable selon le code d'activité : tu sais tout de suite si l'aide s'applique."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
+   "invest_revente_texte": ""
   },
   "kit": {
    "cibles": {
@@ -3764,7 +3848,13 @@
      "Liste des experts Décarbon'Action sur le site de Bpifrance, pour tes partenaires"
     ],
     "astuce": "Demande aux experts-comptables de ta ville de te présenter leurs clients industriels."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": ""
   },
   "kit": {
    "cibles": {
@@ -4021,7 +4111,13 @@
      "Liste des experts Diag Innovation sur le site de Bpifrance, pour tes partenaires"
     ],
     "astuce": "Commence par les start-up d'un seul incubateur : elles sont toutes au même endroit et listées en ligne."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 150,
+   "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
+   "invest_revente_texte": ""
   },
   "kit": {
    "cibles": {
@@ -4312,7 +4408,13 @@
      "Offres d'emploi « préventeur » ou « animateur prévention » sur France Travail : ces entreprises recrutent déjà"
     ],
     "astuce": "Cherche les offres d'emploi de préventeur : chaque entreprise qui recrute est un client prêt."
-   }
+   },
+   "nature": "service",
+   "lien": false,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": ""
   },
   "kit": {
    "cibles": {
@@ -4584,7 +4686,13 @@
      "Annuaire de l'ordre des experts-comptables de ta région, pour trouver des relais"
     ],
     "astuce": "Regarde les actualités « nouveau produit » sur le site des PME : note la date de lancement dans ton tableur."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 150,
+   "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
+   "invest_revente_texte": ""
   },
   "kit": {
    "cibles": {
@@ -4849,7 +4957,13 @@
      "Annuaire de l'ordre des experts-comptables Paris Île-de-France, pour trouver des relais"
     ],
     "astuce": "Supprime d'abord les secteurs exclus dans ton tableur : il te reste seulement les vrais clients."
-   }
+   },
+   "nature": "produit",
+   "lien": false,
+   "invest_min": 0,
+   "invest_max": 300,
+   "invest_texte": "0 à 300 € (tableur, modèles de dossier, visio)",
+   "invest_revente_texte": "Variable : 10 000 € et plus si tu revends toi-même les machines financées, car chaque projet est différent ; peu adapté au stock"
   },
   "kit": {
    "cibles": {
@@ -5134,7 +5248,13 @@
      "Observatoire DPE de l'ADEME (data.ademe.fr) : repère les immeubles mal notés (étiquettes E, F, G) de ta ville."
     ],
     "astuce": "Classe les immeubles par syndic : un seul appel à un syndic peut couvrir 10 immeubles. Note le nom du gestionnaire dans ton tableur."
-   }
+   },
+   "nature": "produit",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": "Pas de revente possible seul : les travaux doivent être faits par une entreprise RGE (label obligatoire), soit plusieurs dizaines de milliers d'euros pour monter une telle entreprise"
   }
  },
  {
@@ -5346,7 +5466,13 @@
      "Base SIRENE de l'Insee sur data.gouv.fr (fichier officiel gratuit des entreprises) : filtre par date de création (plus de 2 ans)."
     ],
     "astuce": "Exporte la liste filtrée, puis ajoute le téléphone depuis Google Maps. Copie le nom, le téléphone, le site et le nom du gérant dans un tableur. Compte 20 entreprises en 30 minutes."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -5560,7 +5686,13 @@
      "Site de l'INRS (inrs.fr) : pour vérifier qu'un formateur est bien certifié."
     ],
     "astuce": "Copie le nom, le téléphone, le site et le nom du gérant dans un tableur. Compte 20 entreprises en 30 minutes."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": ""
   },
   "kit": {
    "cibles": {
@@ -5829,7 +5961,13 @@
      "Annuaire de la CMA Hauts-de-France (chambre des métiers) : pour trouver les artisans."
     ],
     "astuce": "Commence par ta ville et les 5 métiers les plus courants. Copie le nom, le téléphone, le site et le nom du gérant dans un tableur. Compte 20 entreprises en 30 minutes."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -6047,7 +6185,13 @@
      "Registre national des copropriétés (registre-coproprietes.gouv.fr) : pour repérer les copropriétés de bureaux."
     ],
     "astuce": "Sur Google Maps, regarde les photos : des camionnettes garées devant le local montrent un bon client. Copie le nom, le téléphone, le site et le nom du gérant dans un tableur. Compte 20 entreprises en 30 minutes."
-   }
+   },
+   "nature": "produit",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, fiche de relevé)",
+   "invest_revente_texte": "5 000 à 20 000 € de stock si tu revends toi-même les bornes (plus un électricien qualifié IRVE pour les poser)"
   }
  },
  {
@@ -6278,7 +6422,13 @@
      "Liste des prestataires PASSI sur cyber.gouv.fr (site de l'ANSSI)."
     ],
     "astuce": "Cherche sur LinkedIn le nom du responsable informatique de chaque PME. Copie le nom, le téléphone, le site et le nom du gérant dans un tableur. Compte 20 entreprises en 30 minutes."
-   }
+   },
+   "nature": "service",
+   "lien": false,
+   "invest_min": 200,
+   "invest_max": 800,
+   "invest_texte": "200 à 800 € (assurance pro, questionnaire NIS 2, support d'atelier)",
+   "invest_revente_texte": ""
   },
   "kit": {
    "cibles": {
@@ -6537,7 +6687,13 @@
      "Annuaire des TIH de l'Agefiph (organisme pour l'emploi des personnes handicapées)."
     ],
     "astuce": "Copie le nom, le téléphone, le site et le nom du gérant dans un tableur. Compte 20 entreprises en 30 minutes."
-   }
+   },
+   "nature": "service",
+   "lien": false,
+   "invest_min": 100,
+   "invest_max": 500,
+   "invest_texte": "100 à 500 € (tableur de calcul, assurance pro)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -6764,7 +6920,13 @@
      "France Compétences (francecompetences.fr) : vérifie qu'un titre est bien au RNCP."
     ],
     "astuce": "Cherche sur LinkedIn le nom du DRH de chaque entreprise. Copie le nom, le téléphone, le site et le nom du gérant dans un tableur. Compte 20 entreprises en 30 minutes."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -6989,7 +7151,13 @@
      "Site de l'INRS (inrs.fr) : fiches sur l'amiante et le matériel accepté, pour bien parler au client."
     ],
     "astuce": "Copie le nom, le téléphone, le site et le nom du gérant dans un tableur. Compte 20 entreprises en 30 minutes."
-   }
+   },
+   "nature": "produit",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": "5 000 à 20 000 € de stock si tu revends toi-même aspirateurs THE et équipements respiratoires"
   }
  },
  {
@@ -7209,7 +7377,13 @@
      "Avis Google Maps et offres d'emploi répétées sur Indeed : signes possibles de turnover."
     ],
     "astuce": "Copie le nom, le téléphone, le site et le nom du gérant dans un tableur. Compte 20 entreprises en 30 minutes."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 150,
+   "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -7428,7 +7602,13 @@
      "Données ouvertes de l'ADEME (data.ademe.fr) : liste des audits déjà déposés, pour voir qui manque."
     ],
     "astuce": "Commence par les grosses usines de ta région : elles dépassent presque toujours 2,75 GWh. Copie le nom, le téléphone, le site et le nom du gérant dans un tableur. Compte 20 entreprises en 30 minutes."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 150,
+   "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -7659,7 +7839,13 @@
      "Liste des organismes de recherche agréés CIR sur enseignementsup-recherche.gouv.fr (ministère de la Recherche)."
     ],
     "astuce": "Copie le nom, le téléphone, le site et le nom du gérant dans un tableur. Compte 20 entreprises en 30 minutes."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 150,
+   "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -7876,7 +8062,13 @@
      "Sites des OPCO (Uniformation, AKTO, OPCO EP, Atlas…) : règles 2027 par secteur."
     ],
     "astuce": "Fais la liste maintenant, et appelle dès que l'OPCO confirme son budget. Copie le nom, le téléphone, le site et le nom du gérant dans un tableur. Compte 20 entreprises en 30 minutes."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -8080,7 +8272,13 @@
      "Annuaire des experts ACV de l'ADEME (librairie.ademe.fr et agirpourlatransition.ademe.fr)."
     ],
     "astuce": "Copie le nom, le téléphone, le site et le nom du gérant dans un tableur. Compte 20 entreprises en 30 minutes."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -8310,7 +8508,13 @@
      "Annuaire des intégrateurs sur le site de la FFIE ou de Gimélec (fédérations du secteur électrique)."
     ],
     "astuce": "Repère sur Google Maps les bâtiments de plus de 1 000 m² : ils dépassent souvent 70 kW. Copie le nom, le téléphone, le site et le nom du gérant dans un tableur. Compte 20 entreprises en 30 minutes."
-   }
+   },
+   "nature": "produit",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, fiche d'inventaire)",
+   "invest_revente_texte": "10 000 à 30 000 € si tu revends toi-même les systèmes GTB (matériel plus technicien pour l'installation)"
   }
  },
  {
@@ -8536,7 +8740,13 @@
      "LinkedIn : pour trouver le nom du DRH de chaque ETI."
     ],
     "astuce": "Une région compte souvent moins de 200 ETI : tu peux toutes les lister. Copie le nom, le téléphone, le site et le nom du gérant dans un tableur. Compte 20 entreprises en 30 minutes."
-   }
+   },
+   "nature": "service",
+   "lien": false,
+   "invest_min": 300,
+   "invest_max": 1000,
+   "invest_texte": "300 à 1 000 € (assurance pro, tableur de calcul CSA)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -8751,7 +8961,13 @@
      "Annuaire du Symop (syndicat des machines et robots) : pour trouver un intégrateur robotique."
     ],
     "astuce": "Vise d'abord la Région Grand Est, dont la date limite est connue. Copie le nom, le téléphone, le site et le nom du gérant dans un tableur. Compte 20 entreprises en 30 minutes."
-   }
+   },
+   "nature": "produit",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": "50 000 € et plus si tu revends toi-même machines ou robots ; réservé à un distributeur déjà installé"
   }
  },
  {
@@ -8970,7 +9186,13 @@
      "Annuaire de France Active ou d'ESS France : pour les structures de l'ESS (JEII)."
     ],
     "astuce": "Demande à un incubateur d'organiser une réunion : tu rencontres 10 start-up d'un coup. Copie le nom, le téléphone, le site et le nom du gérant dans un tableur. Compte 20 entreprises en 30 minutes."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 150,
+   "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -9168,7 +9390,13 @@
      "Annuaire des couveuses (couveuses-entreprises.com)."
     ],
     "astuce": "Vise les structures d'un même quartier ou d'une même ville : une seule peut t'apporter plusieurs ateliers. Copie le nom, le téléphone, le site et le nom du gérant dans un tableur. Compte 20 entreprises en 30 minutes."
-   }
+   },
+   "nature": "service",
+   "lien": false,
+   "invest_min": 0,
+   "invest_max": 150,
+   "invest_texte": "0 à 150 € (téléphone, modèles de démarches)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -9381,7 +9609,13 @@
      "Annuaires des exposants des salons industriels régionaux, en libre accès sur leur site"
     ],
     "astuce": "Copie nom, téléphone, site et code d'activité dans un tableur : tu fais 20 usines en 30 à 45 minutes."
-   }
+   },
+   "nature": "produit",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": "50 000 € et plus si tu revends toi-même les équipements industriels (pompes à chaleur, récupérateurs de chaleur) ; réservé à un installateur"
   }
  },
  {
@@ -9590,7 +9824,13 @@
      "Annuaire des produits régionaux de ta Région ou de ta CCI (chambre de commerce et d'industrie)"
     ],
     "astuce": "Vérifie sur le site de chaque PME s'il existe une version en anglais : si non, c'est souvent une PME qui n'exporte pas encore."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -9829,7 +10069,13 @@
      "Liste officielle des offres « Coup de pouce Chauffage » sur ecologie.gouv.fr"
     ],
     "astuce": "Dans Google Maps, regarde l'âge et la taille du bâtiment sur Street View : vise les bâtiments anciens avec une cheminée de chaufferie."
-   }
+   },
+   "nature": "produit",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, fiche de visite)",
+   "invest_revente_texte": "20 000 à 60 000 € si tu revends toi-même les pompes à chaleur (stock plus installateur RGE obligatoire)"
   }
  },
  {
@@ -10027,7 +10273,13 @@
      "annuaire-entreprises.data.gouv.fr (annuaire officiel et gratuit des entreprises) : entreprises de 20 salariés et plus de ton département (elles ont une obligation d'emploi de travailleurs handicapés)"
     ],
     "astuce": "Note chaque offre RQTH dans un tableur avec le nom de l'entreprise et la date : appelle dans la semaine qui suit l'embauche."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -10229,7 +10481,13 @@
      "Site de la CCI (chambre de commerce et d'industrie) et de la CMA (chambre de métiers et de l'artisanat) : ateliers créateurs de ta ville"
     ],
     "astuce": "Commence par 5 prescripteurs bien choisis : un seul partenaire actif peut t'envoyer plusieurs créateurs par mois."
-   }
+   },
+   "nature": "service",
+   "lien": false,
+   "invest_min": 50,
+   "invest_max": 300,
+   "invest_texte": "50 à 300 € (logiciel de prévisionnel, modèles de business plan)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -10432,7 +10690,13 @@
      "Panneaux de chantier et annonces de terrains à bâtir dans ta zone (Leboncoin, sites des lotissements)"
     ],
     "astuce": "Il y a peu de constructeurs par département : 10 bons contacts suffisent pour démarrer."
-   }
+   },
+   "nature": "produit",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": "20 000 à 60 000 € si tu achètes un parc d'échafaudages pour le louer toi-même (plus un camion et un dépôt)"
   }
  },
  {
@@ -10654,7 +10918,13 @@
      "Mission locale (service public pour l'emploi des jeunes) de ta ville, pour trouver des candidats"
     ],
     "astuce": "Fais le tour d'une rue commerçante à pied : 15 commerces en une matinée, avec nom du patron et numéro dans ton tableur."
-   }
+   },
+   "nature": "service",
+   "lien": false,
+   "invest_min": 100,
+   "invest_max": 500,
+   "invest_texte": "100 à 500 € (annonces d'emploi, téléphone)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -10872,7 +11142,13 @@
      "Annuaire des services de santé au travail de ta région (site Présanse), pour comprendre qui recommande les aménagements"
     ],
     "astuce": "Vise d'abord les entreprises de 20 à 199 salariés : elles ont plus souvent un salarié concerné."
-   }
+   },
+   "nature": "produit",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": "2 000 à 10 000 € de stock si tu revends toi-même mobilier réglable et aides à la manutention"
   }
  },
  {
@@ -11075,7 +11351,13 @@
      "France Travail, offres d'emploi : recherche « PEC » ou « parcours emploi compétences » + ta région"
     ],
     "astuce": "Les offres France Travail marquées « PEC » te donnent directement les associations qui embauchent en ce moment."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 150,
+   "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -11285,7 +11567,13 @@
      "Site Team France Export de ta région : actualités et entreprises lauréates citées"
     ],
     "astuce": "Une PME avec un site en anglais et un salon à l'étranger dans ses actualités exporte déjà : c'est une bonne cible."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 150,
+   "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -11494,7 +11782,13 @@
      "Communiqués du ministère de l'Économie sur les projets industriels verts"
     ],
     "astuce": "Crée une alerte Google Actualités « nouvelle usine batteries » et « gigafactory » : tu reçois les projets chaque jour sans chercher."
-   }
+   },
+   "nature": "produit",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 150,
+   "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
+   "invest_revente_texte": "Plusieurs centaines de milliers d'euros : ce sont des usines et des lignes de production, pas de revente possible à ton niveau"
   }
  },
  {
@@ -11703,7 +11997,13 @@
      "annuaire-entreprises.data.gouv.fr (annuaire officiel et gratuit des entreprises) : filtre code d'activité 49.41A (transport routier), 52.10B (entrepôts) + ton département + 10 salariés et plus"
     ],
     "astuce": "Une offre republiée plusieurs fois montre une entreprise qui ne trouve pas : appelle-la en premier."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -11913,7 +12213,13 @@
      "France Travail, offres d'emploi : filtre « contrat de professionnalisation » + ta ville"
     ],
     "astuce": "Regroupe 3 à 5 PME du même métier : un organisme accepte plus facilement d'ouvrir une session commune."
-   }
+   },
+   "nature": "service",
+   "lien": false,
+   "invest_min": 100,
+   "invest_max": 500,
+   "invest_texte": "100 à 500 € (annonces d'emploi, téléphone)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -12115,7 +12421,13 @@
      "Agenda des ateliers création d'entreprise de l'agence France Travail de ta ville"
     ],
     "astuce": "Propose un atelier en ligne gratuit de 30 minutes aux couveuses : il t'amène des créateurs qui demandent ensuite un business plan."
-   }
+   },
+   "nature": "service",
+   "lien": false,
+   "invest_min": 50,
+   "invest_max": 300,
+   "invest_texte": "50 à 300 € (logiciel de prévisionnel, modèles de business plan)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -12323,7 +12635,13 @@
      "Site de ta Carsat régionale : programmes et aides prévention en cours"
     ],
     "astuce": "Choisis une seule branche CNO pour commencer : tu réutilises le même discours pour toutes les PME de ta liste."
-   }
+   },
+   "nature": "produit",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 150,
+   "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
+   "invest_revente_texte": "5 000 à 20 000 € de stock si tu revends toi-même les équipements prévus au contrat"
   }
  },
  {
@@ -12523,7 +12841,13 @@
      "Site agefiph.fr : liste des aides et contacts régionaux"
     ],
     "astuce": "Passe par les experts-comptables : un seul cabinet peut relayer ton questionnaire à des dizaines de PME."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 150,
+   "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -12729,7 +13053,13 @@
      "francecompetences.fr : vérifier qu'une formation donne un titre reconnu (RNCP)"
     ],
     "astuce": "Vise les groupements d'employeurs et fédérations locales : une seule réunion touche plusieurs entreprises à la fois."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 150,
+   "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -12950,7 +13280,13 @@
      "Sites d'annonces de locaux professionnels, filtrés sur les quartiers QPV de ta ville"
     ],
     "astuce": "Repère d'abord les locaux vides en QPV, puis cherche les soignants : un local bien placé se loue plus vite."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 150,
+   "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -13154,7 +13490,13 @@
      "Clients de bilans DUERP (document unique d'évaluation des risques, obligatoire dans chaque entreprise) si tu en fais déjà"
     ],
     "astuce": "Commence par les entreprises de 20 salariés et plus : elles ont souvent déjà un salarié reconnu handicapé."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 150,
+   "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -13361,7 +13703,13 @@
      "Service développement économique de l'intercommunalité : demande la liste des commerces sans repreneur"
     ],
     "astuce": "Vérifie d'abord la commune, puis copie nom, téléphone et activité dans un tableur : 20 commerces en 30 minutes."
-   }
+   },
+   "nature": "service",
+   "lien": false,
+   "invest_min": 50,
+   "invest_max": 300,
+   "invest_texte": "50 à 300 € (tableur, modèles d'étude de reprise)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -13578,7 +13926,13 @@
      "Pages « nos start-up » des incubateurs de ta ville, souvent publiques"
     ],
     "astuce": "Commence par 3 incubateurs : un seul rendez-vous peut te donner accès à 20 start-up d'un coup."
-   }
+   },
+   "nature": "service",
+   "lien": false,
+   "invest_min": 50,
+   "invest_max": 300,
+   "invest_texte": "50 à 300 € (logiciel de maquettes type Figma)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -13797,7 +14151,13 @@
      "Site de l'Agefiph : annuaire des Cap emploi par département"
     ],
     "astuce": "Note dans ton tableur le nombre de salariés de chaque entreprise : celles de 20 à 250 salariés sont tes meilleures cibles."
-   }
+   },
+   "nature": "service",
+   "lien": false,
+   "invest_min": 100,
+   "invest_max": 500,
+   "invest_texte": "100 à 500 € (annonces d'emploi, téléphone)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -14000,7 +14360,13 @@
      "francetravail.fr : offres d'emploi ouvertes depuis longtemps dans ta ville, pour repérer les entreprises qui peinent à recruter"
     ],
     "astuce": "Repère les offres publiées depuis plus d'un mois : ces entreprises ont un vrai besoin et décrochent plus facilement."
-   }
+   },
+   "nature": "service",
+   "lien": false,
+   "invest_min": 100,
+   "invest_max": 500,
+   "invest_texte": "100 à 500 € (annonces d'emploi, téléphone)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -14209,7 +14575,13 @@
      "Annuaire des professionnels RGE sur france-renov.gouv.fr : installateurs labellisés"
     ],
     "astuce": "Note pour chaque usine si elle chauffe au gaz ou au fioul : ce sont les premières à rappeler le jour de la réouverture."
-   }
+   },
+   "nature": "produit",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 150,
+   "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
+   "invest_revente_texte": "100 000 € et plus : chaudières biomasse et réseaux de chaleur sont de gros chantiers, pas de revente possible à ton niveau"
   }
  },
  {
@@ -14398,7 +14770,13 @@
      "Communiqués de presse régionaux de Bpifrance qui annoncent les nouvelles promotions"
     ],
     "astuce": "Copie la liste d'une promotion dans un tableur, puis complète site et téléphone : 20 entreprises en 30 minutes."
-   }
+   },
+   "nature": "service",
+   "lien": false,
+   "invest_min": 100,
+   "invest_max": 500,
+   "invest_texte": "100 à 500 € (support d'atelier, abonnement outils IA)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -14578,7 +14956,13 @@
      "Site agirpourlatransition.ademe.fr : rubrique des appels à projets, pour voir une relance en 2027"
     ],
     "astuce": "Ajoute une colonne « nombre de sites » dans ton tableur : garde seulement les entreprises qui ont 5 sites ou plus."
-   }
+   },
+   "nature": "produit",
+   "lien": false,
+   "invest_min": 0,
+   "invest_max": 0,
+   "invest_texte": "0 € : rien à lancer, tu surveilles seulement",
+   "invest_revente_texte": "20 000 à 60 000 € si tu revends toi-même pompes à chaleur ou chaudières (plus installateur RGE)"
   }
  },
  {
@@ -14792,7 +15176,13 @@
      "Site de l'ADEME : liste des banques partenaires, attendue début 2027"
     ],
     "astuce": "Passe dans la rue commerçante avec ton tableur : note les commerces qui ont un four ou une chaudière au gaz, 20 en une heure."
-   }
+   },
+   "nature": "produit",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 200,
+   "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
+   "invest_revente_texte": "10 000 à 40 000 € de stock si tu revends toi-même pompes à chaleur ou équipements électriques (plus installateur)"
   }
  },
  {
@@ -14932,7 +15322,13 @@
      "bpifrance.fr : page Diag Décarbon'Action, pour vérifier les conditions avant d'en parler"
     ],
     "astuce": "Ajoute une colonne « aide possible » dans ton tableur pour ne pas perdre ces contacts."
-   }
+   },
+   "nature": "service",
+   "lien": false,
+   "invest_min": 0,
+   "invest_max": 0,
+   "invest_texte": "0 € : rien à lancer, tu rediriges seulement",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -15155,7 +15551,13 @@
      "Légifrance : surveille la parution du décret 2027"
     ],
     "astuce": "Mets une alerte sur Légifrance et appelle ta liste le jour même de la parution du décret."
-   }
+   },
+   "nature": "service",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 150,
+   "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -15357,7 +15759,13 @@
      "Fédération du BTP de ton département : liste publique de ses adhérents, quand elle existe"
     ],
     "astuce": "Envoie l'alerte à 20 entreprises par jour avant le 31/01/2027 : elle ouvre la porte à TOP BTP."
-   }
+   },
+   "nature": "produit",
+   "lien": false,
+   "invest_min": 0,
+   "invest_max": 100,
+   "invest_texte": "0 à 100 € (e-mails, liste d'artisans)",
+   "invest_revente_texte": "Pas de revente réaliste : vendre du carburant demande une citerne et des autorisations, plusieurs dizaines de milliers d'euros"
   }
  },
  {
@@ -15547,7 +15955,13 @@
      "annuaire-entreprises.data.gouv.fr (annuaire officiel et gratuit des entreprises) : filtre ton département + 0 à 9 salariés + code d'activité 10.71C (boulangerie) ou 45.20A (garage)"
     ],
     "astuce": "Prépare dès maintenant 30 contacts dans ton tableur, prêts à appeler le jour du décret 2027."
-   }
+   },
+   "nature": "service",
+   "lien": false,
+   "invest_min": 0,
+   "invest_max": 0,
+   "invest_texte": "0 € : rien à lancer, tu surveilles seulement",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -15748,7 +16162,13 @@
      "Site du ministère de la Transition écologique : textes officiels de l'aide 2027, à surveiller"
     ],
     "astuce": "Note dans ton tableur combien de camionnettes chaque artisan a sur sa photo Google Maps : vise ceux qui en ont plusieurs."
-   }
+   },
+   "nature": "produit",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 150,
+   "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
+   "invest_revente_texte": "30 000 à 100 000 € si tu achètes des utilitaires électriques pour les revendre ou les louer (au moins 1 à 3 véhicules)"
   }
  },
  {
@@ -15918,7 +16338,13 @@
      "anact.fr : annuaire des Aract par région"
     ],
     "astuce": "Garde 20 contacts dans ton tableur avec une colonne « métier usant » pour réagir vite au prochain appel."
-   }
+   },
+   "nature": "service",
+   "lien": false,
+   "invest_min": 0,
+   "invest_max": 0,
+   "invest_texte": "0 € : rien à lancer, tu surveilles seulement",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -16080,7 +16506,13 @@
      "annuaire-entreprises.data.gouv.fr (annuaire officiel et gratuit des entreprises) : filtre ton département + 10 à 249 salariés"
     ],
     "astuce": "Garde ta liste prête dans un tableur et appelle-la seulement si l'OPCO confirme le retour de l'aide."
-   }
+   },
+   "nature": "service",
+   "lien": false,
+   "invest_min": 0,
+   "invest_max": 0,
+   "invest_texte": "0 € : rien à lancer, tu surveilles seulement",
+   "invest_revente_texte": ""
   }
  },
  {
@@ -16248,7 +16680,13 @@
      "Légifrance : texte de la loi de finances 2027 à surveiller"
     ],
     "astuce": "Ajoute une colonne « âge du dirigeant » dans ton tableur et trie : tes 20 premiers contacts sont prêts."
-   }
+   },
+   "nature": "produit",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 50,
+   "invest_texte": "0 à 50 € (téléphone, e-mails)",
+   "invest_revente_texte": "Variable : dépend du matériel acheté après la reprise ; 10 000 € et plus si tu revends toi-même ce matériel"
   }
  },
  {
@@ -16464,7 +16902,13 @@
      "BOFiP et Légifrance : texte officiel du suramortissement 2027, à surveiller"
     ],
     "astuce": "Ajoute une colonne « zone AFR oui ou non » dans ton tableur : appelle d'abord celles en zone AFR, l'avantage y est plus fort."
-   }
+   },
+   "nature": "produit",
+   "lien": true,
+   "invest_min": 0,
+   "invest_max": 150,
+   "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
+   "invest_revente_texte": "20 000 à 100 000 € si tu revends toi-même robots, imprimantes 3D ou machines à commande numérique"
   }
  }
 ]

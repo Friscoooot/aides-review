@@ -51,6 +51,7 @@ export function telegramText(evs, app = APP) {
     const head = e.kind === 'new' ? '🆕 Nouvelle aide' : e.kind === 'deadline' ? `⏰ Date limite dans ${e.days} j` : '✏️ Aide modifiée';
     return `<b>${head} : ${h(a.nom)}</b>\n` +
       (s.gain_texte ? `💰 <b>${h(s.gain_texte)}</b>${g ? ` (≈ ${eur(g)}/mois estimés)` : ''}\n` : '') +
+      (s.nature ? `${s.nature === 'produit' ? '📦 Matériel / produit' : '🧠 Service / formation / en ligne'}${s.lien ? ' · 🔗 Business de lien' : ''}${s.invest_texte ? ' · Mise de départ : ' + h(String(s.invest_texte).split(' (')[0]) : ''}\n` : '') +
       (s.score_global ? `Score ${s.score_global}/100 · automatisable ${s.automatisation}/10\n` : '') +
       (s.en_clair ? `📖 En clair : ${h(cut(s.en_clair, 260))}\n` : '') +
       (s.strategie ? `💡 ${h(cut(s.strategie, 220))}\n` : (s.en_clair ? '' : `${h(a.montant_resume || '')}\n`)) +
