@@ -17,7 +17,8 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  await p.click('#opps .opp >> nth=0 >> .more'); await p.waitForTimeout(500);
  const h=await p.locator('#opps .opp >> nth=0 >> .exp').evaluate(e=>e.getBoundingClientRect().height); ok(h>100,name+' dépliage stratégie ('+Math.round(h)+'px)');
  await p.screenshot({path:`/home/user/tests/${name}-deplie.png`});
- await p.goto(B+'#/aides'); await p.waitForSelector('#lr .opp');
+ await p.goto(B+'#/aides'); await p.waitForSelector('#lr .opp'); ok(await p.evaluate(()=>location.hash)==='#/business',name+' alias #/aides -> #/business');
+ ok(await p.locator('.vt [data-view="list"]').getAttribute('aria-pressed')==='true',name+' vue Liste active');
  const n=await p.locator('#lr .opp').count(); ok(n===74,name+' classement '+n+' aides');
  await p.fill('#q','apprenti'); await p.waitForTimeout(150); const m=await p.locator('#lr .opp').count(); ok(m>0&&m<n,name+' recherche "apprenti" -> '+m);
  await p.fill('#q','');
@@ -30,6 +31,7 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  ok((await p.locator('#claude').getAttribute('href')).startsWith('https://claude.ai/new?q='),name+' bouton Lancer avec Claude');
  await p.check('#plan input[data-i="0"]'); ok(await p.locator('#plan > li.done').count()===1,name+' étape cochée');
  ok(await p.locator('details.acc').count()>=3,name+' sections de détails');
+ ok(await p.locator('#follow').isVisible(),name+' bouton Suivre en haut de fiche');
  await p.click('details.acc >> nth=0 >> summary'); ok(await p.locator('details.acc >> nth=0').evaluate(d=>d.open),name+' détails dépliables');
  await p.click('#seg button[data-s="prospection"]'); await p.check('#favori'); await p.fill('#note','Appeler 3 OF habilités');
  await p.waitForTimeout(600);
@@ -45,7 +47,10 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
   await p.locator('#plan > li').nth(2).scrollIntoViewIfNeeded(); await p.waitForTimeout(400); ok(await p.locator('#fab').isVisible(),name+' bouton avis visible dans le plan'); }
  await p.screenshot({path:`/home/user/tests/${name}-fiche.png`,fullPage:name==='desktop'});
  // Découvrir
- await p.goto(B+'#/decouvrir'); await p.waitForSelector('#deck .sw.top');
+ await p.goto(B+'#/business'); await p.click('.vt [data-view="cards"]'); await p.waitForSelector('#deck .sw.top');
+ ok(await p.evaluate(()=>localStorage.getItem('aides:bview'))==='"cards"',name+' choix Cartes mémorisé');
+ { const vh=await p.evaluate(()=>[document.documentElement.scrollHeight<=innerHeight+1, document.querySelector('.sw-btns').getBoundingClientRect().bottom<=(document.getElementById('tabs').getBoundingClientRect().top||innerHeight)]); ok(vh[0]&&vh[1],name+' vue cartes tient dans l\'écran sans défiler'); }
+ { const c0=await p.locator('#cnt').innerText(); await p.evaluate(()=>{document.getElementById('filt').open=true}); await p.selectOption('#nat','produit'); await p.waitForTimeout(150); const c1=await p.locator('#cnt').innerText(); ok(c0!==c1,name+' filtre Type appliqué aux cartes ('+c0+' -> '+c1+')'); await p.selectOption('#nat',''); await p.evaluate(()=>{document.getElementById('filt').open=false}); }
  const first2=await p.locator('#deck .sw.top').getAttribute('data-id');
  await p.screenshot({path:`/home/user/tests/${name}-decouvrir.png`});
  await p.click('#swyes'); await p.waitForTimeout(700);
@@ -55,7 +60,7 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(700);
  const av2=await p.evaluate(()=>JSON.parse(localStorage.getItem('aides:avis')||'[]')); ok(av2.some(r=>r.aide_id===second&&r.verdict==='non'),name+' flèche gauche = pas pour moi');
  await p.click('#swun'); await p.waitForTimeout(300); ok(await p.locator('#deck .sw.top').getAttribute('data-id')===second,name+' annuler');
- await p.goto(B+'#/aides'); await p.waitForSelector('#val',{state:'attached'}); await p.evaluate(()=>{const d=document.getElementById('filt'); if(d) d.open=true;}); await p.check('#val'); await p.waitForTimeout(150); ok(await p.locator('#lr .opp').count()===1,name+' filtre validées par l\'équipe');
+ await p.goto(B+'#/business/liste'); await p.waitForSelector('#val',{state:'attached'}); await p.evaluate(()=>{const d=document.getElementById('filt'); if(d) d.open=true;}); await p.check('#val'); await p.waitForTimeout(150); ok(await p.locator('#lr .opp').count()===1,name+' filtre validées par l\'équipe');
  await p.uncheck('#val');
  await p.goto(B+'#/'); await p.waitForSelector('#opps'); ok(await p.locator('.kpis b').nth(3).innerText()==='1',name+' compteur validées');
  await p.goto(B+'#/suivi'); await p.waitForTimeout(200); ok(await p.locator('.board .mini').count()===2,name+' tableau de suivi');
@@ -63,8 +68,8 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  await p.goto(B+'#/alertes'); await p.waitForTimeout(300); ok(await p.locator('h1').innerText().then(t=>/Alertes|Comptes/.test(t)),name+' alertes');
  await p.goto(B+'#/plus'); await p.waitForTimeout(200); ok(await p.locator('.plus a').count()===3,name+' page Plus');
  if(name==='mobile'){ ok(await p.locator('#tabs a[data-v="plus"]').isVisible(),name+' onglet Plus visible'); }
- await p.goto(B+'#/guide'); await p.waitForSelector('.md h2',{timeout:8000}); ok(await p.locator('.md h2').count()>3,name+' guide');
- for (const r of ['#/','#/aides','#/decouvrir',first]) { await p.goto(B+r); await p.waitForTimeout(400); const ow=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1); ok(!ow,name+' pas de défilement horizontal '+r); }
+ await p.goto(B+'#/guide'); await p.waitForSelector('.guide details.acc',{timeout:8000}); ok(await p.locator('.guide details.acc').count()>3,name+' guide replié par parties');
+ for (const r of ['#/','#/business/liste','#/business/cartes','#/decouvrir',first]) { await p.goto(B+r); await p.waitForTimeout(400); const ow=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1); ok(!ow,name+' pas de défilement horizontal '+r); }
  await ctx.close();
 }
 ok(errs.length===0,'aucune erreur JS'+(errs.length?': '+errs.join(' | '):''));

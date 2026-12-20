@@ -1,5 +1,5 @@
 // Service worker : hors ligne + notifications push.
-const V = 'aides-v11';
+const V = 'aides-v12';
 const SHELL = ['./', 'index.html', 'theme.js', 'style.css', 'app.js', 'sync.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'vendor/marked.min.js', 'vendor/supabase.min.js'];
 
 self.addEventListener('install', e => {
@@ -29,7 +29,8 @@ self.addEventListener('push', e => {
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  const url = new URL(e.notification.data && e.notification.data.url || './', self.registration.scope).href;
+  let url = new URL(e.notification.data && e.notification.data.url || './', self.registration.scope).href;
+  if (!url.startsWith(self.registration.scope)) url = self.registration.scope;
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(ws => {
     for (const w of ws) { if (w.url.startsWith(self.registration.scope)) { w.navigate(url); return w.focus(); } }
     return self.clients.openWindow(url);
