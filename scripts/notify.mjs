@@ -50,10 +50,11 @@ export function telegramText(evs, app = APP) {
     const a = e.a, s = a.synthese || {}, g = Math.round(((+s.gain_min || 0) + (+s.gain_max || 0)) / 2 * (+s.volume_mois || 0));
     const head = e.kind === 'new' ? '🆕 Nouvelle aide' : e.kind === 'deadline' ? `⏰ Date limite dans ${e.days} j` : '✏️ Aide modifiée';
     return `<b>${head} : ${h(a.nom)}</b>\n` +
-      (s.score_global ? `Score ${s.score_global}/100 · ≈ ${eur(g)}/mois · automatisable ${s.automatisation}/10\n` : '') +
+      (s.gain_texte ? `💰 <b>${h(s.gain_texte)}</b>${g ? ` (≈ ${eur(g)}/mois estimés)` : ''}\n` : '') +
+      (s.score_global ? `Score ${s.score_global}/100 · automatisable ${s.automatisation}/10\n` : '') +
       (s.en_clair ? `📖 En clair : ${h(cut(s.en_clair, 260))}\n` : '') +
       (s.strategie ? `💡 ${h(cut(s.strategie, 220))}\n` : (s.en_clair ? '' : `${h(a.montant_resume || '')}\n`)) +
-      (s.gain_client ? `💰 Ce que tu gagnes : ${h(s.gain_client)}\n` : '') +
+      
       (s.glossaire?.length ? `🔤 ${s.glossaire.slice(0, 3).map(x => `<b>${h(x.mot)}</b> = ${h(x.sens)}`).join(' · ')}\n` : '') +
       `<a href="${h(app + '#/aide/' + a.id)}">Voir la fiche et donner son avis</a>`;
   });

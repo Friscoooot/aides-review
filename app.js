@@ -41,6 +41,9 @@
   const MT = { prestataire: 'Prestataire', apporteur: 'Apporteur', montage: 'Montage de dossier', original: 'Idée originale' };
   const ring = (v, big) => { const r = big ? 34 : 22, c = 2 * Math.PI * r, w = big ? 84 : 56; return `<span class="ring${big ? ' big' : ''}" title="Score global ${+v || 0}/100"><svg viewBox="0 0 ${w} ${w}" width="${w}" height="${w}" aria-hidden="true"><circle cx="${w / 2}" cy="${w / 2}" r="${r}" class="bg"/><circle cx="${w / 2}" cy="${w / 2}" r="${r}" class="fg" style="--c:${c.toFixed(1)};--o:${(c * (1 - (+v || 0) / 100)).toFixed(1)}"/></svg><b>${+v || 0}</b></span>`; };
   const bar = (v, max) => `<span class="bar10" aria-label="${v} sur ${max}"><i style="--w:${Math.max(0, Math.min(1, (+v || 0) / max)) * 100}%"></i></span>`;
+  const eur0 = n => Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ') + ' €';
+  const gUnit = a => { const s = syn(a), t = s.gain_texte || '', m = t.match(/€\s*(par\s+[^(,;]+)/i), mn = +s.gain_min || 0, mx = +s.gain_max || 0;
+    return { r: mx ? (mn && mn !== mx ? eur0(mn).replace(/\s*€$/, '') + ' à ' + eur0(mx) : eur0(mx)) : '—', u: m ? m[1].trim() : 'par contrat' }; };
   const sortScore = (x, y) => closed(x) - closed(y) || (syn(y).score_global || 0) - (syn(x).score_global || 0) || gMois(y) - gMois(x);
 
   // ---------- Avis de l'équipe ----------
@@ -108,7 +111,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
 
   // ---------- Carte d'opportunité ----------
   const stats = (a, big) => { const s = syn(a), cl = closed(a); return `<div class="stats${big ? ' big' : ''}">
-      <div class="st1 money"><b>${cl ? '—' : '≈ ' + eur(gMois(a))}</b><span>par mois</span></div>
+      <div class="st1 money"><b>${cl ? '—' : esc(gUnit(a).r)}</b><span>${esc(gUnit(a).u)}${cl || !gMois(a) ? '' : ' · ≈ ' + eur(gMois(a)) + '/mois'}</span></div>
       <div class="st1"><b>${esc(short(s.temps_texte || '–', 26))}</b><span>par client</span></div>
       <div class="st1"><b>${+s.automatisation || 0}<small>/10</small></b><span>automatisable</span></div>
     </div>`; };
@@ -136,7 +139,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     return `<header class="band hero"><div class="wrap"><h1>Les aides de l'État qui rapportent</h1>
     <p class="lede">Les ${L.length} meilleures opportunités, classées par gain, automatisation et accessibilité.</p>
     <div class="row-btn"><a class="btn pri big" href="#/decouvrir">Découvrir en glissant</a><a class="btn big" href="#/aides">Tout le classement</a></div>
-    <div class="kpis">${[[L.length, 'opportunités'], [eur(Math.max(0, ...L.map(gMois))), 'par mois, la meilleure'], [L.filter(a => (syn(a).habilitation || 0) >= 8).length, 'sans habilitation'], [validees(), 'validées par l\'équipe']].map(([n, l], i) => `<div><b class="${i === 1 ? 'money' : ''}">${n}</b><span>${l}</span></div>`).join('')}</div></div></header>
+    <div class="kpis">${[[L.length, 'opportunités'], [eur(Math.max(0, ...L.map(gMois))), 'par mois estimés, la meilleure'], [L.filter(a => (syn(a).habilitation || 0) >= 8).length, 'sans habilitation'], [validees(), 'validées par l\'équipe']].map(([n, l], i) => `<div><b class="${i === 1 ? 'money' : ''}">${n}</b><span>${l}</span></div>`).join('')}</div></div></header>
     <section class="band" style="padding-top:0"><div class="wrap"><h2>Top 10</h2>
     <div class="opps" id="opps">${top.map(opp).join('')}</div>
     <p class="note" style="margin-top:14px">Score sur 100 : 35 % gain, 30 % automatisation, 20 % sans habilitation, 15 % accessibilité. Gains estimés, à vérifier sur le terrain.</p></div></section>`;
