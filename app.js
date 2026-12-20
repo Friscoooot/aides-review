@@ -53,7 +53,7 @@
 
   // ---------- Avis de l'équipe ----------
   const TEAM = ['Reda', 'Nasrat', 'Samy'];
-  const VD = { valide: ['Validé', 'ok'], interesse: ['Intéressé', 'int'], a_creuser: ['À creuser', 'mid'], non: ['Pas pour nous', 'no'], clos: ['Clos (déjà essayé)', 'no'] };
+  const VD = { valide: ['Validé', 'ok'], interesse: ['Intéressé', 'int'], a_creuser: ['À creuser', 'mid'], non: ['Pas intéressé', 'no'], clos: ['Clos (déjà essayé)', 'no'] };
   let A = [];
   const myName = () => (P && P.nom) || '';
   const avisOf = id => A.filter(r => r.aide_id === id && (r.verdict || r.interet || r.commentaire));
@@ -134,8 +134,8 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
       <div class="st1"><b>${+s.automatisation || 0}<small>/10</small></b><span>automatisable</span></div>
     </div>`; };
   const DF = ['', 'Très facile', 'Facile', 'Moyenne', 'Difficile', 'Très difficile'];
-  const badges = a => { const s = syn(a); return `${dfN(s) ? `<span class="bdg df d${dfN(s)}" title="${esc(s.difficulte_texte || '')}">Difficulté : ${DF[dfN(s)].toLowerCase()}</span>` : ''}${s.nature ? (s.nature === 'produit' ? '<span class="bdg prod">Matériel / produit</span>' : '<span class="bdg serv">Service / formation / en ligne</span>') : ''}${s.lien ? '<span class="bdg lien">Business de lien</span>' : ''}${s.invest_texte ? `<span class="bdg inv">Mise de départ : ${esc(String(s.invest_texte).split(' (')[0])}</span>` : ''}${(s.habilitation || 0) >= 8 ? '<span class="bdg ok">Sans habilitation</span>' : (s.habilitation || 0) >= 5 ? '<span class="bdg">Habilitation légère</span>' : '<span class="bdg warn2">Partenaire habilité requis</span>'}${a.kit ? '<span class="bdg kit">Messages prêts à copier</span>' : ''}${closR(a.id) ? '<span class="bdg warn2">Clos : déjà essayé</span>' : ''}`; };
-  const badges3 = a => { const s = syn(a); return [s.nature ? (s.nature === 'produit' ? '<span class="bdg prod">Matériel</span>' : '<span class="bdg serv">Service</span>') : '', s.lien ? '<span class="bdg lien">Business de lien</span>' : '', s.invest_texte ? `<span class="bdg inv">Mise : ${esc(String(s.invest_texte).split(' (')[0].split(' : ')[0])}</span>` : ''].filter(Boolean).slice(0, 3).join(''); };
+  const badges = a => { const s = syn(a); return `${dfN(s) ? `<span class="bdg df d${dfN(s)}" title="${esc(s.difficulte_texte || '')}">Difficulté : ${DF[dfN(s)].toLowerCase()}</span>` : ''}${s.nature ? (s.nature === 'produit' ? (s.lien ? '<span class="bdg prod">Matériel vendu par un partenaire</span>' : '<span class="bdg prod">Matériel / produit</span>') : '<span class="bdg serv">Service / formation / en ligne</span>') : ''}${s.lien ? '<span class="bdg lien">Business de lien</span>' : ''}${s.invest_texte ? `<span class="bdg inv">Mise de départ : ${esc(String(s.invest_texte).split(' (')[0])}</span>` : ''}${(s.habilitation || 0) >= 8 ? '<span class="bdg ok">Sans habilitation</span>' : (s.habilitation || 0) >= 5 ? '<span class="bdg">Habilitation légère</span>' : '<span class="bdg warn2">Partenaire habilité requis</span>'}${a.kit ? '<span class="bdg kit">Messages prêts à copier</span>' : ''}${closR(a.id) ? '<span class="bdg warn2">Clos : déjà essayé</span>' : ''}`; };
+  const badges3 = a => { const s = syn(a), pl = s.nature === 'produit' && s.lien; return [s.nature ? (s.nature === 'produit' ? (pl ? '<span class="bdg prod">Matériel via partenaire</span>' : '<span class="bdg prod">Matériel</span>') : '<span class="bdg serv">Service</span>') : '', s.lien && !pl ? '<span class="bdg lien">Business de lien</span>' : '', s.invest_texte ? `<span class="bdg inv">Mise : ${esc(String(s.invest_texte).split(' (')[0].split(' : ')[0])}</span>` : ''].filter(Boolean).slice(0, 3).join(''); };
   function opp(a, i) {
     const s = syn(a), cl = closed(a), p = plan(a);
     return `<article class="opp${cl ? ' cl' : ''}${closR(a.id) ? ' clos' : ''}" style="--i:${Math.min(i, 12)}" data-id="${esc(a.id)}">
@@ -161,7 +161,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     <p class="lede">Des idées de petits business, déjà classées, où l'État paie une partie de la facture de tes clients.</p>
     <ol class="how3" aria-label="Comment ça marche en 3 étapes"><li><b>Choisis une idée.</b> Chaque carte est un petit business que tu peux lancer grâce à une aide de l'État.</li><li><b>Ouvre son plan.</b> Tout est expliqué étape par étape, avec les messages à copier.</li><li><b>Suis ton avancée</b> dans <a href="#/suivi">Mon suivi</a>.</li></ol>
     <div class="row-btn"><a class="btn pri big" href="#/business/cartes">Trier les idées en glissant</a><a class="btn big" href="#/business/liste">Voir toute la liste</a></div>
-    <div class="kpis">${[[L.length, 'idées actives'], [top[0] ? eur(gMois(top[0])) : '—', 'par mois possibles avec l\'idée n° 1' + (top[0] && volTxt(top[0]) ? ' (' + volTxt(top[0]) + ')' : '')], [L.filter(a => (syn(a).habilitation || 0) >= 8).length, 'sans diplôme ni agrément'], [validees(), 'validées par l\'équipe']].map(([n, l], i) => `<div><b class="${i === 1 ? 'money' : ''}">${n}</b><span>${esc(l)}</span></div>`).join('')}</div></div></header>
+    <div class="kpis">${[[L.length, 'idées actives'], [top[0] ? eur(gMois(top[0])) : '—', 'par mois possibles avec l\'idée n° 1' + (top[0] && volTxt(top[0]) ? ' (' + volTxt(top[0]) + ')' : '')], [L.filter(a => (syn(a).habilitation || 0) >= 8).length, 'sans diplôme ni agrément'], (validees() ? [validees(), 'validées par l\'équipe'] : [L.filter(a => dfN(syn(a)) && dfN(syn(a)) <= 2).length, 'faciles pour débuter'])].map(([n, l], i) => `<div><b class="${i === 1 ? 'money' : ''}">${n}</b><span>${esc(l)}</span></div>`).join('')}</div></div></header>
     <section class="band" style="padding-top:0"><div class="wrap"><div class="h2row"><h2>Top 10</h2><a href="#/business/liste">Voir toute la liste →</a></div>
     <div class="opps" id="opps">${top.map(opp).join('')}</div>
     <p class="note" style="margin-top:14px">Le score sur 100 résume l'intérêt de l'idée (<a href="#/guide">explication</a>) : 30 % gain, 20 % automatisation, 15 % sans habilitation, 15 % facilité pour un débutant, 10 % accessibilité, 10 % petite mise de départ. Gains estimés, à vérifier sur le terrain.</p></div></section>`;
@@ -177,13 +177,15 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
   const tpsC = b => String(b).replace(/^une demi-journée à /i, '½ à ').replace(/^une demi-journée/i, '½ journée');
   function swCard(a, cls) {
     const s = syn(a), g = gUnit(a), t = tps(s), d = dfN(s), m = gMois(a), p = plan(a);
-    return `<article class="sw ${cls}" data-id="${esc(a.id)}" style="--th:${THC[a.thematique] || THC.autre}"${cls.includes('next') ? ' aria-hidden="true"' : ''}>
+    // Titre court quand le nom officiel est long (le nom complet reste en infobulle et sur la fiche).
+    let tn = a.nom; if (tn.length > 45) { tn = tn.replace(/\s*\([^)]*\)/g, '').trim(); const t0 = tn.split(/\s[:–-]\s/)[0]; if (tn.length > 45 && t0.length >= 12) tn = t0; if (tn.split('«').length > tn.split('»').length) tn += ' »'; }
+    return `<article class="sw ${cls}" data-id="${esc(a.id)}" style="--th:${THC[a.thematique] || THC.autre}"${cls.includes('next') ? ' aria-hidden="true" inert' : ''}>
       <div class="swtop"><p><span class="swrk">N° ${esc(s.rang)}</span><span class="swth">${esc(TH[a.thematique] || a.thematique)}</span></p>${ring(s.score_global)}</div>
       <div class="swbody">
-        <h2 class="swt">${esc(a.nom)}</h2>
+        <h2 class="swt"${a.nom !== tn ? ` title="${esc(a.nom)}"` : ''}>${esc(tn)}</h2>
         <p class="swac">${esc(s.accroche || '')}</p>
         <div class="swst">
-          <div class="c money"><span class="k">Gain</span><b>${esc(g.c)}</b><small>${esc(g.u)}${m ? `<br>≈\u00a0${eur(m)}/mois` : ''}</small></div>
+          <div class="c money"><span class="k">Gain</span><b>${esc(g.r)}</b><small>${esc(g.u)}${m ? `<br>≈\u00a0${eur(m)}/mois` : ''}</small></div>
           <div class="c"><span class="k">Temps</span><b>${esc(tpsC(t.b))}</b><small>${esc(t.u.replace(/^de travail /, ''))}</small></div>
           <div class="c dfc d${d}"><span class="k">Difficulté</span><b>${d ? DF[d] : '–'}</b><small class="pips" aria-hidden="true">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= d ? 'on' : ''}"></i>`).join('')}</small></div>
         </div>
@@ -191,7 +193,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
         ${p.length ? `<div class="swplan"><p class="k">Le plan en ${p.length} étapes</p><ol class="mini-steps">${p.slice(0, 4).map(x => `<li><span>${esc(x.t)}</span></li>`).join('')}</ol></div>` : ''}
       </div>
       <a class="swgo" href="#/aide/${esc(a.id)}" draggable="false">Voir le plan complet <span aria-hidden="true">→</span></a>
-      <span class="stamp yes" aria-hidden="true">Intéressé</span><span class="stamp no" aria-hidden="true">Pas pour moi</span></article>`;
+      <span class="stamp yes" aria-hidden="true">Intéressé</span><span class="stamp no" aria-hidden="true">Pas intéressé</span></article>`;
   }
   function filtFields(v) {
     const opts = Object.entries(TH).filter(([k]) => D.some(a => a.thematique === k)).map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
@@ -215,7 +217,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     if (Sync.mode === 'cloud' && !Sync.user) return `<section class="band bz"><div class="wrap">${head}</div></section>` + vLogin('Connecte-toi pour trier les idées.');
     if (Sync.mode === 'cloud' && !myName()) return `<section class="band bz"><div class="wrap">${head}<h2>Qui es-tu ?</h2><p class="lede">Ton prénom s'affiche sur tes choix pour l'équipe.</p><div class="row-btn">${TEAM.map(n => `<button class="btn big" data-n="${n}">${n}</button>`).join('')}</div></div></section>`;
     return `<section class="band bz cards"><div class="wrap">${head}
-      <p class="swl">Glisse à droite (♥) si l'idée t'intéresse : elle va dans Mon suivi. Glisse à gauche (✕) sinon. <span id="nleft" class="nleft"></span></p>
+      <p class="swl">Glisse à droite (♥) si l'idée t'intéresse : elle va dans Mon suivi. Glisse à gauche (✕) sinon. Ton choix apparaît aussi dans l'avis de l'équipe. <span id="nleft" class="nleft"></span></p>
       <div class="swbar"><details class="filt" id="filt"><summary>Filtres et recherche <span id="nf"></span></summary><div class="fbody">${ff.qs}${ff.srt}${ff.f}</div></details><span class="count" id="cnt" aria-live="polite"></span></div>
       <div class="prog" aria-hidden="true"><i id="progb"></i></div>
       <div class="deckz" id="deckz"></div></div></section>`;
@@ -225,15 +227,16 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const all = pool(), Q = queue(), seen = all.length - Q.length;
     $('cnt').textContent = Q.length ? `${seen + 1} / ${all.length}` : `${all.length} / ${all.length}`;
     $('progb').style.width = (all.length ? seen / all.length * 100 : 0) + '%';
-    $('nleft').textContent = `${Q.length} idée${Q.length > 1 ? 's' : ''} restante${Q.length > 1 ? 's' : ''}.`;
+    $('nleft').textContent = Q.length ? `${Q.length} idée${Q.length > 1 ? 's' : ''} restante${Q.length > 1 ? 's' : ''}.` : '';
+    const swl = document.querySelector('.swl'); if (swl) swl.hidden = !Q.length;
     const nf = ['q', 'th', 'st', 'dif', 'nat', 'val', 'hc', 'fav'].filter(k => k === 'q' ? F.q.trim() : F[k]).length;
     $('nf').textContent = nf ? `(${nf} actif${nf > 1 ? 's' : ''})` : '';
     const top = Q[0], nx = Q[1];
     const topCls = 'top' + (SW.ret ? ' ret-' + SW.ret : top && top.id === SW.prevNext ? ' promo' : '');
     z.innerHTML = `<div class="deck" id="deck">${Q.length ? (nx ? swCard(nx, 'next' + (nx.id !== SW.prevNext ? ' enter' : '')) : '') + swCard(top, topCls)
-      : `<div class="done"><h2>Tu as tout vu</h2><p>${all.length ? 'Retrouve les idées que tu as aimées dans <a href="#/suivi">Mon suivi</a>, ou passe en vue Liste.' : 'Aucune idée ne correspond à ces filtres.'}</p><button type="button" class="btn" data-view="list">Voir la liste</button></div>`}</div>
+      : `<div class="done"><h2>Tu as tout vu</h2><p>${all.length ? `Tu as vu les ${all.length} idées. Celles que tu as aimées sont dans <a href="#/suivi">Mon suivi</a>. Pour revoir une idée écartée, passe en vue Liste et ouvre-la.` : 'Aucune idée ne correspond à ces filtres.'}</p><button type="button" class="btn" data-view="list">Voir la liste</button></div>`}</div>
       <div class="sw-btns">
-        <div><button type="button" class="round no" id="swno" aria-label="Pas pour moi" ${Q.length ? '' : 'disabled'}>✕</button><span aria-hidden="true">Pas pour moi</span></div>
+        <div><button type="button" class="round no" id="swno" aria-label="Pas intéressé" ${Q.length ? '' : 'disabled'}>✕</button><span aria-hidden="true">Pas intéressé</span></div>
         <div><button type="button" class="round undo" id="swun" aria-label="Annuler le dernier choix" ${SW.hist.length ? '' : 'disabled'}>↺</button><span aria-hidden="true">Annuler</span></div>
         <div><button type="button" class="round yes" id="swyes" aria-label="Ça m'intéresse" ${Q.length ? '' : 'disabled'}>♥</button><span aria-hidden="true">Ça m'intéresse</span></div>
       </div><p class="note center kbd">Au clavier : flèche gauche ou flèche droite. Touche la carte pour ouvrir son plan.</p>`;
@@ -241,14 +244,23 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     fitCards(); bindDeck();
   }
   // Montre seulement les étapes du plan qui tiennent dans la carte (rien ne déborde).
-  function fitCards() {
-    document.querySelectorAll('.sw .swt').forEach(t => { const ac = t.nextElementSibling; if (ac) ac.classList.toggle('l3', t.getBoundingClientRect().height < parseFloat(getComputedStyle(t).lineHeight) * 2.5); });
-    document.querySelectorAll('.sw .swplan').forEach(pl => { const lim = pl.parentElement.getBoundingClientRect().bottom - 4;
-      const li = [...pl.querySelectorAll('li')]; li.forEach(x => x.hidden = false); pl.hidden = false;
-      for (let i = li.length - 1; i >= 0 && li[i].getBoundingClientRect().bottom > lim; i--) li[i].hidden = true;
-      if (!li.some(x => !x.hidden)) pl.hidden = true; });
+  // Bas d'un élément dans sa carte, sans tenir compte des animations (transform) en cours.
+  const yb = (el, root) => { let y = el.offsetHeight, e = el; while (e && e !== root) { y += e.offsetTop; e = e.offsetParent; } return y; };
+  function fitCards(again) {
+    const kbd = document.querySelector('.bz.cards .kbd'); if (kbd && !again) kbd.hidden = false;
+    document.querySelectorAll('.sw').forEach(c => { const bd = c.querySelector('.swbody'); if (!bd) return;
+      const lim = yb(bd, c) - parseFloat(getComputedStyle(bd).paddingBottom), t = bd.querySelector('.swt'), ac = bd.querySelector('.swac'), st = bd.querySelector('.swst'), pl = bd.querySelector('.swplan');
+      if (ac) { ac.hidden = false; ac.classList.toggle('l3', t.offsetHeight < parseFloat(getComputedStyle(t).lineHeight) * 2.5);
+        // Petit écran : si les 3 cases (gain, temps, difficulté) ne tiennent pas, on retire l'accroche.
+        if (st && yb(st, c) > lim) ac.hidden = true; }
+      if (!pl) return; const li = [...pl.querySelectorAll('li')]; li.forEach(x => x.hidden = false); pl.hidden = false;
+      for (let i = li.length - 1; i >= 0 && yb(li[i], c) > lim; i--) li[i].hidden = true;
+      if (li.filter(x => !x.hidden).length < 2) pl.hidden = true; });
+    // Sur ordinateur, si 2 étapes ne tiennent pas, on retire la ligne d'aide clavier (déjà dite plus haut) pour gagner de la place.
+    const tp = document.querySelector('.sw.top .swplan');
+    if (!again && kbd && tp && tp.hidden && tp.querySelectorAll('li').length >= 2 && matchMedia('(min-width: 861px)').matches) { kbd.hidden = true; fitCards(true); }
   }
-  addEventListener('resize', () => { clearTimeout(fitCards.t); fitCards.t = setTimeout(fitCards, 150); });
+  addEventListener('resize', () => { clearTimeout(fitCards.t); fitCards.t = setTimeout(() => fitCards(), 150); });
   function bindDeck() {
     const deck = $('deck'); if (!deck) return;
     const top = deck.querySelector('.sw.top');
@@ -261,7 +273,9 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
       A = A.filter(x => !(x.aide_id === id && x.user_id === Sync.me)).concat(r);
       Sync.saveAvis(r);
       if (yes) { S[id] = Object.assign({ aide_id: id, statut: 'a_etudier', note: '' }, S[id] || {}, { favori: true }); Sync.saveSuivi(S[id]); toast('Ajoutée à Mon suivi'); }
-      setTimeout(drawDeck, 300);
+      else toast('Idée écartée. ↺ pour annuler.');
+      const kb = document.activeElement && document.activeElement.id;
+      setTimeout(() => { drawDeck(); const b = kb && $(kb); if (b && !b.disabled) b.focus(); else if (kb) ($('swun') || app).focus(); }, 300);
     };
     $('swyes').onclick = () => decide(true); $('swno').onclick = () => decide(false);
     $('swun').onclick = () => {
@@ -270,6 +284,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
       if (h.prev) A.push(h.prev); Sync.saveAvis(r);
       if (h.fav) { S[h.id] = h.fav; Sync.saveSuivi(h.fav); } else if (S[h.id]) { S[h.id].favori = false; Sync.saveSuivi(S[h.id]); }
       SW.ret = h.dir; drawDeck();
+      $('swun').disabled ? $('swno')?.focus() : $('swun').focus();
     };
     document.onkeydown = e => {
       if (!$('deck')) { document.onkeydown = null; return; }
@@ -431,9 +446,9 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     if (Sync.mode === 'cloud' && !Sync.user) return vLogin('Connecte-toi pour voir ton suivi.');
     return `<section class="band"><div class="wrap"><h1>Mon suivi</h1><p class="lede">Les aides sur lesquelles tu travailles, par étape. Change l'étape depuis la fiche de chaque aide.</p>
     ${items.length ? '' : '<p class="empty">Rien pour l\'instant. Dans <a href="#/business/cartes">Business</a>, clique sur ♥ ; ou ouvre une aide et clique sur « Suivre cette aide ».</p>'}
-    ${items.length ? `<div class="board">${ST.map(([k, l]) => { const its = items.filter(r => r.statut === k); return `<div class="col"><h3>${l}<span class="sub">${its.length}</span></h3>${its.map(r => { const a = byId(r.aide_id); return `<a class="mini" href="#/aide/${esc(a.id)}">${r.favori ? '<span class="star">★</span> ' : ''}<b>${esc(a.nom)}</b><div class="sub">${esc(fr(a.date_limite) || '')}${r.note ? ' · ' + esc(r.note.slice(0, 80)) : ''}</div></a>`; }).join('') || '<span class="empty">Aucune</span>'}</div>`; }).join('')}</div>` : ''}
-    <h2 style="margin-top:28px">Projets clos <span class="sub">${CL.length}</span></h2><p class="note">Les projets déjà essayés par l'équipe. Ils restent visibles en grisé dans Business et sur l'Accueil. Ouvre-en un pour le rouvrir.</p>
-    <div class="dead" id="clos-list">${CL.map(a => { const c = closR(a.id); return `<a href="#/aide/${esc(a.id)}"><b>${esc(fr(String(c.updated_at || '').slice(0, 10)) || '')}</b><span><b style="color:inherit;min-width:0">${esc(a.nom)}</b><br><span class="sub">Clos par ${esc(c.nom || 'un membre')}${c.commentaire ? ' : ' + esc(c.commentaire.slice(0, 120)) : ''}</span></span></a>`; }).join('') || '<p class="pad empty">Aucun projet clos.</p>'}</div></div></section>`;
+    ${items.length ? `<div class="board">${ST.map(([k, l]) => { const its = items.filter(r => r.statut === k); return `<div class="col"><h3>${l}<span class="sub">${its.length}</span></h3>${its.map(r => { const a = byId(r.aide_id); return `<a class="mini" href="#/aide/${esc(a.id)}">${r.favori ? '<span class="star">★</span> ' : ''}<b>${esc(a.nom)}</b><div class="sub">${/^\d{4}-\d{2}-\d{2}/.test(a.date_limite || '') ? 'Date limite : ' + esc(fr(a.date_limite.slice(0, 10))) + ' · ' : ''}${stepsDone(a.id).length}/${plan(a).length} étapes faites${r.note ? ' · ' + esc(r.note.slice(0, 80)) : ''}</div></a>`; }).join('') || '<span class="empty">Aucune</span>'}</div>`; }).join('')}</div>` : ''}
+    <h2 style="margin-top:28px">Projets clos <span class="sub">${CL.length}</span></h2>${CL.length ? `<p class="note">Les projets déjà essayés par l'équipe. Ils restent visibles en grisé dans Business et sur l'Accueil. Ouvre-en un pour le rouvrir.</p>
+    <div class="dead" id="clos-list">${CL.map(a => { const c = closR(a.id); return `<a href="#/aide/${esc(a.id)}"><b>${esc(fr(String(c.updated_at || '').slice(0, 10)) || '')}</b><span><b style="color:inherit;min-width:0">${esc(a.nom)}</b><br><span class="sub">Clos par ${esc(c.nom || 'un membre')}${c.commentaire ? ' : ' + esc(c.commentaire.slice(0, 120)) : ''}</span></span></a>`; }).join('')}</div>` : '<p class="note">Aucun projet clos pour l\'instant. Un projet déjà essayé se clôt depuis sa fiche (« Déjà essayé ? Clore ce projet »).</p>'}</div></section>`;
   }
 
   const clean = m => { const t = String(m || '').trim(); if (/^ajout\s*\(tour d'amélioration n°\s*\d+\)$/i.test(t)) return 'Nouvelle aide ajoutée';
@@ -503,7 +518,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const md = t => marked.parse(t.replace(/<[^>]*>/g, '')).replace(/<a\s+href="([^"]*)"/gi, (m0, u) => /^https:/i.test(u) ? `<a href="${u}" target="_blank" rel="noopener"` : /^#/.test(u) ? m0 : '<a');
     let html = '<p>Le guide n\'a pas pu être chargé.</p>';
     if (PB && window.marked) {
-      const parts = PB.split(/^## /m).slice(1);
+      const parts = PB.replace(/business n°\s*(\d)/gi, 'Méthode $1').split(/^## /m).slice(1);
       html = `<p class="note">Ces fiches sont détaillées : ouvre seulement celle de l'idée que tu veux lancer.</p>` + parts.map((p, i) => { const nl = p.indexOf('\n'), t = (nl < 0 ? p : p.slice(0, nl)).trim(), body = nl < 0 ? '' : p.slice(nl + 1).replace(/^\s*---\s*$/gm, '');
         const sum = /^0\./.test(t) ? 'Les règles à connaître avant de commencer (statut, assurance, interdits)' : t.replace(/[*_`]/g, '');
         return `<details class="acc"><summary><h2>${esc(sum)}</h2></summary><div class="dl1 md0">${md(body)}</div></details>`; }).join('');
@@ -514,14 +529,17 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     <h3>Le score sur 100</h3><p>Plus il est haut, plus l'idée est intéressante pour nous. Il mélange : 30 % le gain possible, 20 % ce qu'on peut automatiser, 15 % le fait de ne pas avoir besoin d'un diplôme ou d'un agrément (« habilitation »), 15 % la facilité pour un débutant, 10 % l'accessibilité, 10 % une petite mise de départ.</p>
     <h3>Les badges</h3><dl class="glo">
       <div><dt>Difficulté (pour un débutant)</dt><dd>À quel point c'est dur à lancer quand on n'y connaît rien : très facile, facile, moyenne, difficile, très difficile.</dd></div>
-      <div><dt>Matériel / produit</dt><dd>Tu vends un objet : il faut souvent l'acheter avant.</dd></div>
+      <div><dt>Matériel / produit</dt><dd>Le client achète un équipement. Si c'est un business de lien, c'est le partenaire qui le vend : tu n'achètes rien (badge « Matériel vendu par un partenaire »).</dd></div>
       <div><dt>Service / formation / en ligne</dt><dd>Tu vends ton temps ou un service, sans stock.</dd></div>
       <div><dt>Business de lien</dt><dd>Tu mets en relation une entreprise et un prestataire, et tu touches une commission.</dd></div>
       <div><dt>Mise de départ</dt><dd>L'argent à sortir avant de gagner quelque chose.</dd></div>
       <div><dt>Sans habilitation</dt><dd>Pas besoin de diplôme ou d'agrément officiel pour le faire.</dd></div>
+      <div><dt>Habilitation légère</dt><dd>Une petite formation ou une déclaration suffit.</dd></div>
+      <div><dt>Partenaire habilité requis</dt><dd>Un organisme agréé doit faire la prestation ; toi, tu apportes le client.</dd></div>
+      <div><dt>Clos : déjà essayé</dt><dd>L'équipe a testé et arrêté ; la carte reste grisée.</dd></div>
       <div><dt>Messages prêts à copier</dt><dd>Les e-mails et le script d'appel sont déjà écrits dans le plan.</dd></div>
     </dl>
-    <h3>Les pastilles R, N, S</h3><p>C'est l'avis de Reda, Nasrat et Samy. Vert = validé, bleu = intéressé, jaune = à creuser, gris plein = pas pour nous, gris vide = pas encore d'avis.</p>
+    <h3>Les pastilles R, N, S</h3><p>C'est l'avis de Reda, Nasrat et Samy. Vert = validé, bleu = intéressé, jaune = à creuser, gris plein = pas intéressé, gris vide = pas encore d'avis. Quand tu glisses une carte, ton choix devient ton avis (Intéressé ou Pas intéressé).</p>
     <h3>Clore un projet</h3><p>Si l'équipe a déjà essayé une idée et qu'on arrête, ouvre-la et clique sur « Déjà essayé ? Clore ce projet ». Elle reste visible mais grisée, et tu peux la rouvrir depuis Mon suivi. Pour ne plus la voir du tout, ouvre « Filtres » dans Business et coche « Masquer les projets clos ».</p></div>
     <h2 class="gh">Les méthodes pour démarrer</h2><div class="guide">${html}</div></div></section>`;
   }
