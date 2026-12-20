@@ -220,3 +220,9 @@ label.f{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:
 .bdg.prod{background:#efe7dc;color:#7a4b1e}.bdg.serv{background:#e4edf6;color:#2c5a85}.bdg.lien{background:#efe6f6;color:#6b3f8f}.bdg.inv{background:var(--bg);color:var(--mute);border:1px solid #e5e1d8}
 [data-theme=dark] .bdg.prod{background:#3a2e22;color:#e8c39a}[data-theme=dark] .bdg.serv{background:#1f2e3d;color:#a9c8e8}[data-theme=dark] .bdg.lien{background:#2f2438;color:#d6b8ec}
 .money-box .inv{border-left-color:#b08a5a}.money-box small{display:block;margin-top:6px;color:var(--mute);font-size:13px}
+
+.opp.clos,.sw.clos{filter:grayscale(1);opacity:.6}.opp.clos:hover{opacity:.85}
+.opp.clos .bdg.warn2{filter:none}
+
+.bdg.df.d1,.bdg.df.d2{background:#e3f3ea;color:#18845a}.bdg.df.d3{background:#fbf0d9;color:#8a6212}.bdg.df.d4,.bdg.df.d5{background:#f9e2dc;color:#a8432a}
+.money-box .dfb.d1,.money-box .dfb.d2{border-left-color:#18845a}.money-box .dfb.d3{border-left-color:#d9a63a}.money-box .dfb.d4,.money-box .dfb.d5{border-left-color:#c8553a}

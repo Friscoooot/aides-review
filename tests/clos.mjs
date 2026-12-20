@@ -12,7 +12,8 @@ ok(await p.isVisible('.closban'), 'bandeau clos'); ok((await p.textContent('.clo
 await p.goto('http://localhost:8765/#/decouvrir'); await p.waitForTimeout(600);
 ok(await p.getAttribute('.sw.top','data-id') !== first, 'sorti de Découvrir');
 await p.goto('http://localhost:8765/#/'); await p.waitForTimeout(600);
-ok(!(await p.$(`#opps .opp[data-id="${first}"]`)), 'sorti du Top 10');
+ok(!!(await p.$(`#opps .opp.clos[data-id="${first}"]`)), 'grisé dans le Top 10');
+await p.goto('http://localhost:8765/#/aides'); await p.waitForTimeout(600); ok(!!(await p.$(`#lr .opp.clos[data-id="${first}"]`)), 'grisé dans le classement'); await p.check('#hc'); await p.waitForTimeout(300); ok(!(await p.$(`#lr .opp[data-id="${first}"]`)), 'masqué avec le filtre'); await p.uncheck('#hc');
 await p.goto('http://localhost:8765/#/suivi'); await p.waitForTimeout(600);
 ok((await p.textContent('#clos-list')).includes('20 appels'), 'liste Projets clos');
 await p.screenshot({path:'clos-suivi.png'});

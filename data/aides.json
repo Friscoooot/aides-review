@@ -292,7 +292,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": "3 000 à 15 000 € de stock si tu revends toi-même le matériel (tables élévatrices, chariots électriques, aides à la manutention)"
+   "invest_revente_texte": "3 000 à 15 000 € de stock si tu revends toi-même le matériel (tables élévatrices, chariots électriques, aides à la manutention)",
+   "difficulte": 3,
+   "difficulte_texte": "Tu dois comprendre une aide sur la santé au travail et trouver un formateur habilité, mais les petites entreprises ciblées sont faciles à contacter."
   },
   "kit": {
    "cibles": {
@@ -583,7 +585,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": "3 000 à 10 000 € de stock si tu revends toi-même armoires ventilées, fontaines de dégraissage et aspirateurs"
+   "invest_revente_texte": "3 000 à 10 000 € de stock si tu revends toi-même armoires ventilées, fontaines de dégraissage et aspirateurs",
+   "difficulte": 2,
+   "difficulte_texte": "Les garages sont faciles à trouver et à appeler, et c'est le vendeur partenaire qui gère le matériel et toute la partie technique."
   },
   "kit": {
    "cibles": {
@@ -847,7 +851,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Tu dois convaincre des patrons de petites et moyennes entreprises de payer un conseil, et trouver des consultants référencés par la Région qui te paient."
   }
  },
  {
@@ -1071,7 +1077,9 @@
    "invest_min": 300,
    "invest_max": 1000,
    "invest_texte": "300 à 1 000 € (assurance pro, contrat type avec le consultant)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Tu dois vendre une mission de conseil à des industriels et déposer le dossier à temps, sinon ton client perd l'aide de la Région."
   }
  },
  {
@@ -1293,7 +1301,9 @@
    "invest_min": 0,
    "invest_max": 150,
    "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "L'intelligence artificielle attire les patrons, mais tu dois convaincre des entreprises de dix salariés et plus, déjà très sollicitées par des consultants."
   },
   "kit": {
    "cibles": {
@@ -1578,7 +1588,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": "5 000 à 20 000 € de stock si tu revends toi-même garde-corps, plateformes et mini-nacelles"
+   "invest_revente_texte": "5 000 à 20 000 € de stock si tu revends toi-même garde-corps, plateformes et mini-nacelles",
+   "difficulte": 2,
+   "difficulte_texte": "Restaurants et entrepôts sont faciles à démarcher, le matériel est simple à comprendre et le vendeur partenaire s'occupe de la partie technique."
   },
   "kit": {
    "cibles": {
@@ -1878,7 +1890,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": "10 000 à 40 000 € de stock si tu revends toi-même échafaudages et garde-corps (plus un local et un véhicule pour livrer)"
+   "invest_revente_texte": "10 000 à 40 000 € de stock si tu revends toi-même échafaudages et garde-corps (plus un local et un véhicule pour livrer)",
+   "difficulte": 2,
+   "difficulte_texte": "Les artisans du bâtiment sont nombreux et faciles à trouver, et le vendeur d'échafaudages gère le matériel ; tu dois juste maîtriser le dossier."
   },
   "kit": {
    "cibles": {
@@ -2133,7 +2147,9 @@
    "invest_min": 50,
    "invest_max": 300,
    "invest_texte": "50 à 300 € (petit site, paiement en ligne, modèles de documents)",
-   "invest_revente_texte": "5 000 à 20 000 € de stock si tu revends toi-même des vélos électriques aux entreprises"
+   "invest_revente_texte": "5 000 à 20 000 € de stock si tu revends toi-même des vélos électriques aux entreprises",
+   "difficulte": 2,
+   "difficulte_texte": "Tu vends un petit kit de documents en ligne, sans partenaire obligatoire ; la règle est simple, mais il faut réussir à te faire connaître."
   }
  },
  {
@@ -2337,7 +2353,9 @@
    "invest_min": 100,
    "invest_max": 300,
    "invest_texte": "100 à 300 € (assurance pro, démonstration de l'outil IA)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 2,
+   "difficulte_texte": "Le diagnostic est gratuit, donc facile à proposer aux petites entreprises, et l'intégrateur partenaire fait ensuite tout le travail technique."
   }
  },
  {
@@ -2579,7 +2597,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 2,
+   "difficulte_texte": "Tu mets en relation des petites entreprises avec un organisme de formation ; les dossiers de financement demandent juste un peu d'apprentissage au début."
   },
   "kit": {
    "cibles": {
@@ -2863,7 +2883,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": "5 000 à 25 000 € de stock si tu revends toi-même tables aspirantes et systèmes de captage (plus un installateur pour la pose)"
+   "invest_revente_texte": "5 000 à 25 000 € de stock si tu revends toi-même tables aspirantes et systèmes de captage (plus un installateur pour la pose)",
+   "difficulte": 3,
+   "difficulte_texte": "Les ateliers sont faciles à trouver, mais les installations d'aspiration coûtent cher et les dossiers techniques demandent de bien comprendre les règles."
   },
   "kit": {
    "cibles": {
@@ -3130,7 +3152,9 @@
    "invest_min": 100,
    "invest_max": 500,
    "invest_texte": "100 à 500 € (outil de création de site, nom de domaine)",
-   "invest_revente_texte": "Peu adapté à la revente : ce sont surtout des travaux (vitrine, enseigne, mise aux normes) ; il faudrait être artisan ou sous-traiter, 2 000 à 10 000 € d'avance de chantier"
+   "invest_revente_texte": "Peu adapté à la revente : ce sont surtout des travaux (vitrine, enseigne, mise aux normes) ; il faudrait être artisan ou sous-traiter, 2 000 à 10 000 € d'avance de chantier",
+   "difficulte": 1,
+   "difficulte_texte": "Les commerçants sont faciles à rencontrer en boutique, l'aide est simple à expliquer et ton partenaire fait le site web ou la vitrine."
   }
  },
  {
@@ -3349,7 +3373,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Tu dois convaincre des entreprises de production, plus longues à décider, et respecter les règles de la Région pour faire la demande en ligne."
   }
  },
  {
@@ -3576,7 +3602,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Les règles du financement européen sont complexes et changent selon l'organisme qui finance chaque entreprise ; ton partenaire formateur doit bien les connaître."
   },
   "kit": {
    "cibles": {
@@ -3854,7 +3882,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Le sujet du carbone est technique et les sous-traitants industriels décident lentement, même si l'expert partenaire fait le diagnostic à ta place."
   },
   "kit": {
    "cibles": {
@@ -4117,7 +4147,9 @@
    "invest_min": 0,
    "invest_max": 150,
    "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Tu dois repérer des start-up vraiment innovantes et parler brevets ou design avec elles, un milieu déjà bien couvert par des conseillers."
   },
   "kit": {
    "cibles": {
@@ -4414,7 +4446,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Tu dois cibler des entreprises de 50 à 199 salariés, plus difficiles à joindre, et comprendre un forfait technique lié à la santé au travail."
   },
   "kit": {
    "cibles": {
@@ -4692,7 +4726,9 @@
    "invest_min": 0,
    "invest_max": 150,
    "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 4,
+   "difficulte_texte": "Ce crédit d'impôt est fiscal et risqué en cas de contrôle ; les cabinets installés sont nombreux et les patrons se méfient des inconnus."
   },
   "kit": {
    "cibles": {
@@ -4963,7 +4999,9 @@
    "invest_min": 0,
    "invest_max": 300,
    "invest_texte": "0 à 300 € (tableur, modèles de dossier, visio)",
-   "invest_revente_texte": "Variable : 10 000 € et plus si tu revends toi-même les machines financées, car chaque projet est différent ; peu adapté au stock"
+   "invest_revente_texte": "Variable : 10 000 € et plus si tu revends toi-même les machines financées, car chaque projet est différent ; peu adapté au stock",
+   "difficulte": 4,
+   "difficulte_texte": "Tu montes toi-même des dossiers d'investissement pour des industriels, avec de gros montants et un jury régional exigeant : c'est beaucoup de travail."
   },
   "kit": {
    "cibles": {
@@ -5254,7 +5292,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": "Pas de revente possible seul : les travaux doivent être faits par une entreprise RGE (label obligatoire), soit plusieurs dizaines de milliers d'euros pour monter une telle entreprise"
+   "invest_revente_texte": "Pas de revente possible seul : les travaux doivent être faits par une entreprise RGE (label obligatoire), soit plusieurs dizaines de milliers d'euros pour monter une telle entreprise",
+   "difficulte": 5,
+   "difficulte_texte": "Les copropriétés décident très lentement en assemblée générale, les règles sont complexes et les syndics travaillent déjà avec leurs propres bureaux d'études."
   }
  },
  {
@@ -5472,7 +5512,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Tu dois vendre du conseil en cybersécurité ou en environnement et déposer le dossier avant la signature, sinon ton client perd l'aide."
   }
  },
  {
@@ -5692,7 +5734,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 2,
+   "difficulte_texte": "Les garages et entreprises de nettoyage sont faciles à joindre, et l'intervenant agréé fait tout le travail technique à ta place."
   },
   "kit": {
    "cibles": {
@@ -5967,7 +6011,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 2,
+   "difficulte_texte": "Les très petites entreprises sont faciles à démarcher et le document des risques est obligatoire, donc l'argument est simple à expliquer."
   }
  },
  {
@@ -6191,7 +6237,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, fiche de relevé)",
-   "invest_revente_texte": "5 000 à 20 000 € de stock si tu revends toi-même les bornes (plus un électricien qualifié IRVE pour les poser)"
+   "invest_revente_texte": "5 000 à 20 000 € de stock si tu revends toi-même les bornes (plus un électricien qualifié IRVE pour les poser)",
+   "difficulte": 3,
+   "difficulte_texte": "Les bornes de recharge sont un sujet technique et concurrentiel, mais l'installateur labellisé gère le chantier et les dossiers d'aide pour toi."
   }
  },
  {
@@ -6428,7 +6476,9 @@
    "invest_min": 200,
    "invest_max": 800,
    "invest_texte": "200 à 800 € (assurance pro, questionnaire NIS 2, support d'atelier)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 4,
+   "difficulte_texte": "La cybersécurité est très technique, la nouvelle loi européenne reste floue pour les patrons, et tu dois être crédible face à des prestataires spécialisés."
   },
   "kit": {
    "cibles": {
@@ -6693,7 +6743,9 @@
    "invest_min": 100,
    "invest_max": 500,
    "invest_texte": "100 à 500 € (tableur de calcul, assurance pro)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 4,
+   "difficulte_texte": "Calculer la contribution handicap d'une entreprise demande de bien comprendre des règles sociales précises, et une erreur engage ta responsabilité."
   }
  },
  {
@@ -6926,7 +6978,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Le dispositif est nouveau et encore mal connu ; tu dois convaincre des entreprises de former leurs salariés vers d'autres métiers."
   }
  },
  {
@@ -7157,7 +7211,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": "5 000 à 20 000 € de stock si tu revends toi-même aspirateurs THE et équipements respiratoires"
+   "invest_revente_texte": "5 000 à 20 000 € de stock si tu revends toi-même aspirateurs THE et équipements respiratoires",
+   "difficulte": 4,
+   "difficulte_texte": "L'amiante est dangereux et très réglementé ; tu dois connaître la formation obligatoire et rester très prudent dans ce que tu promets."
   }
  },
  {
@@ -7383,7 +7439,9 @@
    "invest_min": 0,
    "invest_max": 150,
    "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Le stress et le mal-être au travail sont des sujets sensibles, et les patrons hésitent à en parler avec quelqu'un qu'ils ne connaissent pas."
   }
  },
  {
@@ -7608,7 +7666,9 @@
    "invest_min": 0,
    "invest_max": 150,
    "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 5,
+   "difficulte_texte": "Tu vises de grosses entreprises industrielles qui consomment énormément d'énergie, avec des règles techniques complexes et des décideurs difficiles à atteindre."
   }
  },
  {
@@ -7845,7 +7905,9 @@
    "invest_min": 0,
    "invest_max": 150,
    "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 5,
+   "difficulte_texte": "Le crédit d'impôt recherche porte sur de grosses sommes, les contrôles fiscaux sont fréquents et des cabinets spécialisés occupent déjà tout le marché."
   }
  },
  {
@@ -8068,7 +8130,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 2,
+   "difficulte_texte": "Tu présentes de petites entreprises à un organisme de formation ; c'est simple, mais il faut attendre la confirmation du financement en 2027."
   }
  },
  {
@@ -8278,7 +8342,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "L'offre n'est pas encore confirmée et l'écoconception est un sujet technique, même si le cabinet agréé fait tout le diagnostic."
   }
  },
  {
@@ -8514,7 +8580,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, fiche d'inventaire)",
-   "invest_revente_texte": "10 000 à 30 000 € si tu revends toi-même les systèmes GTB (matériel plus technicien pour l'installation)"
+   "invest_revente_texte": "10 000 à 30 000 € si tu revends toi-même les systèmes GTB (matériel plus technicien pour l'installation)",
+   "difficulte": 4,
+   "difficulte_texte": "Les systèmes de pilotage des bâtiments sont très techniques, et les décideurs des grands bâtiments de bureaux sont difficiles à atteindre."
   }
  },
  {
@@ -8746,7 +8814,9 @@
    "invest_min": 300,
    "invest_max": 1000,
    "invest_texte": "300 à 1 000 € (assurance pro, tableur de calcul CSA)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 4,
+   "difficulte_texte": "Tu vises de grandes entreprises, avec des services du personnel exigeants, et tu dois maîtriser une taxe sur l'apprentissage assez complexe."
   }
  },
  {
@@ -8967,7 +9037,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": "50 000 € et plus si tu revends toi-même machines ou robots ; réservé à un distributeur déjà installé"
+   "invest_revente_texte": "50 000 € et plus si tu revends toi-même machines ou robots ; réservé à un distributeur déjà installé",
+   "difficulte": 4,
+   "difficulte_texte": "Les projets de robotisation coûtent cher, les industriels décident lentement et l'enveloppe d'argent public peut s'épuiser avant la signature."
   }
  },
  {
@@ -9192,7 +9264,9 @@
    "invest_min": 0,
    "invest_max": 150,
    "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Les start-up se trouvent facilement dans les incubateurs, mais le statut fiscal est technique et tu dépends d'un expert-comptable spécialisé."
   }
  },
  {
@@ -9396,7 +9470,9 @@
    "invest_min": 0,
    "invest_max": 150,
    "invest_texte": "0 à 150 € (téléphone, modèles de démarches)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 2,
+   "difficulte_texte": "L'aide est simple et connue ; tu accompagnes les créateurs dans leurs démarches en veillant à ne pas rater le délai de soixante jours."
   }
  },
  {
@@ -9615,7 +9691,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": "50 000 € et plus si tu revends toi-même les équipements industriels (pompes à chaleur, récupérateurs de chaleur) ; réservé à un installateur"
+   "invest_revente_texte": "50 000 € et plus si tu revends toi-même les équipements industriels (pompes à chaleur, récupérateurs de chaleur) ; réservé à un installateur",
+   "difficulte": 4,
+   "difficulte_texte": "Tu vises des industriels équipés de fours ou de chaudières, sur un sujet technique, avec une date limite proche et des montants élevés."
   }
  },
  {
@@ -9830,7 +9908,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "L'export est un sujet nouveau pour toi, et tu dois bien expliquer que l'avance de la banque publique Bpifrance doit être remboursée."
   }
  },
  {
@@ -10075,7 +10155,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, fiche de visite)",
-   "invest_revente_texte": "20 000 à 60 000 € si tu revends toi-même les pompes à chaleur (stock plus installateur RGE obligatoire)"
+   "invest_revente_texte": "20 000 à 60 000 € si tu revends toi-même les pompes à chaleur (stock plus installateur RGE obligatoire)",
+   "difficulte": 4,
+   "difficulte_texte": "Changer le chauffage d'un bâtiment de bureaux coûte cher, les décisions sont lentes et beaucoup d'installateurs démarchent déjà ces clients."
   }
  },
  {
@@ -10279,7 +10361,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Le handicap au travail est un sujet délicat ; tu dois préparer un dossier précis et repérer les embauches au bon moment."
   }
  },
  {
@@ -10487,7 +10571,9 @@
    "invest_min": 50,
    "invest_max": 300,
    "invest_texte": "50 à 300 € (logiciel de prévisionnel, modèles de business plan)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Tu dois savoir faire un plan d'affaires et des prévisions chiffrées crédibles, sinon le porteur de projet sera refusé par les réseaux de prêt."
   }
  },
  {
@@ -10696,7 +10782,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": "20 000 à 60 000 € si tu achètes un parc d'échafaudages pour le louer toi-même (plus un camion et un dépôt)"
+   "invest_revente_texte": "20 000 à 60 000 € si tu achètes un parc d'échafaudages pour le louer toi-même (plus un camion et un dépôt)",
+   "difficulte": 3,
+   "difficulte_texte": "Les constructeurs de maisons sont peu nombreux et déjà équipés ; leur faire signer un contrat d'un an demande de la persévérance."
   }
  },
  {
@@ -10924,7 +11012,9 @@
    "invest_min": 100,
    "invest_max": 500,
    "invest_texte": "100 à 500 € (annonces d'emploi, téléphone)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 2,
+   "difficulte_texte": "Les petites entreprises cherchent souvent des apprentis et l'aide est bien connue ; ton vrai travail consiste à trouver des jeunes motivés."
   }
  },
  {
@@ -11148,7 +11238,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": "2 000 à 10 000 € de stock si tu revends toi-même mobilier réglable et aides à la manutention"
+   "invest_revente_texte": "2 000 à 10 000 € de stock si tu revends toi-même mobilier réglable et aides à la manutention",
+   "difficulte": 3,
+   "difficulte_texte": "Il faut arriver au bon moment, quand le médecin du travail demande d'aménager un poste, ce qui est rare et difficile à savoir de l'extérieur."
   }
  },
  {
@@ -11357,7 +11449,9 @@
    "invest_min": 0,
    "invest_max": 150,
    "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 2,
+   "difficulte_texte": "Les associations sont accessibles et doivent former leurs salariés en contrat aidé ; tu les mets simplement en relation avec des organismes de formation."
   }
  },
  {
@@ -11573,7 +11667,9 @@
    "invest_min": 0,
    "invest_max": 150,
    "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Le service public de l'export est déjà gratuit et présent partout ; tu dois trouver des entreprises qui veulent en plus un consultant payant."
   }
  },
  {
@@ -11788,7 +11884,9 @@
    "invest_min": 0,
    "invest_max": 150,
    "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
-   "invest_revente_texte": "Plusieurs centaines de milliers d'euros : ce sont des usines et des lignes de production, pas de revente possible à ton niveau"
+   "invest_revente_texte": "Plusieurs centaines de milliers d'euros : ce sont des usines et des lignes de production, pas de revente possible à ton niveau",
+   "difficulte": 5,
+   "difficulte_texte": "Le marché est minuscule, les industriels de la filière verte sont rares, et ce sujet fiscal pointu demande obligatoirement un avocat spécialisé."
   }
  },
  {
@@ -12003,7 +12101,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 2,
+   "difficulte_texte": "Beaucoup d'entreprises n'arrivent pas à recruter ; l'organisme de formation et France Travail gèrent la formation, toi tu fais seulement le lien."
   }
  },
  {
@@ -12219,7 +12319,9 @@
    "invest_min": 100,
    "invest_max": 500,
    "invest_texte": "100 à 500 € (annonces d'emploi, téléphone)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Tu fais du recrutement, ce qui demande du temps et des candidats fiables, en plus de bien connaître les aides de France Travail."
   }
  },
  {
@@ -12427,7 +12529,9 @@
    "invest_min": 50,
    "invest_max": 300,
    "invest_texte": "50 à 300 € (logiciel de prévisionnel, modèles de business plan)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Tu dois savoir faire un plan d'affaires solide qui combine plusieurs financements, face à des experts-comptables déjà installés sur ce créneau."
   }
  },
  {
@@ -12641,7 +12745,9 @@
    "invest_min": 0,
    "invest_max": 150,
    "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
-   "invest_revente_texte": "5 000 à 20 000 € de stock si tu revends toi-même les équipements prévus au contrat"
+   "invest_revente_texte": "5 000 à 20 000 € de stock si tu revends toi-même les équipements prévus au contrat",
+   "difficulte": 4,
+   "difficulte_texte": "Ces contrats engagent l'entreprise sur plusieurs années avec l'assurance maladie, et les règles changent selon chaque métier : il faut beaucoup apprendre."
   }
  },
  {
@@ -12847,7 +12953,9 @@
    "invest_min": 0,
    "invest_max": 150,
    "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 4,
+   "difficulte_texte": "Les dossiers sont sensibles et techniques, touchent à la santé des salariés, et tu dois laisser un spécialiste du handicap tout gérer."
   }
  },
  {
@@ -13059,7 +13167,9 @@
    "invest_min": 0,
    "invest_max": 150,
    "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Tu dois convaincre l'employeur de financer la reconversion de salariés usés par leur travail, un sujet délicat qui met du temps à mûrir."
   }
  },
  {
@@ -13286,7 +13396,9 @@
    "invest_min": 0,
    "invest_max": 150,
    "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Tu dois trouver un propriétaire de locaux partenaire, puis des soignants ou commerçants prêts à s'installer dans un quartier prioritaire."
   }
  },
  {
@@ -13496,7 +13608,9 @@
    "invest_min": 0,
    "invest_max": 150,
    "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Garder au travail un salarié malade ou handicapé est un sujet délicat, mais l'ergonome partenaire gère toute la partie technique."
   }
  },
  {
@@ -13709,7 +13823,9 @@
    "invest_min": 50,
    "invest_max": 300,
    "invest_texte": "50 à 300 € (tableur, modèles d'étude de reprise)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Accompagner une reprise de commerce à la campagne prend du temps, et tu dois t'appuyer sur un expert-comptable pour la partie fiscale."
   }
  },
  {
@@ -13932,7 +14048,9 @@
    "invest_min": 50,
    "invest_max": 300,
    "invest_texte": "50 à 300 € (logiciel de maquettes type Figma)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Tu dois savoir réaliser ou faire réaliser des maquettes et prototypes, et te faire accepter par les incubateurs qui accompagnent les start-up."
   }
  },
  {
@@ -14157,7 +14275,9 @@
    "invest_min": 100,
    "invest_max": 500,
    "invest_texte": "100 à 500 € (annonces d'emploi, téléphone)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Trouver des alternants reconnus handicapés demande des contacts avec les organismes spécialisés et les centres de formation, ce qui prend du temps."
   }
  },
  {
@@ -14366,7 +14486,9 @@
    "invest_min": 100,
    "invest_max": 500,
    "invest_texte": "100 à 500 € (annonces d'emploi, téléphone)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 3,
+   "difficulte_texte": "Recruter des seniors demande un vrai savoir-faire de recruteur ; l'aide n'est qu'un petit argument en plus pour convaincre l'employeur."
   }
  },
  {
@@ -14581,7 +14703,9 @@
    "invest_min": 0,
    "invest_max": 150,
    "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
-   "invest_revente_texte": "100 000 € et plus : chaudières biomasse et réseaux de chaleur sont de gros chantiers, pas de revente possible à ton niveau"
+   "invest_revente_texte": "100 000 € et plus : chaudières biomasse et réseaux de chaleur sont de gros chantiers, pas de revente possible à ton niveau",
+   "difficulte": 4,
+   "difficulte_texte": "Les projets de chaleur renouvelable sont très techniques et longs, et l'aide n'est pas encore rouverte : tu travailles surtout pour plus tard."
   }
  },
  {
@@ -14776,7 +14900,9 @@
    "invest_min": 100,
    "invest_max": 500,
    "invest_texte": "100 à 500 € (support d'atelier, abonnement outils IA)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 4,
+   "difficulte_texte": "Tu dois vendre toi-même des missions d'intelligence artificielle, ce qui demande des compétences techniques que tu n'as pas encore."
   }
  },
  {
@@ -14962,7 +15088,9 @@
    "invest_min": 0,
    "invest_max": 0,
    "invest_texte": "0 € : rien à lancer, tu surveilles seulement",
-   "invest_revente_texte": "20 000 à 60 000 € si tu revends toi-même pompes à chaleur ou chaudières (plus installateur RGE)"
+   "invest_revente_texte": "20 000 à 60 000 € si tu revends toi-même pompes à chaleur ou chaudières (plus installateur RGE)",
+   "difficulte": 4,
+   "difficulte_texte": "Tu dois entretenir des contacts avec de grandes entreprises qui ont plusieurs sites, difficiles à approcher, sans rien à leur vendre tout de suite."
   }
  },
  {
@@ -15182,7 +15310,9 @@
    "invest_min": 0,
    "invest_max": 200,
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
-   "invest_revente_texte": "10 000 à 40 000 € de stock si tu revends toi-même pompes à chaleur ou équipements électriques (plus installateur)"
+   "invest_revente_texte": "10 000 à 40 000 € de stock si tu revends toi-même pompes à chaleur ou équipements électriques (plus installateur)",
+   "difficulte": 3,
+   "difficulte_texte": "Les petites entreprises sont faciles à trouver, mais l'aide n'est pas encore ouverte et passer du gaz à l'électrique coûte cher."
   }
  },
  {
@@ -15328,7 +15458,9 @@
    "invest_min": 0,
    "invest_max": 0,
    "invest_texte": "0 € : rien à lancer, tu rediriges seulement",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 1,
+   "difficulte_texte": "L'aide est fermée : tu te contentes d'orienter les entreprises vers d'autres aides, sans rien vendre ni monter de dossier."
   }
  },
  {
@@ -15557,7 +15689,9 @@
    "invest_min": 0,
    "invest_max": 150,
    "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 2,
+   "difficulte_texte": "Une fois le décret publié, trouver des employeurs prêts à signer avec un apprenti est simple, et le centre de formation gère le reste."
   }
  },
  {
@@ -15765,7 +15899,9 @@
    "invest_min": 0,
    "invest_max": 100,
    "invest_texte": "0 à 100 € (e-mails, liste d'artisans)",
-   "invest_revente_texte": "Pas de revente réaliste : vendre du carburant demande une citerne et des autorisations, plusieurs dizaines de milliers d'euros"
+   "invest_revente_texte": "Pas de revente réaliste : vendre du carburant demande une citerne et des autorisations, plusieurs dizaines de milliers d'euros",
+   "difficulte": 2,
+   "difficulte_texte": "Envoyer une alerte gratuite aux artisans du bâtiment est simple ; ensuite tu proposes d'autres aides prévention faciles à expliquer."
   }
  },
  {
@@ -15961,7 +16097,9 @@
    "invest_min": 0,
    "invest_max": 0,
    "invest_texte": "0 € : rien à lancer, tu surveilles seulement",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 1,
+   "difficulte_texte": "Il n'y a rien à faire pour l'instant à part attendre le décret ; aucun risque et aucune compétence particulière demandée."
   }
  },
  {
@@ -16168,7 +16306,9 @@
    "invest_min": 0,
    "invest_max": 150,
    "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
-   "invest_revente_texte": "30 000 à 100 000 € si tu achètes des utilitaires électriques pour les revendre ou les louer (au moins 1 à 3 véhicules)"
+   "invest_revente_texte": "30 000 à 100 000 € si tu achètes des utilitaires électriques pour les revendre ou les louer (au moins 1 à 3 véhicules)",
+   "difficulte": 2,
+   "difficulte_texte": "Faire un calcul de coût pour un artisan est simple et le loueur partenaire gère le véhicule ; il faut juste attendre l'ouverture de l'aide."
   }
  },
  {
@@ -16344,7 +16484,9 @@
    "invest_min": 0,
    "invest_max": 0,
    "invest_texte": "0 € : rien à lancer, tu surveilles seulement",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 1,
+   "difficulte_texte": "L'appel est fermé, tu surveilles seulement s'il revient ; il n'y a rien à vendre, donc aucune difficulté pour l'instant."
   }
  },
  {
@@ -16512,7 +16654,9 @@
    "invest_min": 0,
    "invest_max": 0,
    "invest_texte": "0 € : rien à lancer, tu surveilles seulement",
-   "invest_revente_texte": ""
+   "invest_revente_texte": "",
+   "difficulte": 1,
+   "difficulte_texte": "Tu surveilles juste si l'aide revient, sans rien vendre ni monter de dossier, donc il n'y a presque rien à faire."
   }
  },
  {
@@ -16686,7 +16830,9 @@
    "invest_min": 0,
    "invest_max": 50,
    "invest_texte": "0 à 50 € (téléphone, e-mails)",
-   "invest_revente_texte": "Variable : dépend du matériel acheté après la reprise ; 10 000 € et plus si tu revends toi-même ce matériel"
+   "invest_revente_texte": "Variable : dépend du matériel acheté après la reprise ; 10 000 € et plus si tu revends toi-même ce matériel",
+   "difficulte": 4,
+   "difficulte_texte": "Les reprises d'entreprises sont longues et sensibles, la loi n'est pas encore votée, et tu dépends d'experts-comptables et d'avocats."
   }
  },
  {
@@ -16908,7 +17054,9 @@
    "invest_min": 0,
    "invest_max": 150,
    "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
-   "invest_revente_texte": "20 000 à 100 000 € si tu revends toi-même robots, imprimantes 3D ou machines à commande numérique"
+   "invest_revente_texte": "20 000 à 100 000 € si tu revends toi-même robots, imprimantes 3D ou machines à commande numérique",
+   "difficulte": 3,
+   "difficulte_texte": "Les robots collaboratifs coûtent cher et les industriels décident lentement, mais le vendeur partenaire gère la technique une fois la loi votée."
   }
  }
 ]
