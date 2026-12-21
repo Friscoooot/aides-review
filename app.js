@@ -233,7 +233,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     let tn = a.nom; if (tn.length > 45) { tn = tn.replace(/\s*\([^)]*\)/g, '').trim(); const t0 = tn.split(/\s[:–-]\s/)[0]; if (tn.length > 45 && t0.length >= 12) tn = t0; if (tn.split('«').length > tn.split('»').length) tn += ' »'; }
     return `<article class="sw ${cls}" data-id="${esc(a.id)}" style="--th:${THC[a.thematique] || THC.autre}"${cls.includes('next') ? ' aria-hidden="true" inert' : ''}>
       <div class="swtop"><p><span class="swrk">N° ${esc(s.rang)}</span><span class="swth">${esc(TH[a.thematique] || a.thematique)}</span></p>${ring(s.score_global)}</div>
-      <div class="swbody"><div class="swmain">
+      <div class="swbody"><div class="swcol1"><div class="swmain">
         <h2 class="swt"${a.nom !== tn ? ` title="${esc(a.nom)}"` : ''}>${esc(tn)}</h2>
         <p class="swac">${esc(s.accroche || '')}</p>
         <div class="swst">
@@ -242,10 +242,10 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
           <div class="c dfc d${d}"><span class="k">Difficulté</span><b>${d ? DF[d] : '–'}</b>${pips(d)}</div>
         </div>
         <div class="bdgs">${badges3(a)}</div></div>
-        <div class="swmore">
-          ${s.en_clair ? `<section><p class="k">En clair</p><p>${esc(short(s.en_clair, 480))}</p></section>` : ''}
-          ${ce(a) || s.invest_texte || s.prix_propose ? `<section class="swmoney">${ce(a) ? `<div><span class="k">Ce que paie l'entreprise</span><p>${ceB(a)} ${esc(a.cout_entreprise.detail || '')}</p></div>` : ''}${s.prix_propose ? `<div><span class="k">Prix à proposer</span><p>${esc(s.prix_propose)}</p></div>` : ''}${s.invest_texte ? `<div><span class="k">Ta mise de départ</span><p>${esc(s.invest_texte)}</p></div>` : ''}</section>` : ''}
           ${p.length ? `<section class="swplan"><p class="k">Le plan en ${p.length} étapes</p><ol class="mini-steps">${p.map(x => `<li><span><b>${esc(x.t)}</b>${x.d ? ' ' + esc(short(x.d, 160)) : ''}</span></li>`).join('')}</ol></section>` : ''}
+        </div><div class="swcol2">
+          ${s.en_clair ? `<section class="swclair"><p class="k">En clair</p><p>${esc(short(s.en_clair, 480))}</p></section>` : ''}
+          ${ce(a) || s.invest_texte || s.prix_propose ? `<section class="swmoney">${ce(a) ? `<div><span class="k">Ce que paie l'entreprise</span><p>${ceB(a)} ${esc(a.cout_entreprise.detail || '')}</p></div>` : ''}${s.prix_propose ? `<div><span class="k">Prix à proposer</span><p>${esc(s.prix_propose)}</p></div>` : ''}${s.invest_texte ? `<div><span class="k">Ta mise de départ</span><p>${esc(s.invest_texte)}</p></div>` : ''}</section>` : ''}
           ${s.attention ? `<p class="swwarn">${esc(s.attention)}</p>` : ''}
         </div>
       </div><p class="swhint" aria-hidden="true">Fais défiler la carte pour voir plus ↓</p>
@@ -392,6 +392,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const need = Sync.mode === 'cloud' && !Sync.user;
     return `<aside class="panel" id="avis"><h3>Avis de l'équipe</h3>
       <div class="tm">${team(a.id).map(({ n, r }) => `<div class="tr"><i class="av ${r ? (VD[r.verdict] || ['', 'mid'])[1] : 'none'}">${esc(n[0])}</i><div><b>${esc(n)}</b> ${r && VD[r.verdict] ? `<span class="vd ${VD[r.verdict][1]}">${VD[r.verdict][0]}</span>` : '<span class="sub">pas encore d\'avis</span>'}${r && r.interet ? (k => `<div class="stars" aria-label="Intérêt ${k} sur 5">${'★'.repeat(k)}<span>${'★'.repeat(5 - k)}</span></div>`)(Math.max(0, Math.min(5, r.interet | 0))) : ''}${r && r.commentaire ? `<p class="cm">${esc(String(r.commentaire).replace(/^\[CLOS\]\s*/, ''))}</p>` : ''}</div></div>`).join('')}</div>
+      ${a.reponses_claude?.length ? `<div class="rcl"><h4>Réponses de Claude aux avis</h4>${a.reponses_claude.map(x => `<div class="rc"><p class="rcq"><b>${esc(x.a)}</b>${x.le ? ' · ' + esc(fr(x.le)) : ''} : « ${esc(short(x.avis, 160))} »</p><p>${esc(x.reponse)}</p></div>`).join('')}</div>` : ''}
       ${need ? '<p class="note"><a href="#/connexion">Connecte-toi</a> pour donner ton avis.</p>' : !QUI() ? `<div class="my"><h4>Qui es-tu ?</h4><p class="note">Choisis ton prénom avant de donner ton avis. Cet appareil s'en souviendra.</p>${whoBtns()}</div>` : `<div class="my"><div class="myh"><h4>Mon avis</h4>${quiSel()}</div>
         <div class="seg sm" id="vd">${Object.entries(VD).filter(([k]) => k !== 'clos').map(([k, [l, c]]) => `<button type="button" class="${c}" data-v="${k}" aria-pressed="${mine.verdict === k}">${l}</button>`).join('')}</div>
         <div class="rate" id="rate" role="group" aria-label="Intérêt">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}" aria-pressed="${n <= mine.interet}" aria-label="Intérêt ${n} sur 5">${n <= mine.interet ? '★' : '☆'}</button>`).join('')}<span class="note">intérêt</span></div>
@@ -437,6 +438,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
       ${y.attention ? `<p class="warn">${esc(y.attention)}</p>` : ''}
     </section>
     <section class="band" style="padding-top:0"><h2>Pour aller plus loin</h2>
+      ${y.objections?.length ? `<details class="acc" open><summary>Objections des clients et quoi répondre</summary><dl class="objs">${y.objections.map(o => `<div><dt>${esc(o.o)}</dt><dd>${esc(o.r)}</dd></div>`).join('')}</dl></details>` : ''}
       ${y.modeles?.length ? `<details class="acc"><summary>Les ${y.modeles.length} façons de gagner de l'argent</summary><div class="dl1"><div class="mods">${y.modeles.map(m => `<div class="mod"><span class="mt ${esc(m.type)}">${esc(MT[m.type] || m.type)}</span><b>${esc(m.titre)}</b><p>${esc(m.comment)}</p><em>${esc(m.gain || '')}</em></div>`).join('')}</div>${y.automatisation_comment ? `<p class="note"><b>Ce qui s'automatise :</b> ${esc(y.automatisation_comment)}</p>` : ''}</div></details>` : ''}
       <details class="acc"><summary>Comment fonctionne l'aide</summary><div class="dl">
         <section><h4>Montant</h4><p>${esc(a.montant_resume)}</p>${ce(a) ? `<h4>Ce que paie l'entreprise</h4><p>${ceB(a)} ${esc(a.cout_entreprise.detail || '')}</p>` : ''}<h4>Qui peut en bénéficier</h4><p>${esc(a.beneficiaires)}</p><h4>Territoire</h4><p>${esc(a.territoire)}</p></section>

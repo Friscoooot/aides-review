@@ -55,6 +55,13 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  await p.check('#plan input[data-i="0"]'); ok(await p.locator('#plan > li.done').count()===1,name+' étape cochée');
  ok(await p.locator('details.acc').count()>=3,name+' sections de détails');
  ok(await p.locator('#follow').isVisible(),name+' bouton Suivre en haut de fiche');
+ { const pg=await ctx.newPage(); await pg.route('**/config.js',r=>r.fulfill({contentType:'text/javascript',body:'window.APP_CONFIG={SUPABASE_URL:"",SUPABASE_KEY:"",VAPID_PUBLIC_KEY:""};'})); pg.on('pageerror',e=>errs.push(name+': '+e.message));
+   await pg.goto(B+'#/aide/opco-pdc-moins-50'); await pg.waitForSelector('#avis');
+   ok(await pg.locator('#avis .rc').count()===1&&(await pg.locator('#avis .rc').innerText()).includes('Reda'),name+' réponse de Claude à l\'avis de Reda');
+   ok((await pg.locator('#plan').innerText()).includes('Choisis une formation qui se vend'),name+' étape ajoutée au plan suite à l\'avis');
+   await pg.goto(B+'#/aide/subvention-prevention-chutes'); await pg.waitForSelector('#avis'); await pg.waitForTimeout(200);
+   ok(await pg.locator('.objs > div').count()===3&&await pg.locator('.objs').isVisible(),name+' objections des clients visibles dans la fiche');
+   if(name==='mobile') await pg.screenshot({path:'/tmp/reponses-mobile.png',fullPage:true}); await pg.close(); }
  ok(await p.locator('.fiche header .bdgs .bdg.free, .fiche header .bdgs .bdg.ce').count()===1&&(await p.locator('.fiche').textContent()).includes('Ce que paie l\'entreprise'),name+' fiche : badge et détail du coût pour l\'entreprise');
  await p.click('details.acc >> nth=0 >> summary'); ok(await p.locator('details.acc >> nth=0').evaluate(d=>d.open),name+' détails dépliables');
  await p.click('#seg button[data-s="prospection"]'); await p.check('#favori'); await p.fill('#note','Appeler 3 OF habilités');
@@ -82,7 +89,7 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  ok(await p.evaluate(()=>localStorage.getItem('aides:bview'))==='"cards"',name+' choix Cartes mémorisé');
  { const vh=await p.evaluate(()=>[document.documentElement.scrollHeight<=innerHeight+1, document.querySelector('.sw-btns').getBoundingClientRect().bottom<=(document.getElementById('tabs').getBoundingClientRect().top||innerHeight)]); ok(vh[0]&&vh[1],name+' vue cartes tient dans l\'écran sans défiler'); }
  // Carte détaillée : elle défile pour montrer plus (en clair, coût, plan complet) ; sur ordinateur elle prend toute la largeur et se glisse à la souris.
- { const d=await p.evaluate(()=>{const c=document.querySelector('.sw.top'),b=c.querySelector('.swbody');return {w:c.getBoundingClientRect().width,scroll:getComputedStyle(b).overflowY,plan:c.querySelectorAll('.swplan li').length,more:!!c.querySelector('.swmore')};});
+ { const d=await p.evaluate(()=>{const c=document.querySelector('.sw.top'),b=c.querySelector('.swbody');return {w:c.getBoundingClientRect().width,scroll:getComputedStyle(b).overflowY,plan:c.querySelectorAll('.swplan li').length,more:!!c.querySelector('.swcol2')};});
    ok(d.scroll==='auto'&&d.more&&d.plan>=3,name+' carte défilante avec détails et plan complet ('+d.plan+' étapes)');
    if(name==='desktop'){ ok(d.w>1000,name+' carte large sur ordinateur ('+Math.round(d.w)+' px)');
      const id0=await p.locator('.sw.top').getAttribute('data-id'), bb=await p.locator('.sw.top').boundingBox(), y=bb.y+bb.height/2;

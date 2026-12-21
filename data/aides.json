@@ -866,7 +866,15 @@
    "invest_revente_texte": "",
    "difficulte": 3,
    "difficulte_texte": "Tu dois convaincre des patrons de petites et moyennes entreprises de payer un conseil, et trouver des consultants référencés par la Région qui te paient."
-  }
+  },
+  "reponses_claude": [
+   {
+    "a": "Samy",
+    "avis": "Pareil les entreprises doivent payer 50%",
+    "reponse": "Exact, même cas que la Normandie : classée « L'entreprise paie une part ». Utilise le filtre « Rien à payer » pour les écarter.",
+    "le": "2026-12-21"
+   }
+  ]
  },
  {
   "id": "normandie-impulsion-conseil-2026",
@@ -1096,7 +1104,15 @@
    "invest_revente_texte": "",
    "difficulte": 3,
    "difficulte_texte": "Tu dois vendre une mission de conseil à des industriels et déposer le dossier à temps, sinon ton client perd l'aide de la Région."
-  }
+  },
+  "reponses_claude": [
+   {
+    "a": "Samy",
+    "avis": "La boîte doit payer 50%",
+    "reponse": "Exact. Elle est classée « L'entreprise paie une part ». Le filtre « Coût pour l'entreprise » > « Rien à payer » te montre les aides où l'entreprise ne paie rien.",
+    "le": "2026-12-21"
+   }
+  ]
  },
  {
   "id": "osez-ia-diagnostic-data-ia",
@@ -1323,7 +1339,17 @@
    "invest_texte": "0 à 150 € (téléphone, tableur, e-mails)",
    "invest_revente_texte": "",
    "difficulte": 3,
-   "difficulte_texte": "L'intelligence artificielle attire les patrons, mais tu dois convaincre des entreprises de dix salariés et plus, déjà très sollicitées par des consultants."
+   "difficulte_texte": "L'intelligence artificielle attire les patrons, mais tu dois convaincre des entreprises de dix salariés et plus, déjà très sollicitées par des consultants.",
+   "objections": [
+    {
+     "o": "« Il faut être sur place, on n'a pas les ressources. »",
+     "r": "Seul le consultant référencé va dans l'entreprise. Toi, tu trouves les PME et tu les présentes à distance : téléphone, e-mail, LinkedIn."
+    },
+    {
+     "o": "« 6 000 € à payer, c'est trop. »",
+     "r": "C'est le vrai frein de cette aide. Vise des PME de plus de 20 salariés qui ont déjà un projet IA. En Provence-Alpes-Côte d'Azur, passe d'abord par une aide gratuite : Mon assistant IA (Région Sud)."
+    }
+   ]
   },
   "kit": {
    "cibles": {
@@ -1370,7 +1396,15 @@
    ],
    "prix_conseille": "Le consultant référencé te verse 400 à 1 000 € par diagnostic signé.",
    "temps_lancement": "4 jours pour être prêt (le contrat avec un consultant référencé prend le plus de temps)"
-  }
+  },
+  "reponses_claude": [
+   {
+    "a": "Samy",
+    "avis": "Bonne idée mais le soucis c'est qu'il faut être en présentiel nous n'avons pas les ressources",
+    "reponse": "Le présentiel ne concerne que le consultant référencé, qui fait les 8 jours de diagnostic. Ton rôle (trouver les PME et les lui présenter) se fait par téléphone, e-mail et LinkedIn. J'ai ajouté ce point dans la fiche. Attention quand même : l'entreprise paie 6 000 €, ce qui est un vrai frein.",
+    "le": "2026-12-21"
+   }
+  ]
  },
  {
   "id": "subvention-prevention-chutes",
@@ -1614,7 +1648,21 @@
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
    "invest_revente_texte": "5 000 à 20 000 € de stock si tu revends toi-même garde-corps, plateformes et mini-nacelles",
    "difficulte": 2,
-   "difficulte_texte": "Restaurants et entrepôts sont faciles à démarcher, le matériel est simple à comprendre et le vendeur partenaire s'occupe de la partie technique."
+   "difficulte_texte": "Restaurants et entrepôts sont faciles à démarcher, le matériel est simple à comprendre et le vendeur partenaire s'occupe de la partie technique.",
+   "objections": [
+    {
+     "o": "« Je ne veux pas dépenser pour la sécurité, ça me fait perdre de l'argent. »",
+     "r": "L'Assurance maladie paie 50 % du matériel. Une seule chute coûte bien plus : arrêt de travail, salarié à remplacer, responsabilité du patron, et dès 20 salariés une cotisation accidents du travail qui peut augmenter."
+    },
+    {
+     "o": "« C'est trop cher. »",
+     "r": "Commence petit : un lot de matériel (garde-corps, plateforme, protections) d'au moins 1 000 € HT d'achat, soit 500 € d'aide."
+    },
+    {
+     "o": "Qui contacter en premier ?",
+     "r": "Les entreprises qui viennent d'avoir un accident, un contrôle de l'inspection du travail ou une remarque de la médecine du travail : elles doivent agir vite."
+    }
+   ]
   },
   "kit": {
    "cibles": {
@@ -1661,7 +1709,15 @@
    ],
    "prix_conseille": "Le vendeur te verse 150 à 300 € par commande. Le client te paie 150 à 300 € pour monter son dossier. Au total : 150 à 600 € par client.",
    "temps_lancement": "2 jours pour être prêt"
-  }
+  },
+  "reponses_claude": [
+   {
+    "a": "Samy",
+    "avis": "Par exemple dans le BTP il veulent pas se sécuriser cela leur fait perdre de l'argent",
+    "reponse": "Oui, c'est l'objection principale. J'ai ajouté dans la fiche une partie « Objections des clients » avec quoi répondre : l'aide paie la moitié du matériel, et une chute coûte bien plus cher à l'entreprise. Le conseil : commencer par un petit lot de matériel et viser les entreprises qui viennent d'avoir un accident ou un contrôle.",
+    "le": "2026-12-21"
+   }
+  ]
  },
  {
   "id": "subvention-top-btp",
@@ -1920,7 +1976,17 @@
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
    "invest_revente_texte": "10 000 à 40 000 € de stock si tu revends toi-même échafaudages et garde-corps (plus un local et un véhicule pour livrer)",
    "difficulte": 2,
-   "difficulte_texte": "Les artisans du bâtiment sont nombreux et faciles à trouver, et le vendeur d'échafaudages gère le matériel ; tu dois juste maîtriser le dossier."
+   "difficulte_texte": "Les artisans du bâtiment sont nombreux et faciles à trouver, et le vendeur d'échafaudages gère le matériel ; tu dois juste maîtriser le dossier.",
+   "objections": [
+    {
+     "o": "« Je ne veux pas payer du matériel de sécurité. »",
+     "r": "Commence par la formation : elle est payée à 70 %, contre 50 % pour le matériel."
+    },
+    {
+     "o": "« Ça ne vaut pas le coup pour un seul salarié. »",
+     "r": "Propose une formation pour toute l'équipe : on dépasse facilement le minimum de 500 € d'aide, et l'entreprise ne paie que 30 %."
+    }
+   ]
   },
   "kit": {
    "cibles": {
@@ -1966,7 +2032,15 @@
    ],
    "prix_conseille": "Le vendeur te verse 100 à 300 € par vente. L'artisan te paie 150 à 300 € pour monter son dossier. Au total : 150 à 600 € par artisan.",
    "temps_lancement": "2 jours pour être prêt"
-  }
+  },
+  "reponses_claude": [
+   {
+    "a": "Samy",
+    "avis": "Même problématique que celui d'avant mais si cela peut être une grosse formation pourquoi pas",
+    "reponse": "Bonne piste : ici les formations sont payées à 70 %, contre 50 % pour le matériel. J'ai ajouté dans la fiche l'objection et l'angle « formation de toute l'équipe » : en groupe, on dépasse facilement le minimum de 500 € d'aide, et l'entreprise ne paie que 30 %.",
+    "le": "2026-12-21"
+   }
+  ]
  },
  {
   "id": "forfait-mobilites-durables",
@@ -2182,7 +2256,15 @@
    "invest_revente_texte": "5 000 à 20 000 € de stock si tu revends toi-même des vélos électriques aux entreprises",
    "difficulte": 2,
    "difficulte_texte": "Tu vends un petit kit de documents en ligne, sans partenaire obligatoire ; la règle est simple, mais il faut réussir à te faire connaître."
-  }
+  },
+  "reponses_claude": [
+   {
+    "a": "Samy",
+    "avis": "Cela ne nous concerne pas",
+    "reponse": "Compris. Ton avis « Pas pour nous » est enregistré pour l'équipe. Pour ne plus la voir dans la liste, utilise les filtres ou le classement par score.",
+    "le": "2026-12-21"
+   }
+  ]
  },
  {
   "id": "region-sud-mon-assistant-ia",
@@ -2391,8 +2473,26 @@
    "invest_texte": "100 à 300 € (assurance pro, démonstration de l'outil IA)",
    "invest_revente_texte": "",
    "difficulte": 2,
-   "difficulte_texte": "Le diagnostic est gratuit, donc facile à proposer aux petites entreprises, et l'intégrateur partenaire fait ensuite tout le travail technique."
-  }
+   "difficulte_texte": "Le diagnostic est gratuit, donc facile à proposer aux petites entreprises, et l'intégrateur partenaire fait ensuite tout le travail technique.",
+   "objections": [
+    {
+     "o": "« Il faut être sur place. »",
+     "r": "Le conseil est fait par le consultant retenu par la Région. Ton rôle (trouver les PME, faire déposer la demande) se fait à distance."
+    },
+    {
+     "o": "« Combien ça coûte à l'entreprise ? »",
+     "r": "Rien pour le conseil : la Région le paie à 100 %, une fois par établissement. La mise en place de l'outil IA qui suit est payante, à part : dis-le clairement dès le début."
+    }
+   ]
+  },
+  "reponses_claude": [
+   {
+    "a": "Samy",
+    "avis": "Même soucis que pour la formation ergonomique",
+    "reponse": "Ici, le conseil IA ne coûte rien à l'entreprise : la Région le paie à 100 % (badge « Rien à payer »). Seule la mise en place de l'outil qui suit est payante. Si ton souci est le déplacement : le conseil est fait par le consultant ; toi, tu trouves les PME et les présentes, à distance. Je l'ai ajouté dans la fiche.",
+    "le": "2026-12-21"
+   }
+  ]
  },
  {
   "id": "subvention-prevention-formation",
@@ -2639,7 +2739,13 @@
    "invest_texte": "0 à 200 € (téléphone, tableur, modèles de dossier)",
    "invest_revente_texte": "",
    "difficulte": 2,
-   "difficulte_texte": "Tu mets en relation des petites entreprises avec un organisme de formation ; les dossiers de financement demandent juste un peu d'apprentissage au début."
+   "difficulte_texte": "Tu mets en relation des petites entreprises avec un organisme de formation ; les dossiers de financement demandent juste un peu d'apprentissage au début.",
+   "objections": [
+    {
+     "o": "« L'entreprise doit encore payer une partie. »",
+     "r": "Oui, mais peu : l'OPCO paie d'abord, puis l'Assurance maladie paie 70 % de ce qui reste. Exemple : formation de 3 000 € HT, l'OPCO paie 1 500 €, l'aide paie 1 050 €, l'entreprise paie 450 € (15 %). Le montant pris par l'OPCO varie selon la branche : vérifie-le avant de chiffrer."
+    }
+   ]
   },
   "kit": {
    "cibles": {
@@ -2687,7 +2793,15 @@
    ],
    "prix_conseille": "L'organisme de formation te verse 150 à 300 € par entreprise. Le client te paie 150 à 300 € pour les deux dossiers, que l'aide soit accordée ou non. Au total : 200 à 600 € par entreprise.",
    "temps_lancement": "2 jours pour être prêt"
-  }
+  },
+  "reponses_claude": [
+   {
+    "a": "Samy",
+    "avis": "Même problématique que Ergo",
+    "reponse": "Ici, le reste à payer est petit : l'OPCO paie d'abord, puis l'Assurance maladie paie 70 % de ce qui reste. J'ai ajouté un exemple chiffré dans la fiche : sur une formation de 3 000 €, l'entreprise ne paie qu'environ 450 € (15 %).",
+    "le": "2026-12-21"
+   }
+  ]
  },
  {
   "id": "subventions-captage-polluants",
@@ -3203,7 +3317,15 @@
    "invest_revente_texte": "Peu adapté à la revente : ce sont surtout des travaux (vitrine, enseigne, mise aux normes) ; il faudrait être artisan ou sous-traiter, 2 000 à 10 000 € d'avance de chantier",
    "difficulte": 1,
    "difficulte_texte": "Les commerçants sont faciles à rencontrer en boutique, l'aide est simple à expliquer et ton partenaire fait le site web ou la vitrine."
-  }
+  },
+  "reponses_claude": [
+   {
+    "a": "Samy",
+    "avis": "Non car la boîte paye 70% des dépenses",
+    "reponse": "Exact, l'aide ne couvre que 30 %. Elle est classée « L'entreprise paie une part ». Pour ne voir que les aides où l'entreprise ne paie rien, utilise le filtre « Coût pour l'entreprise » > « Rien à payer ».",
+    "le": "2026-12-21"
+   }
+  ]
  },
  {
   "id": "grand-est-module-numerique-data-ia",
@@ -8200,6 +8322,17 @@
      ]
     },
     {
+     "t": "Choisis une formation qui se vend",
+     "d": "Une formation rentable, c'est une formation que l'entreprise doit faire de toute façon et que son OPCO paie.",
+     "sub": [
+      "Pars des formations souvent imposées selon le métier : secourisme au travail (SST), habilitation électrique, conduite d'engins (CACES), hygiène alimentaire (HACCP) en restauration.",
+      "Vérifie sur le site de l'OPCO de la branche qu'elle est prise en charge pour les moins de 50 salariés, et à quel plafond.",
+      "Garde-la courte (1 à 3 jours), dans l'entreprise ou à distance, pour ne pas bloquer le travail.",
+      "Choisis un organisme Qualiopi qui la donne déjà et qui te paie une somme fixe par entreprise apportée.",
+      "Teste sur 5 entreprises d'un même métier avant d'élargir."
+     ]
+    },
+    {
      "t": "Trouve ton organisme de formation et signe avec lui",
      "d": "Trouve un OF (organisme de formation) certifié Qualiopi (certification obligatoire pour l'argent public). Signe un contrat d'apporteur d'affaires : une somme fixe par TPE (très petite entreprise), jamais un pourcentage.",
      "sub": [
@@ -8261,7 +8394,15 @@
    "invest_revente_texte": "",
    "difficulte": 2,
    "difficulte_texte": "Tu présentes de petites entreprises à un organisme de formation ; c'est simple, mais il faut attendre la confirmation du financement en 2027."
-  }
+  },
+  "reponses_claude": [
+   {
+    "a": "Reda",
+    "avis": "Quelle formation choisir ? As tu une méthode pour choisir une formation rentable qui va etre accepté par les entreprises ?",
+    "reponse": "Oui. J'ai ajouté l'étape « Choisis une formation qui se vend » dans le plan, avec la méthode : partir des formations que l'entreprise doit faire de toute façon selon son métier (secourisme, habilitation électrique, conduite d'engins, hygiène alimentaire), vérifier qu'elles sont sur la liste de son OPCO, les garder courtes, et tester sur 5 entreprises d'un même métier.",
+    "le": "2026-12-21"
+   }
+  ]
  },
  {
   "id": "bpifrance-diag-ecoconception",
