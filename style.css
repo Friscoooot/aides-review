@@ -556,3 +556,25 @@ button.lnk:hover{box-shadow:none;color:var(--ink)}
 .sw.next .swhint{visibility:hidden}
 @media(max-width:600px){.swtop .ring b{font-size:13px}.swtop .ring b small{font-size:7px}}
 @media(min-width:861px){.swhint{display:none}}
+/* Téléphone : en-tête sur une seule ligne (« Se déconnecter » reste dans l'onglet Plus) */
+@media(max-width:600px){
+ .side{flex-wrap:nowrap;padding:8px 14px}.brand{font-size:16px;padding:0;white-space:nowrap}
+ .me{flex-basis:auto;margin:0 0 0 auto;font-size:11px;white-space:nowrap}.me .out{display:none}
+}
+/* Téléphone, vue Cartes : une seule barre compacte (Cartes/Liste, Je suis, Filtres, compteur) ; les filtres s'ouvrent par-dessus la carte */
+@media(max-width:600px){
+ .bz.cards>.wrap{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:8px}
+ .bz.cards .bhead{grid-column:1;grid-row:1;margin:0;gap:6px}
+ .bz.cards .swbar{grid-column:2;grid-row:1;gap:6px;min-width:0}
+ .bz.cards .prog{grid-column:1/-1;grid-row:2;margin:8px 0}
+ .bz.cards .deckz{grid-column:1/-1;grid-row:3;min-height:0}
+ .bz.cards .vt{padding:3px}.bz.cards .vt button{font-size:0;min-height:34px;padding:4px 10px;gap:0}.bz.cards .vt i{width:16px;height:16px}
+ .bz.cards .bhead .qui select{min-height:34px;padding:2px 26px 2px 10px;font-size:14px}
+ .bz.cards .swbar .filt summary{min-height:34px;padding:4px 12px;gap:4px}.bz.cards .swbar .flong{display:none}
+ .bz.cards .swbar .filt summary #nf{font-size:12px}
+ .bz.cards .swbar .count{font-size:12px}
+ .bz.cards .swbar .filt[open] .fbody{position:fixed;left:10px;right:10px;top:calc(var(--hh,52px) + 52px);max-height:calc(100svh - var(--hh,52px) - var(--tb,56px) - 70px);z-index:30}
+}
+@media(max-width:600px){.brand{flex:none}.me{flex:1 1 auto;min-width:0;justify-content:flex-end;overflow:hidden}.me .sync{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}.me .sync i{display:inline-block;vertical-align:middle;margin-right:4px}}
+.swbar .fbody input[type=checkbox]{width:auto!important}
+.filt summary .flong{color:inherit;font-weight:inherit}.swbar .count{white-space:nowrap}
