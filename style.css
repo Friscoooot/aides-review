@@ -542,3 +542,17 @@ button.lnk:hover{box-shadow:none;color:var(--ink)}
 @media(min-width:1500px){.swbody{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px 56px;padding:28px 40px 14px}}
 @media(min-width:861px) and (max-height:800px){.swmain .swac{display:none}.swt{-webkit-line-clamp:2}}
 @media(min-width:1500px){.swclair p:not(.k){max-width:75ch}}
+/* Téléphone, vue Cartes allégée : la carte prend la place (titre de page, consignes et bouton du bas retirés ; on touche la carte pour l'ouvrir) */
+@media(max-width:600px){
+ .bz.cards .bhead h1,.bz.cards .swl{display:none}
+ .bz.cards .bhead{flex-wrap:nowrap;margin-bottom:6px}.bz.cards .bhead .qui{order:2}
+ .bz.cards .swbar{margin-top:0}.bz.cards .prog{margin:6px 0 8px}
+ .swgo{position:absolute!important;width:1px;height:1px;min-height:0;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+ .swtop{padding:8px 12px 8px 16px}.swtop .ring svg{width:44px;height:44px}
+ .swhint{padding:0 0 4px;font-size:11px}
+ .round{width:52px;height:52px;font-size:20px}.round.undo{width:40px;height:40px;font-size:16px}
+ .sw-btns{margin-top:4px}.sw-btns span{font-size:11px}
+}
+.sw.next .swhint{visibility:hidden}
+@media(max-width:600px){.swtop .ring b{font-size:13px}.swtop .ring b small{font-size:7px}}
+@media(min-width:861px){.swhint{display:none}}

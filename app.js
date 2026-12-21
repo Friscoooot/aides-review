@@ -248,7 +248,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
           ${ce(a) || s.invest_texte || s.prix_propose ? `<section class="swmoney">${ce(a) ? `<div><span class="k">Ce que paie l'entreprise</span><p>${ceB(a)} ${esc(a.cout_entreprise.detail || '')}</p></div>` : ''}${s.prix_propose ? `<div><span class="k">Prix à proposer</span><p>${esc(s.prix_propose)}</p></div>` : ''}${s.invest_texte ? `<div><span class="k">Ta mise de départ</span><p>${esc(s.invest_texte)}</p></div>` : ''}</section>` : ''}
           ${s.attention ? `<p class="swwarn">${esc(s.attention)}</p>` : ''}
         </div>
-      </div><p class="swhint" aria-hidden="true">Fais défiler la carte pour voir plus ↓</p>
+      </div><p class="swhint" aria-hidden="true">Glisse ← ou → · touche pour ouvrir · fais défiler ↓</p>
       <a class="swgo" href="#/aide/${esc(a.id)}" draggable="false">Voir le plan complet <span aria-hidden="true">→</span></a>
       <span class="stamp yes" aria-hidden="true">Intéressé</span><span class="stamp no" aria-hidden="true">Pas intéressé</span></article>`;
   }
@@ -311,7 +311,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const kbd = document.querySelector('.bz.cards .kbd'); if (kbd && document.querySelector('.sw.top')) kbd.hidden = false;
     // La carte défile : on ne coupe plus son contenu. On retire seulement les badges qui débordent à droite (on garde « Automatisable »).
     document.querySelectorAll('.sw').forEach(c => { const bg = c.querySelector('.swmain .bdgs'); if (!bg) return; const bs = [...bg.children]; bs.forEach(x => x.hidden = false); const r = bg.getBoundingClientRect().right; for (let i = bs.length - 1; i > 0 && bs[i].getBoundingClientRect().right > r + 1; i--) bs[i].hidden = true;
-      const bd = c.querySelector('.swbody'), h = c.querySelector('.swhint'); if (bd && h) { const up = () => h.classList.toggle('off', bd.scrollTop > 20 || bd.scrollHeight - bd.clientHeight < 24); requestAnimationFrame(() => setTimeout(up, 60)); bd.onscroll = () => { bd.dataset.st = Date.now(); up(); }; } });
+      const bd = c.querySelector('.swbody'), h = c.querySelector('.swhint'); if (bd && h) { const up = () => h.classList.toggle('off', bd.scrollTop > 20); requestAnimationFrame(() => setTimeout(up, 60)); bd.onscroll = () => { bd.dataset.st = Date.now(); up(); }; } });
   }
   addEventListener('resize', () => { clearTimeout(fitCards.t); fitCards.t = setTimeout(() => fitCards(), 150); });
   function bindDeck() {
