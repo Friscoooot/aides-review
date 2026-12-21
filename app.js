@@ -276,7 +276,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     if (Sync.mode === 'cloud' && !Sync.user) return `<section class="band bz"><div class="wrap">${head}</div></section>` + vLogin('Connecte-toi pour trier les idées.');
     return `<section class="band bz cards"><div class="wrap">${head}
       <p class="swl">Glisse à droite (♥) si l'idée t'intéresse : elle va dans Mon suivi. Glisse à gauche (✕) sinon. Ton choix apparaît aussi dans l'avis de l'équipe. <span id="nleft" class="nleft"></span></p>
-      <div class="swbar"><details class="filt" id="filt"><summary>Filtres et recherche <span id="nf"></span></summary><div class="fbody">${ff.qs}${ff.srt}${ff.ct}${ff.f}</div></details><span class="count" id="cnt" aria-live="polite"></span></div>
+      <div class="swbar"><details class="filt" id="filt"><summary>Filtres<span class="flong"> et recherche</span> <span id="nf"></span></summary><div class="fbody">${ff.qs}${ff.srt}${ff.ct}${ff.f}</div></details><span class="count" id="cnt" aria-live="polite"></span></div>
       <div class="prog" aria-hidden="true"><i id="progb"></i></div>
       <div class="deckz" id="deckz"></div></div></section>`;
   }
@@ -700,6 +700,9 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     if (!gated() && (auth.state === 'in' || auth.state === 'local' || window.__store)) await loadUser();
     window.addEventListener('hashchange', () => { NAV++; route(); app.focus({ preventScroll: true }); });
     document.addEventListener('click', e => { if (e.target.closest('.out')) signOut(); });
+    // Filtres des cartes ouverts par-dessus la carte : un clic ailleurs les referme.
+    document.addEventListener('click', e => { const f = document.querySelector('.swbar .filt[open]'); if (f && !f.contains(e.target)) { e.preventDefault(); e.stopPropagation(); f.open = false; } }, true);
+    document.addEventListener('keydown', e => { const f = document.querySelector('.swbar .filt[open]'); if (f && e.key === 'Escape') { f.open = false; f.querySelector('summary').focus(); } });
     document.addEventListener('change', e => { if (e.target.id !== 'quisel' || !e.target.value) return; setQui(e.target.value); toast('Tu es ' + e.target.value + ' sur cet appareil.'); const y = scrollY; route(); scrollTo(0, y); const q = $('quisel'); q && q.focus({ preventScroll: true }); });
     document.addEventListener('click', e => { const b = e.target.closest('[data-who]'); if (!b || b.closest('.whodlg')) return; const n = b.dataset.who, was = QUI(); setQui(n); if (n !== was) toast('Bonjour ' + n + ' ! Cet appareil s\'en souviendra.'); const y = scrollY; route(); scrollTo(0, y); const f = document.querySelector(`[data-who="${n}"]`) || app; f.focus({ preventScroll: true }); });
     document.querySelector('.skip')?.addEventListener('click', e => { e.preventDefault(); app.focus(); });
