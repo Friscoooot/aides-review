@@ -11,6 +11,10 @@
   "beneficiaires": "Toutes entreprises du régime général quel que soit l'effectif (enveloppes : 70 % pour 0-49, 20 % pour 50-199, 10 % pour 200+) et travailleurs indépendants assurés volontaires ; hors Mayotte",
   "territoire": "France entière (métropole + DOM hors Mayotte)",
   "montant_resume": "70 % des dépenses HT (85 % si accord de branche étendu), plafond 25 000 € par type d'investissement et 75 000 € cumulés 2024-2027 pour < 200 salariés (25 000 € pour 200+) ; minimum 500 €",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie au moins 30 % des équipements et formations (15 % avec accord de branche)."
+  },
   "paliers": [
    "Standard : 70 %, 25 000 € par usage, 75 000 € cumulés (<200 sal.)",
    "Branche avec accord étendu L.4163-2-1 (14 branches au 01/02/2026 : boulangerie, hospitalisation privée, IEG…) : 85 %, 50 000 € par usage, 125 000 € cumulés (<200 sal.)",
@@ -360,6 +364,10 @@
   "beneficiaires": "Entreprises de 1 à 49 salariés exposant des salariés à des agents chimiques/CMR",
   "territoire": "France entière",
   "montant_resume": "70 % HT (contre 50 % avant 2026) des équipements et vérifications, plafond 25 000 €, minimum 500 €",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie 30 % des équipements et avance la totalité."
+  },
   "paliers": [
    "70 % depuis le 01/01/2026"
   ],
@@ -649,6 +657,10 @@
   "beneficiaires": "PME de moins de 250 salariés (CA ≤ 50 M€ ou bilan ≤ 43 M€), tous secteurs, implantées en Hauts-de-France, à jour fiscal et social, non en difficulté, < 300 000 € de minimis sur 3 exercices",
   "territoire": "Région Hauts-de-France",
   "montant_resume": "50 % du coût HT de chaque mission d'accompagnement par un consultant référencé Rev3, plafond 10 000 € d'aide par mission, 2 missions par an sur des modules différents",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie 50 % de la mission du consultant."
+  },
   "paliers": [
    "50 % HT, plafond 10 000 € par mission",
    "2 missions par année civile (modules différents)"
@@ -868,6 +880,10 @@
   "beneficiaires": "PME (définition UE) avec un établissement en Normandie, inscrites au RCS ou RM, réalisant majoritairement leur CA avec des professionnels ; prioritairement industrie, services à l'industrie (informatique, numérique, logistique), agroalimentaire, négoce de gros ; exclus micro-entrepreneurs, professions libérales réglementées, banque-immobilier-assurance, enseignement, santé, franchises",
   "territoire": "Région Normandie",
   "montant_resume": "Jusqu'à 50 % du coût HT d'une prestation de conseil externe (assiette ≤ 1 000 € HT par jour), plafond 15 000 € par aide et 25 000 € par entreprise sur 3 ans glissants",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie au moins 50 % de la prestation de conseil."
+  },
   "paliers": [
    "50 % maximum du coût HT",
    "Coût jour retenu plafonné à 1 000 € HT",
@@ -1094,6 +1110,10 @@
   "beneficiaires": "PME et ETI de 10 à 2 000 salariés",
   "territoire": "France entière",
   "montant_resume": "Prestation de 10 000 € HT (8 jours), prise en charge à 40 % (4 000 €), reste à charge 6 000 € HT",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie 6 000 € HT sur un diagnostic de 10 000 €."
+  },
   "paliers": [
    "8 jours d'expert, 40 % pris en charge"
   ],
@@ -1364,6 +1384,10 @@
   "beneficiaires": "Entreprises de 1 à 49 salariés, tous secteurs",
   "territoire": "France entière",
   "montant_resume": "50 % HT des équipements, subvention minimum 500 € (soit 1 000 € HT d'investissement), plafond 25 000 € HT",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie 50 % des équipements (au moins 1 000 € HT d'achat)."
+  },
   "paliers": [
    "Équipements : 50 % HT (la formation relève de la Subvention Prévention Formation)"
   ],
@@ -1651,6 +1675,10 @@
   "beneficiaires": "Entreprises de 1 à 49 salariés du BTP (CTN B, hors 455ZB, 753CA, 753CB, 911AA) et constructeurs de maisons individuelles (703AD)",
   "territoire": "France entière (métropole + DOM)",
   "montant_resume": "50 % HT des équipements, 70 % HT des formations ; plafond 25 000 € ; minimum 500 €",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie 50 % des équipements et 30 % des formations."
+  },
   "paliers": [
    "Équipements : 50 %",
    "Formations : 70 %",
@@ -1952,6 +1980,10 @@
   "beneficiaires": "Tous employeurs privés (et publics) qui prennent en charge les trajets domicile-travail en mobilités durables de leurs salariés",
   "territoire": "France entière",
   "montant_resume": "Prise en charge exonérée jusqu'à 600 € par salarié et par an (900 € en cumul avec l'abonnement de transport public) ; plafond temporaire porté à 1 000 € pour les sommes versées du 1/10 au 31/12/2026",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "L'entreprise verse elle-même le forfait aux salariés ; l'aide est l'exonération de charges."
+  },
   "paliers": [
    "FMD seul : 600 €/an/salarié exonérés",
    "Cumul avec abonnement transport : 900 € (ou montant de l'abonnement si supérieur)",
@@ -2164,6 +2196,10 @@
   "beneficiaires": "PME autonomes de plus d'un an, au moins 2 salariés, siège ou établissement en région Sud ; exclus micro-entreprises, organismes publics, exploitations agricoles",
   "territoire": "Région Provence-Alpes-Côte d'Azur",
   "montant_resume": "Prestation de conseil IA prise en charge à 100 % par la Région, une fois par établissement (SIRET)",
+  "cout_entreprise": {
+   "categorie": "aucun",
+   "detail": "Conseil IA pris en charge à 100 % par la Région."
+  },
   "paliers": [
    "100 % de la prestation, une fois par SIRET"
   ],
@@ -2370,6 +2406,10 @@
   "beneficiaires": "Entreprises de 1 à 49 salariés du régime général (effectif national)",
   "territoire": "France entière",
   "montant_resume": "70 % du coût de formation restant après prise en charge OPCO ; plafond de dépenses 25 000 € HT sur 2023-2028 ; subvention minimum 500 €, soit une subvention maximale d'environ 17 500 € (70 % × 25 000 €) sur 2023-2028",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie 30 % du coût de formation restant après l'OPCO."
+  },
   "paliers": [
    "70 % du reste à charge après OPCO",
    "Minimum : 500 € de subvention",
@@ -2661,6 +2701,10 @@
   "beneficiaires": "Entreprises de 1 à 49 salariés des secteurs concernés (métallerie, garages/carrosserie, menuiserie, boulangerie, laboratoires dentaires…)",
   "territoire": "France entière",
   "montant_resume": "70 % HT des équipements de captage et de leur vérification, plafond 25 000 € par subvention, minimum 500 €",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie 30 % des équipements de captage."
+  },
   "paliers": [
    "Une subvention par type de captage ; bois : audit préalable obligatoire puis capteur / dépoussiéreur / réseau financés séparément",
    "Poussières de bois : audit préalable obligatoire avant tout financement d'équipement, financé à 70 %, réalisé par un organisme accrédité ou agréé",
@@ -2949,6 +2993,10 @@
   "beneficiaires": "Commerces et artisans indépendants de proximité (RNE/RCS, associations RNA) à clientèle majoritairement de particuliers, ≤ 7 salariés CDI ETP hors dirigeant, CA ≤ 1 M€ HT",
   "territoire": "Région Bretagne (EPCI participants)",
   "montant_resume": "30 % des dépenses éligibles plafonnées à 25 000 € HT, soit 7 500 € d'aide maximum, financés par la Région et l'EPCI",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie au moins 70 % des dépenses."
+  },
   "paliers": [
    "30 % d'une assiette ≤ 25 000 € HT (aide ≤ 7 500 €)",
    "Partage Région/EPCI 50/50 en communes < 5 000 hab. ; 30/70 au-delà (centralité, QPV)"
@@ -3169,6 +3217,10 @@
   "beneficiaires": "PME du Grand Est en production, logistique ou BTP ; ETI et grandes entreprises industrielles ou logistiques ayant un site de production en Grand Est ; exclus entrepreneurs individuels, négoce, conseil, formation",
   "territoire": "Région Grand Est",
   "montant_resume": "100 % HT de la phase exploratoire et 50 % HT des phases d'avant-projet, plafond 10 000 € par module, prestation par un prestataire référencé par la Région",
+  "cout_entreprise": {
+   "categorie": "aucun",
+   "detail": "Phase exploratoire prise en charge à 100 % ; les phases suivantes sont payées à 50 %."
+  },
   "paliers": [
    "Phase 1 montée en compétences / exploratoire : 100 %",
    "Phase 2 diagnostic technique avancé (5-10 jours) et phase 3 ingénierie et cahier des charges IA : 50 %",
@@ -3390,6 +3442,10 @@
   "beneficiaires": "Toutes entreprises (toutes tailles) relevant de l'OPCO, non en difficulté au sens du RGEC",
   "territoire": "France entière (hors Saint-Barthélemy et Saint-Pierre-et-Miquelon pour AKTO)",
   "montant_resume": "Cofinancement jusqu'à 50 % des coûts : pédagogie plafonnée à 50 € HT/heure/stagiaire et rémunération forfaitaire de 12 €/heure/stagiaire (AKTO) ; le reste via versement volontaire ou fonds de branche.",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie environ 50 % des coûts de formation."
+  },
   "paliers": [
    "Coûts pédagogiques : 50 € HT/h/stagiaire max",
    "Salaires : 12 €/h/stagiaire forfaitaire",
@@ -3666,6 +3722,10 @@
   "beneficiaires": "PME et ETI de moins de 500 salariés (250 en outre-mer), tous secteurs",
   "territoire": "France entière",
   "montant_resume": "Programme de 10 000 € HT, subventionné à 40 % (4 000 €) ; reste à charge 6 000 € HT",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie 6 000 € HT sur un programme de 10 000 €."
+  },
   "paliers": [
    "Coût total 10 000 € HT",
    "Subvention 4 000 € HT",
@@ -3944,6 +4004,10 @@
   "beneficiaires": "Start-up, PME et ETI immatriculées en France ou DROM-COM, non en difficulté (selon le diag)",
   "territoire": "France entière (spécificités régionales Nouvelle-Aquitaine, BFC, Pays de la Loire)",
   "montant_resume": "Bpifrance prend en charge 50 % (80 % pour l'Amorçage industriel) d'une prestation de conseil réalisée par un expert agréé ; devis plafonnés de 3 000 € à 25 000 € HT, jusqu'à 139 000 € de prise en charge pour le Diag Dispositif médical",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie 50 % de la prestation (20 % pour l'Amorçage industriel)."
+  },
   "paliers": [
    "Axes d'innovation : devis ≤ 13 000 € HT, 50 %",
    "Design : 3 000 € (service) / 4 000 € (produit), 50 %",
@@ -4210,6 +4274,10 @@
   "beneficiaires": "Entreprises du régime général (toutes tailles) employant un salarié exclusivement dédié à la prévention des risques ergonomiques",
   "territoire": "France entière (hors Mayotte)",
   "montant_resume": "Forfait de 8 235 € (10 000 € si convention collective avec accord étendu sur les risques ergonomiques), une fois par entreprise sur la COG 2024-2027, imputé sur le plafond cumulé",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Doit consacrer un salarié à la prévention et payer son salaire ; le forfait en couvre une partie."
+  },
   "paliers": [
    "8 235 € forfait standard",
    "10 000 € si branche avec accord étendu (ex. boulangerie-pâtisserie, hospitalisation privée) (source presse, à confirmer par la circulaire)"
@@ -4509,6 +4577,10 @@
   "beneficiaires": "PME au sens européen (< 250 salariés, CA ≤ 50 M€ ou bilan ≤ 43 M€) qui conçoivent des prototypes ou installations pilotes de produits nouveaux",
   "territoire": "France entière (taux majorés en Corse et DOM)",
   "montant_resume": "20 % des dépenses d'innovation (30 % avant 2025), assiette plafonnée à 400 000 € par an, soit 80 000 € de crédit maximum par an",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie toutes les dépenses d'innovation ; récupère 20 % en crédit d'impôt."
+  },
   "paliers": [
    "20 % en métropole depuis le 01/01/2025",
    "Taux majorés en Corse et en outre-mer",
@@ -4789,6 +4861,10 @@
   "beneficiaires": "PME de 5 à 250 salariés, CA ≤ 50 M€ ou bilan ≤ 43 M€, non filiales de grands groupes, avec un établissement en Île-de-France (associations à activité économique incluses). Exclus : négoce ; conseil aux entreprises et particuliers ; professions réglementées ; finance, assurance, immobilier ; cafés-hôtels-restaurants ; organismes de formation ; transport routier de marchandises ; logistique ; services numériques de conseil, maintenance ou formation ; services à la personne ; communication et multimédia ; secteur primaire",
   "territoire": "Île-de-France",
   "montant_resume": "Subvention jusqu'à 50 % des dépenses éligibles, plafonnée à 250 000 € (375 000 € en zone de reconquête économique ou pour un fort impact écologique)",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie au moins 50 % des investissements."
+  },
   "paliers": [
    "Plafond standard 250 000 €",
    "Plafond majoré 375 000 €"
@@ -5062,6 +5138,10 @@
   "beneficiaires": "Syndicats de copropriétaires (immeubles achevés depuis 15 ans, immatriculés au registre national des copropriétés, ≥ 65 % de résidences principales si ≤ 20 lots, ≥ 75 % au-delà) ; copropriétés en difficulté relevant d'un dispositif distinct",
   "territoire": "France entière",
   "montant_resume": "Travaux : 30 % (gain énergétique ≥ 35 %) ou 45 % (≥ 50 %) d'un plafond de 25 000 € HT par logement, bonifications +10 pts (sortie de passoire) et +20 pts (copropriété fragile) ; AMO : 50 % du contrat, plafond 1 000 €/logement (≤ 20 logements) ou 600 €/logement (> 20), plancher 3 000 € par copropriété",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "La copropriété paie le reste des travaux (au moins 25 %, souvent plus à cause des plafonds) et 50 % de l'AMO."
+  },
   "paliers": [
    "Gain ≥ 35 % : 30 % des travaux (40 % si sortie de passoire F/G, 50 % si fragile, jusqu'à 60 % cumulé)",
    "Gain ≥ 50 % : 45 % (55 % passoire, 65 % fragile, jusqu'à 75 % cumulé)",
@@ -5309,6 +5389,10 @@
   "beneficiaires": "PME ligériennes (≥ 2 ans, ≥ 2 exercices clos) de l'industrie, artisanat, numérique, commerce avec magasin, tourisme, agroalimentaire, pêche ; ESS ; négoce, services et BTP non artisanal uniquement pour numérique, cybersécurité, RSE et RH",
   "territoire": "Région Pays de la Loire",
   "montant_resume": "30 % du coût HT de la prestation de conseil externe, dépense minimale 5 000 € HT, aide plafonnée à 15 000 € par projet et 30 000 € par entreprise sur 3 ans",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie 70 % de la prestation (au moins 5 000 € HT de dépense)."
+  },
   "paliers": [
    "30 % HT, dépense ≥ 5 000 € HT",
    "15 000 € par projet, 30 000 € sur 3 années civiles",
@@ -5529,6 +5613,10 @@
   "beneficiaires": "Entreprises de 1 à 49 salariés utilisant des produits chimiques",
   "territoire": "France entière",
   "montant_resume": "70 % HT de la prestation d'évaluation du risque chimique, plafond 25 000 €, minimum 500 €",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie 30 % de l'évaluation du risque chimique."
+  },
   "paliers": [],
   "depenses_eligibles": [
    "Évaluation du risque chimique et plan d'action par prestataire habilité/référencé"
@@ -5797,6 +5885,10 @@
   "beneficiaires": "Entreprises de 1 à 49 salariés des Hauts-de-France",
   "territoire": "Région Hauts-de-France",
   "montant_resume": "50 % HT équipements, 70 % HT formations et accompagnement, plafond 25 000 € par SIRET, minimum 500 €",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie 50 % des équipements et 30 % des formations."
+  },
   "paliers": [
    "Équipements 50 %",
    "Formations/prestations 70 %"
@@ -6028,6 +6120,10 @@
   "beneficiaires": "Entreprises (parkings flottes et salariés), parkings ouverts au public, copropriétés et bailleurs sociaux, transport poids lourds",
   "territoire": "France entière",
   "montant_resume": "Prime forfaitaire par point de recharge selon la catégorie (flotte/salariés, ouvert au public, résidentiel collectif, poids lourds) ; barèmes revalorisés au 01/04/2026 (montants exacts à vérifier sur advenir.mobi)",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Achète et installe les bornes ; la prime en couvre une partie."
+  },
   "paliers": [
    "Flottes et salariés",
    "Ouvert au public (logique décroissante sur 3 ans pour la voirie)",
@@ -6254,6 +6350,10 @@
   "beneficiaires": "PME/ETI ; ~15 000 entités essentielles ou importantes visées par NIS 2 + ~1 500 collectivités",
   "territoire": "France entière (aides régionales variables)",
   "montant_resume": "MonAideCyber : diagnostic gratuit ; aides régionales : diagnostic/audit cofinancé (montants variables selon région, à vérifier) ; Cyber PME (France 2030, enveloppe 12,5 M€) : diagnostic, plan d'action et achat de solutions",
+  "cout_entreprise": {
+   "categorie": "aucun",
+   "detail": "Diagnostic MonAideCyber gratuit ; les audits et solutions sont ensuite cofinancés."
+  },
   "paliers": [
    "Diagnostic gratuit MonAideCyber (6 recommandations)",
    "Diagnostic/audit cofinancé régional",
@@ -6539,6 +6639,10 @@
   "beneficiaires": "Entreprises d'au moins 20 salariés assujetties à l'obligation d'emploi de 6 % de travailleurs handicapés",
   "territoire": "France entière",
   "montant_resume": "Les dépenses déductibles réduisent la contribution OETH dans la limite de 10 % de la contribution brute ; les achats de sous-traitance aux ESAT/EA/TIH donnent une déduction séparée.",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Doit engager des dépenses (accessibilité, formation…) pour réduire sa contribution."
+  },
   "paliers": [
    "Dépenses déductibles : plafond 10 % de la contribution brute",
    "Déduction sous-traitance ESAT/EA/TIH : selon le montant des achats (barème à compléter depuis l'arrêté d'application)"
@@ -6760,6 +6864,10 @@
   "beneficiaires": "Salariés du privé en mobilité interne ou externe, avec l'accord de l'employeur",
   "territoire": "France entière",
   "montant_resume": "Coûts de formation pris en charge par l'OPCO (forfaits de branche), parcours de 150 à 450 heures sur 12 mois max (jusqu'à 2 100 h sur 36 mois par accord), rémunération maintenue en reconversion interne.",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "L'OPCO paie la formation par forfaits ; l'entreprise maintient le salaire."
+  },
   "paliers": [
    "Reconversion interne : contrat maintenu",
    "Reconversion externe : contrat suspendu, CDI ou CDD ≥ 6 mois chez l'entreprise d'accueil"
@@ -6995,6 +7103,10 @@
   "beneficiaires": "Entreprises de 1 à 49 salariés réalisant des interventions susceptibles d'émettre des fibres d'amiante (entretien/maintenance, SS4)",
   "territoire": "France entière",
   "montant_resume": "70 % HT d'une liste fermée (aspirateur THE, système d'air respirable, masque TM3P, unité de décontamination) ; minimum et plafond non affichés sur ameli, à confirmer dans les conditions d'attribution",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie 30 % des équipements."
+  },
   "paliers": [],
   "depenses_eligibles": [
    "Aspirateurs THE",
@@ -7228,6 +7340,10 @@
   "beneficiaires": "Entreprises de 1 à 49 salariés",
   "territoire": "France entière",
   "montant_resume": "70 % HT des prestations d'accompagnement, plafond 25 000 €, minimum 500 €",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie 30 % de l'accompagnement."
+  },
   "paliers": [
    "Phase 1 : diagnostic et plan d'action",
    "Phase 2 : mise en œuvre, suivi, évaluation"
@@ -7456,6 +7572,10 @@
   "beneficiaires": "Toute entreprise (quel que soit son effectif) consommant plus de 2,75 GWh/an (audit tous les 4 ans) ou plus de 23,6 GWh/an (ISO 50001)",
   "territoire": "France entière",
   "montant_resume": "Obligation : coût d'audit de quelques milliers à dizaines de milliers d'euros ; aide PRO-SMEn : prime proportionnelle aux dépenses énergétiques pour la certification ISO 50001 (montant à vérifier)",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie l'audit (de quelques milliers à quelques dizaines de milliers d'euros) ; la prime ISO 50001 en couvre une partie."
+  },
   "paliers": [
    "≥ 2,75 GWh/an : audit énergétique + plan d'action chiffré",
    "≥ 23,6 GWh/an : SMÉ ISO 50001 certifié"
@@ -7683,6 +7803,10 @@
   "beneficiaires": "Toute entreprise soumise à l'IS ou à l'IR (BIC/BA, réel) qui engage des dépenses de recherche fondamentale, appliquée ou de développement expérimental, quelle que soit sa taille ou son secteur",
   "territoire": "France entière (taux majorés DOM)",
   "montant_resume": "30 % des dépenses de R&D éligibles jusqu'à 100 M€, 5 % au-delà ; remboursement immédiat possible pour PME, JEI et jeunes entreprises",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie toutes les dépenses de R&D ; récupère 30 % en crédit d'impôt."
+  },
   "paliers": [
    "30 % jusqu'à 100 M€ de dépenses",
    "5 % au-delà de 100 M€",
@@ -7922,6 +8046,10 @@
   "beneficiaires": "Entreprises de moins de 50 salariés",
   "territoire": "France entière",
   "montant_resume": "Prise en charge partielle ou totale de formations selon les règles de chaque OPCO et branche (ex. Uniformation 2027 : 1 demande/an plafonnée à 5 000 €) ; plusieurs branches AKTO suspendues fin 2026.",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Prise en charge partielle ou totale selon l'OPCO ; souvent un reste à payer."
+  },
   "paliers": [
    "Uniformation 2027 : 5 000 € max par an (source blog, à confirmer sur uniformation.fr)",
    "Autres OPCO : critères 2027 non publiés au 14/12/2026"
@@ -8147,6 +8275,10 @@
   "beneficiaires": "PME et ETI souhaitant réduire l'impact environnemental d'un produit ou service",
   "territoire": "France entière",
   "montant_resume": "Diagnostic d'écoconception réalisé par un expert, partiellement pris en charge par l'ADEME (taux et coût à vérifier, ordre de grandeur 50 % de quelques milliers à ~20 000 €)",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie environ 50 % du diagnostic."
+  },
   "paliers": [],
   "depenses_eligibles": [
    "Analyse de cycle de vie simplifiée",
@@ -8359,6 +8491,10 @@
   "beneficiaires": "Propriétaires et occupants de bâtiments tertiaires existants (bureaux, enseignement, commerces, hôtellerie-restauration, santé) ; obligation BACS pour ceux dont le chauffage ou la climatisation dépasse 70 kW (déjà en vigueur au-delà de 290 kW)",
   "territoire": "France entière",
   "montant_resume": "Prime CEE calculée en kWh cumac par m² géré, selon classe de régulation (A > B), zone climatique, secteur et usage (chauffage, ECS, clim, éclairage, auxiliaires) ; souvent une part importante du coût d'une GTB sur grands sites",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Achète la GTB ; la prime en couvre une partie."
+  },
   "paliers": [
    "Classe A NF EN ISO 52120-1 : forfait le plus élevé",
    "Classe B : forfait inférieur",
@@ -8597,6 +8733,10 @@
   "beneficiaires": "Entreprises de 250 salariés et plus redevables de la taxe d'apprentissage",
   "territoire": "France entière",
   "montant_resume": "CSA de 0,05 % à 0,6 % de la masse salariale selon la part d'alternants ; exonération totale à partir de 5 % (ou 3 % avec progression d'au moins 10 % sur un an).",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Doit recruter et payer des alternants pour ne plus payer la taxe."
+  },
   "paliers": [
    "Moins de 1 % (250-2 000 salariés) : 0,4 %",
    "Moins de 1 % (plus de 2 000 salariés) : 0,6 %",
@@ -8831,6 +8971,10 @@
   "beneficiaires": "TPE, PME et ETI industrielles ; priorité métallurgie/sidérurgie (forge, fonderie), industries stratégiques (défense, énergie dont nucléaire, cybersécurité), relocalisation",
   "territoire": "Régions (déploiement progressif depuis la rentrée 2026 ; Grand Est 8 M€)",
   "montant_resume": "Subvention ou avance cofinancée à parts égales État/Région pour des investissements d'équipements et logiciels de production ; montants et taux selon le règlement régional ; enveloppe Grand Est : 8 M€ (50/50 État-Région) ; environ 100 M€ au niveau national selon la presse",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Cofinance ses machines et logiciels."
+  },
   "paliers": [
    "Volet 1 : acquisition d'équipements et logiciels pour transformer l'outil industriel",
    "Volet 2 : projets de modernisation plus ambitieux (diversification, nouvelles activités)"
@@ -9054,6 +9198,10 @@
   "beneficiaires": "PME de moins de 8 ans (11 ans si créées avant 2023), réellement nouvelles, capital détenu à 50 % au moins par des personnes physiques ou assimilés, dépenses de R&D ≥ 20 % des charges (JEI) ; 5-20 % pour JEC (forte croissance) et JEII (entreprises à impact ESUS/ESS)",
   "territoire": "France entière",
   "montant_resume": "Exonération de cotisations patronales sur les salaires du personnel de R&D dans la limite de 8 538,07 € de rémunération mensuelle et 240 300 € par établissement et par an ; exonérations facultatives de CFE et taxe foncière pendant 7 ans ; réduction IR de 30 % à 50 % pour les investisseurs",
+  "cout_entreprise": {
+   "categorie": "aucun",
+   "detail": "Exonération de charges sur les salaires de R&D déjà versés : rien à payer en plus."
+  },
   "paliers": [
    "JEI : R&D ≥ 20 % des charges",
    "JEC : R&D 5-20 % + forte croissance des effectifs",
@@ -9281,6 +9429,10 @@
   "beneficiaires": "Créateurs et repreneurs d'entreprise (demandeurs d'emploi, bénéficiaires de minima sociaux, jeunes, QPV, etc.)",
   "territoire": "France entière",
   "montant_resume": "Exonération partielle de cotisations sociales la première année ; pour les micro-entrepreneurs, taux ramené de 50 % à 25 % pour les créations à partir du 01/07/2026",
+  "cout_entreprise": {
+   "categorie": "aucun",
+   "detail": "Exonération partielle de cotisations la 1re année : rien de plus à payer."
+  },
   "paliers": [
    "Micro-entrepreneurs créés à partir du 01/07/2026 : réduction de 25 %",
    "Autres statuts (EI, SASU…) : réforme applicable depuis le 01/01/2026 (dégressivité selon les revenus)"
@@ -9487,6 +9639,10 @@
   "beneficiaires": "Sites industriels de toute taille, dont PME ; sites EU-ETS exclus sauf PME et ETI",
   "territoire": "France entière (dont Corse et outre-mer)",
   "montant_resume": "Subvention calculée selon l'annexe « modalités de calcul » (forfaits par action) pour des projets de 100 000 € à 3 M€ de CAPEX (25 000 € en Corse/outre-mer)",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie un projet de 100 000 € à 3 M€ ; l'aide en couvre une partie."
+  },
   "paliers": [
    "Projet de 100 k€ à 3 M€ HT",
    "Relèves : 15/02/2027 puis 15/06/2027"
@@ -9708,6 +9864,10 @@
   "beneficiaires": "Entreprises françaises de tous secteurs, CA < 500 M€, ayant au moins un bilan de 12 mois (hors négoce international) ; APA réservée aux TPE/PME primo-exportatrices",
   "territoire": "France entière",
   "montant_resume": "Avance de trésorerie couvrant 50 % (65 % pour les industriels ou entreprises engagées dans la transition) du budget de prospection, remboursable selon le CA export réalisé (minimum 30 %) ; APA : budget 10 000-40 000 €, avance de 65 %",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie au moins 35 % du budget export et rembourse l'avance selon son chiffre d'affaires."
+  },
   "paliers": [
    "Assurance prospection : couverture 50 % ou 65 %, prime 3 %",
    "APA : budget 10-40 k€, 65 %, accompagnateur obligatoire",
@@ -9925,6 +10085,10 @@
   "beneficiaires": "Propriétaires ou gestionnaires de bâtiments tertiaires (bureaux, commerces, santé, enseignement, hôtellerie…) existant depuis au moins 2 ans, chauffés au gaz, fioul ou charbon",
   "territoire": "France entière",
   "montant_resume": "Prime CEE bonifiée : volume de la fiche standard multiplié par 3 (PAC air/eau), 4 (PAC eau/eau) ou 5 (géothermie) en remplacement d'une chaudière fossile ; montant en euros variable selon l'offre de l'obligé et le cours du CEE, souvent plusieurs dizaines de milliers d'euros par bâtiment",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie la pompe à chaleur ; la prime en couvre une partie."
+  },
   "paliers": [
    "PAC collective air/eau : bonification x3 (depuis le 01/01/2026)",
    "PAC eau/eau ou eau glycolée/eau : x4",
@@ -10172,6 +10336,10 @@
   "beneficiaires": "Employeurs privés recrutant (CDI ou CDD ≥ 6 mois) ou faisant évoluer un salarié bénéficiaire de l'obligation d'emploi",
   "territoire": "France entière",
   "montant_resume": "Jusqu'à 3 150 € pour financer des dépenses réelles d'accueil et d'intégration (sensibilisation des équipes, encadrement personnalisé, tutorat).",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Avance les dépenses réelles ; remboursées jusqu'à 3 150 €."
+  },
   "paliers": [
    "Plafond 3 150 € par situation, renouvelable en cas de mobilité"
   ],
@@ -10378,6 +10546,10 @@
   "beneficiaires": "Créateurs et repreneurs (personnes physiques) accompagnés par un réseau d'accompagnement",
   "territoire": "France entière (plateformes locales)",
   "montant_resume": "Prêt personnel à taux zéro sans garantie, de quelques milliers d'euros à 80 000 € selon le réseau et le projet, qui sert d'effet de levier sur le prêt bancaire",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Prêt à rembourser par le créateur."
+  },
   "paliers": [
    "Prêt d'honneur local (montant variable selon la plateforme)",
    "Prêt d'honneur Création-Reprise Bpifrance jusqu'à 80 000 € (reprise : cofinancement plus élevé)"
@@ -10588,6 +10760,10 @@
   "beneficiaires": "Constructeurs de maisons individuelles, lotisseurs-aménageurs, maîtres d'œuvre (1-49 salariés)",
   "territoire": "France entière",
   "montant_resume": "70 % HT des prestations d'échafaudage commun, limité à 2 200 € par opération, plafond 25 000 €, minimum 500 €",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie 30 % de l'échafaudage."
+  },
   "paliers": [
    "2 200 €/maison max"
   ],
@@ -10799,6 +10975,10 @@
   "beneficiaires": "Entreprises de moins de 250 salariés embauchant un apprenti préparant un diplôme de niveau 3 ou 4 (CAP, bac pro, BP), niveau 5 en outre-mer",
   "territoire": "France entière",
   "montant_resume": "Jusqu'à 5 000 € pour la 1re année du contrat (6 000 € si l'apprenti est reconnu travailleur handicapé), versés mensuellement par l'ASP.",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Doit embaucher et payer un apprenti ; l'aide couvre une partie du salaire."
+  },
   "paliers": [
    "Moins de 250 salariés, niveaux 3-4 (CAP, bac) : 5 000 € la 1re année",
    "Outre-mer : jusqu'au niveau 5 (BTS) à 5 000 €",
@@ -11029,6 +11209,10 @@
   "beneficiaires": "Entreprises du régime général ayant un salarié en risque de désinsertion professionnelle lié aux facteurs ergonomiques (préconisation du SPST/médecin du travail)",
   "territoire": "France entière (hors Mayotte)",
   "montant_resume": "70 % (85 % si accord de branche) des aménagements, plafond 25 000 € pour l'usage 'aménagement de poste', inclus dans le cumul 75 000 € (< 200 salariés)",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie 30 % des aménagements (15 % avec accord de branche)."
+  },
   "paliers": [
    "70 % / 25 000 € standard",
    "85 % / 50 000 € avec accord de branche étendu (<200 sal.)"
@@ -11255,6 +11439,10 @@
   "beneficiaires": "Employeurs du secteur non marchand (associations, collectivités, établissements publics, santé et action sociale) recrutant une personne éloignée de l'emploi prescrite par France Travail, Cap emploi ou mission locale",
   "territoire": "France entière (taux fixés par région)",
   "montant_resume": "Aide de l'État d'environ 35 à 40 % du SMIC brut horaire (37 % en moyenne en métropole en 2025), sur ~20-21 h/semaine pendant 6 mois renouvelables.",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie environ 60 % du salaire."
+  },
   "paliers": [
    "Publics prioritaires : ~35 %",
    "Taux moyen métropole 2025 : 37 %",
@@ -11466,6 +11654,10 @@
   "beneficiaires": "TPE/PME/ETI régionales exportatrices (exclusions : négoce, BTP, conseil en développement international, professions libérales…)",
   "territoire": "Régions (exemple détaillé : Nouvelle-Aquitaine ; équivalents dans les autres régions, par exemple chèque export Grand Est)",
   "montant_resume": "Nouvelle-Aquitaine : jusqu'à 50 000 € déduits des factures Team France Export + jusqu'à 50 000 € de subvention sur les dépenses export (conseil, salons, déplacements) sur 2 ans ; aide V.I.E jusqu'à 30 000 € ; prestations TFE prises en charge à environ 50 %",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie environ 50 % des prestations export."
+  },
   "paliers": [
    "Prestations TFE subventionnées ~50 % (missions de prospection plafonnées à 3 750 €, salons 3 000 €)",
    "Force de vente externalisée / implantation : 50 % jusqu'à 10 000 €",
@@ -11684,6 +11876,10 @@
   "beneficiaires": "Entreprises industrielles investissant dans la production de batteries, éoliennes, panneaux solaires, pompes à chaleur et leurs composants/matières critiques",
   "territoire": "France entière",
   "montant_resume": "Crédit d'impôt de 20 % à 60 % des investissements selon taille et zone (taux historiques 20 % GE, 25 % ETI/moyennes, 30 % petites, majorés en zones AFR ; taux 2026 à reconfirmer), sur agrément ; enveloppe d'environ 1,1 Md€ pour la prolongation (~40 projets d'ici 2030)",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie les investissements ; récupère 20 à 60 % en crédit d'impôt."
+  },
   "paliers": [
    "Grandes entreprises",
    "ETI/moyennes",
@@ -11901,6 +12097,10 @@
   "beneficiaires": "Employeurs ayant une offre d'emploi (CDI, CDD ≥ 12 mois, contrat pro/apprentissage pour la POEI ; CDD 6-12 mois pour l'AFPR) et recrutant un demandeur d'emploi à former",
   "territoire": "France entière",
   "montant_resume": "Prise en charge par France Travail du coût d'une formation préalable à l'embauche, jusqu'à 400 heures, sur la base d'un barème horaire (historiquement 5 €/h en interne, 8 €/h en externe).",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Formation payée par France Travail, mais l'entreprise s'engage à embaucher ensuite."
+  },
   "paliers": [
    "Formation interne : barème horaire réduit",
    "Formation externe par un organisme : barème supérieur, cofinancement OPCO possible"
@@ -12118,6 +12318,10 @@
   "beneficiaires": "Employeurs embauchant en contrat de professionnalisation un demandeur d'emploi de 26 ans et plus, de 45 ans et plus, ou une personne éligible à un parcours IAE",
   "territoire": "France entière",
   "montant_resume": "AFE : jusqu'à 2 000 € (DE 26+) ; aide 45+ : jusqu'à 2 000 €, cumulable avec l'AFE (soit 4 000 €) ; aide IAE : 4 000 € non cumulable.",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Doit embaucher et payer le salarié ; l'aide en couvre une partie."
+  },
   "paliers": [
    "AFE demandeur d'emploi 26+ : 2 000 € (versements après 3e et 10e mois)",
    "Aide DE 45+ : 2 000 € (cumulable AFE)",
@@ -12336,6 +12540,10 @@
   "beneficiaires": "Demandeurs d'emploi indemnisés (ARE) qui créent ou reprennent une entreprise et bénéficient de l'ACRE",
   "territoire": "France entière",
   "montant_resume": "Versement en capital de 60 % des droits ARE restants (moins 3 % au titre de la retraite complémentaire), en deux fois (50 % au démarrage, 50 % six mois plus tard)",
+  "cout_entreprise": {
+   "categorie": "aucun",
+   "detail": "Le créateur touche une partie de ses allocations chômage : rien à payer."
+  },
   "paliers": [
    "1er versement : 50 % à la création",
    "2e versement : 50 % six mois plus tard si l'activité continue et en l'absence de CDI à temps plein"
@@ -12546,6 +12754,10 @@
   "beneficiaires": "Entreprises de moins de 200 salariés relevant d'une branche ayant signé une CNO avec la Cnam (liste sur ameli.fr)",
   "territoire": "France entière",
   "montant_resume": "Avance/subvention négociée sur un programme de prévention de 3 ans max (équipements, formations, accompagnement) ; taux et plafond fixés au contrat (à confirmer auprès de la caisse)",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Cofinance un programme de prévention sur 3 ans."
+  },
   "paliers": [],
   "depenses_eligibles": [
    "Équipements, formations, prestations d'accompagnement définis au contrat"
@@ -12762,6 +12974,10 @@
   "beneficiaires": "Employeurs privés d'un salarié handicapé dont le poste, après aménagement optimal, génère des surcoûts importants (RLH)",
   "territoire": "France entière",
   "montant_resume": "6 880,50 € par an pour un temps plein (taux normal) ou 13 698,45 € (taux majoré), proratisé selon le temps de travail, pendant 3 ans renouvelables.",
+  "cout_entreprise": {
+   "categorie": "aucun",
+   "detail": "Aide versée chaque année pour un salarié handicapé déjà en poste : rien à payer en plus."
+  },
   "paliers": [
    "Taux normal : 6 880,50 €/an",
    "Taux majoré : 13 698,45 €/an"
@@ -12970,6 +13186,10 @@
   "beneficiaires": "Salariés exposés (ou ayant été exposés) aux facteurs ergonomiques souhaitant se reconvertir ; la demande est déposée par le salarié auprès de Transitions Pro (pas par l'employeur)",
   "territoire": "France entière",
   "montant_resume": "Prise en charge des coûts pédagogiques et de la rémunération d'un PTP (coût moyen ≈ 30 000 €) ; enveloppe nationale 40 M€ en 2026",
+  "cout_entreprise": {
+   "categorie": "aucun",
+   "detail": "Formation et rémunération du salarié prises en charge."
+  },
   "paliers": [
    "Dotation FIPU-PTP 2026 : 40 M€ (délibération France compétences n° 05/2026), répartie par Transitions Pro (ex. AURA 6,6 M€, IDF 6,5 M€)"
   ],
@@ -13184,6 +13404,10 @@
   "beneficiaires": "Entreprises de moins de 50 salariés, CA ou bilan < 10 M€, exerçant une activité commerciale, artisanale ou de santé (médecins, pharmaciens, sages-femmes, auxiliaires médicaux) créée ou reprise dans un QPV",
   "territoire": "Quartiers prioritaires de la politique de la ville (France entière)",
   "montant_resume": "Exonération totale d'impôt sur les bénéfices pendant 5 ans, puis 60 %, 40 % et 20 % (8 ans au total) ; exonérations de CFE et de taxe foncière sauf opposition de la collectivité (CFE/TF : à confirmer, non mentionnées par la fiche A18806)",
+  "cout_entreprise": {
+   "categorie": "aucun",
+   "detail": "Exonération d'impôt sur les bénéfices (totale puis dégressive) : rien de plus à payer."
+  },
   "paliers": [
    "Années 1-5 : 100 %",
    "Année 6 : 60 %",
@@ -13413,6 +13637,10 @@
   "beneficiaires": "Employeurs privés dont un salarié voit son emploi menacé par son handicap (aggravation ou changement du contexte de travail)",
   "territoire": "France entière",
   "montant_resume": "2 100 € forfaitaires pour rechercher une solution de maintien (Cap emploi) + financement au cas par cas des aménagements (matériel, logiciels, tutorat) et de la formation de maintien dans l'emploi.",
+  "cout_entreprise": {
+   "categorie": "aucun",
+   "detail": "Recherche de solution financée (2 100 €) ; les aménagements sont financés au cas par cas."
+  },
   "paliers": [
    "Recherche de solutions : 2 100 €",
    "Adaptation des situations de travail : montant au cas par cas",
@@ -13625,6 +13853,10 @@
   "beneficiaires": "FRR : entreprises de moins de 11 salariés soumises au régime réel qui créent ou reprennent une activité en zone FRR ; FRR+ (depuis le 01/01/2025) : conditions élargies (taille, micro-entrepreneurs) dans les communes les plus fragiles",
   "territoire": "Communes classées FRR / FRR+ (rural)",
   "montant_resume": "Exonération d'impôt sur les bénéfices totale pendant 5 ans puis dégressive (75 %, 50 %, 25 %), exonérations possibles de CFE/TFPB, et exonération de cotisations patronales pour les embauches dans certains cas",
+  "cout_entreprise": {
+   "categorie": "aucun",
+   "detail": "Exonération d'impôt sur les bénéfices (totale puis dégressive) : rien de plus à payer."
+  },
   "paliers": [
    "Années 1-5 : 100 %",
    "Années 6-8 : 75 %, 50 %, 25 % (à confirmer sur le BOFiP)",
@@ -13840,6 +14072,10 @@
   "beneficiaires": "Start-up de moins d'un an (BFT : < 50 salariés, projet innovant tout secteur ; Émergence : projet deeptech issu de la recherche)",
   "territoire": "France entière",
   "montant_resume": "BFT : subvention jusqu'à 30 000 € dans la limite de 70 % des dépenses ; BFT Émergence : jusqu'à 90 000 €, 50 % à 70 % selon la catégorie (volet Émergence : plafond et taux non confirmés par une source officielle)",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie au moins 30 % des dépenses."
+  },
   "paliers": [
    "BFT : ≤ 30 000 €, 70 % max",
    "BFT Émergence (deeptech) : ≤ 90 000 €, 50-70 %"
@@ -14065,6 +14301,10 @@
   "beneficiaires": "Employeurs privés embauchant en alternance une personne bénéficiaire de l'obligation d'emploi (RQTH ou demande en cours)",
   "territoire": "France entière",
   "montant_resume": "Jusqu'à 3 000 € proratisés selon la durée du contrat (ex. 900 € pour 12 mois, 1 700 € pour 24 mois, 2 500 € pour 36 mois), cumulable avec l'aide État de 6 000 €.",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Doit embaucher et payer un alternant ; l'aide en couvre une partie."
+  },
   "paliers": [
    "6 mois : 500 €",
    "12 mois : 900 €",
@@ -14292,6 +14532,10 @@
   "beneficiaires": "Employeurs recrutant en CDI un demandeur d'emploi d'au moins 60 ans (57 ans si accord de branche étendu)",
   "territoire": "France entière",
   "montant_resume": "Avantage employeur : possibilité de mettre à la retraite le salarié dès le taux plein et exonération (au moins partielle) de la contribution patronale sur l'indemnité de mise à la retraite (taux et durée à vérifier).",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Doit embaucher un senior en CDI ; l'allègement porte plus tard sur l'indemnité de mise à la retraite."
+  },
   "paliers": [
    "Montant de l'exonération non vérifié sur source officielle"
   ],
@@ -14503,6 +14747,10 @@
   "beneficiaires": "Entreprises, industriels, collectivités, bailleurs produisant de la chaleur renouvelable",
   "territoire": "France entière",
   "montant_resume": "Jusqu'à 65 % (géothermie, aérothermie, réseaux), 60 % (chaleur fatale), 45 % (biomasse) des investissements, cumul CEE inclus",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie au moins 35 à 55 % des investissements selon l'énergie."
+  },
   "paliers": [
    "Géothermie/aérothermie/réseaux : jusqu'à 65 %",
    "Chaleur fatale : jusqu'à 60 %",
@@ -14720,6 +14968,10 @@
   "beneficiaires": "PME et ETI",
   "territoire": "France entière",
   "montant_resume": "Accompagnement de 18 mois (diagnostic 360°, conseil, formations collectives, réseau) financé à 46 % par France 2030",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie 54 % de l'accompagnement."
+  },
   "paliers": [
    "Accélérateur IA",
    "Accélérateur IA & Industrie"
@@ -14917,6 +15169,10 @@
   "beneficiaires": "Entreprises exploitant des sites soumis au décret tertiaire (dispositif éco-énergie tertiaire), avec un périmètre de 5 à 20 sites dans au moins deux régions",
   "territoire": "France entière",
   "montant_resume": "Aide via conventions groupées ADEME pour études de faisabilité et investissements de production de chaleur renouvelable et de récupération (éligibles Fonds chaleur) ; taux selon cahier des charges (non affichés sur la page)",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Cofinance les études et les installations."
+  },
   "paliers": [
    "Études de faisabilité EnR&R",
    "Investissements de production de chaleur renouvelable"
@@ -15105,6 +15361,10 @@
   "beneficiaires": "TPE et PME, tous secteurs (artisanat, industrie, transport, bâtiments)",
   "territoire": "France entière (métropole et outre-mer)",
   "montant_resume": "Prêt à taux cible d'environ 1,5 %, environ 1 Md€ de prêts financés par jusqu'à 100 M€ de CEE ; ~20 000 opérations visées en 2027",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Prêt à rembourser, pour financer un achat."
+  },
   "paliers": [
    "AMI banques : 09/12/2026 - 22/01/2027",
    "Sélection de 2 à 4 banques début 2027",
@@ -15327,6 +15587,10 @@
   "beneficiaires": "TPE/PME (historique)",
   "territoire": "France entière",
   "montant_resume": "Dispositif clos ; il finançait forfaitairement études et petits investissements",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Dispositif clos ; il cofinançait études et investissements."
+  },
   "paliers": [],
   "depenses_eligibles": [],
   "conditions_cles": [
@@ -15475,6 +15739,10 @@
   "beneficiaires": "Employeurs d'apprentis, mêmes conditions qu'en 2026",
   "territoire": "France entière",
   "montant_resume": "Annoncé : mêmes montants qu'en 2026 (aide unique 5 000 €, aide exceptionnelle 750 € à 4 500 €, 6 000 € apprenti RQTH) ; projet de décret non publié au 19/12/2026.",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Doit embaucher et payer un apprenti ; l'aide couvre une partie du salaire."
+  },
   "paliers": [
    "Identiques à 2026 selon le projet de décret modifiant le décret n° 2026-168 (contrats débutant avant le 01/01/2028)"
   ],
@@ -15706,6 +15974,10 @@
   "beneficiaires": "Entreprises du BTP utilisant du GNR, 50 salariés au maximum (moins de 20 pour le GNR facturé en mai), CA < 50 M€ et bilan ≤ 43 M€, dettes fiscales impayées ≤ 1 500 € ; micro-entrepreneurs exclus",
   "territoire": "France entière",
   "montant_resume": "0,20 € par litre de GNR facturé, plafonné à 4 000 € par entreprise et par mois ; GNR facturé en octobre, novembre ou décembre 2026 (version prolongée)",
+  "cout_entreprise": {
+   "categorie": "aucun",
+   "detail": "0,20 € rendu par litre de carburant déjà acheté : rien à payer en plus."
+  },
   "paliers": [
    "0,20 €/litre de GNR",
    "Plafond 4 000 € par mois",
@@ -15916,6 +16188,10 @@
   "beneficiaires": "Toutes entreprises du privé (et certains employeurs publics) concluant un contrat d'apprentissage jusqu'au niveau 7 (bac+5) ; les 250+ salariés sous condition de quota d'alternants",
   "territoire": "France entière",
   "montant_resume": "750 € à 4 500 € pour la 1re année selon la taille et le niveau du diplôme (6 000 € si apprenti RQTH), pour les contrats conclus depuis le 8 mars 2026 et débutant avant le 1er janvier 2027.",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Doit embaucher et payer un apprenti ; l'aide couvre une partie du salaire."
+  },
   "paliers": [
    "Moins de 250 salariés : bac+2 (niveau 5) 4 500 € ; bac+3 à bac+5 (niveaux 6-7) 2 000 €",
    "250 salariés et plus : CAP/bac 2 000 € ; bac+2 1 500 € ; bac+3 à bac+5 750 €",
@@ -16114,6 +16390,10 @@
   "beneficiaires": "TPE et PME achetant ou louant un VUL électrique (assemblé dans l'UE pour l'aide renforcée)",
   "territoire": "France entière",
   "montant_resume": "Bonus CEE jusqu'à 9 500 € pour les plus grands VUL (depuis le 01/06/2026) ; aide annoncée jusqu'à 11 000 € pour les TPE-PME à partir du 01/01/2027 (modalités à publier)",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Achète ou loue l'utilitaire ; le bonus en couvre une partie."
+  },
   "paliers": [
    "Bonus CEE VUL : jusqu'à 9 500 € selon gabarit",
    "Aide renforcée TPE-PME : jusqu'à 11 000 €, 20 000 véhicules"
@@ -16323,6 +16603,10 @@
   "beneficiaires": "Entreprises (prioritairement < 300 salariés), branches, structures collectives portant un projet expérimental",
   "territoire": "France entière",
   "montant_resume": "Subvention FACT d'un projet collectif ou d'entreprise (montant et taux non vérifiés dans cette veille)",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Cofinance le projet (appel à projets clos)."
+  },
   "paliers": [],
   "depenses_eligibles": [
    "Ingénierie de projet, accompagnement par consultant, expérimentation organisationnelle, évaluation"
@@ -16501,6 +16785,10 @@
   "beneficiaires": "Historiquement : entreprises en mutation, difficulté ou activité partielle ; priorités transitions écologique et numérique",
   "territoire": "France entière",
   "montant_resume": "Historiquement 50 à 70 % des coûts pédagogiques selon la taille ; le document budgétaire 2026 ne prévoyait pas de nouveaux engagements FNE, existence en 2027 non confirmée.",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie 30 à 50 % des coûts de formation."
+  },
   "paliers": [
    "Taux historiques variables selon taille (non applicables sans nouvelle instruction)"
   ],
@@ -16671,6 +16959,10 @@
   "beneficiaires": "TPE et PME reprises (transmission d'entreprise), y compris reprises par les salariés",
   "territoire": "France entière",
   "montant_resume": "Suramortissement de 60 % pour les TPE reprises et de 30 % pour les autres PME sur les investissements 2027-2029 ; doublement à 1 M€ de l'abattement fixe sur la plus-value en cas de reprise par les salariés",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie les investissements ; récupère une partie en impôt."
+  },
   "paliers": [
    "TPE reprises : 60 %",
    "Autres PME reprises : 30 %",
@@ -16847,6 +17139,10 @@
   "beneficiaires": "PME et ETI industrielles soumises à l'IS ou à l'IR au réel",
   "territoire": "France entière (taux majorés en zones AFR)",
   "montant_resume": "Déduction fiscale supplémentaire de 40 % à 120 % de la valeur d'origine des équipements, selon la taille et la zone AFR, base plafonnée à 20 M€ par an",
+  "cout_entreprise": {
+   "categorie": "partiel",
+   "detail": "Paie les équipements ; récupère une partie en impôt."
+  },
   "paliers": [
    "Petite entreprise : 80 % (120 % en zone AFR)",
    "Moyenne entreprise : 40 % (80 % en zone AFR)",

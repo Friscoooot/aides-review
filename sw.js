@@ -1,5 +1,5 @@
 // Service worker : hors ligne + notifications push.
-const V = 'aides-v18';
+const V = 'aides-v19';
 const SHELL = ['./', 'index.html', 'theme.js', 'style.css', 'app.js', 'sync.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'vendor/marked.min.js', 'vendor/supabase.min.js'];
 
 self.addEventListener('install', e => {

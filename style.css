@@ -497,3 +497,4 @@ button.lnk:hover{box-shadow:none;color:var(--ink)}
 @media(max-width:600px){.dhead #gobiz{width:100%}.bhead .qui span{display:none}}
 .bhead .qui{margin-left:auto}
 .nouv li b{font-size:15px;line-height:1.35}
+.bdg.free{background:#dcf0f3;color:#0e5b69}[data-theme=dark] .bdg.free{background:#15323a;color:#8fd6e4}.bdg.ce{background:#f6e7df;color:#9a4424}[data-theme=dark] .bdg.ce{background:#3a2420;color:#f0a88c}
