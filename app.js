@@ -128,14 +128,16 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
   const tps = s => { const t = String(s.temps_court || s.temps_texte || '–').replace(/\s*\([^)]*\)\s*/g, ' ').trim(), m = t.match(/^(.*?)\s+(par\s+.+)$/i);
     const b = m ? m[1] : t; return { b: b.charAt(0).toUpperCase() + b.slice(1), u: 'de travail ' + (m ? m[2] : 'par client') }; };
   const dfN = s => Math.max(0, Math.min(5, +s.difficulte | 0));
-  const stats = (a, big) => { const s = syn(a), cl = closed(a); return `<div class="stats${big ? ' big' : ''}">
+  const DF = ['', 'Très facile', 'Facile', 'Moyenne', 'Difficile', 'Très difficile'];
+  const pips = d => `<small class="pips" aria-hidden="true">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= d ? 'on' : ''}"></i>`).join('')}</small>`;
+  const stats = (a, big) => { const s = syn(a), cl = closed(a), d = dfN(s); return `<div class="stats${big ? ' big' : ''}">
       <div class="st1 money"><b>${cl ? '—' : esc(gUnit(a).r)}</b><span>${esc(gUnit(a).u)}${cl || !gMois(a) ? '' : ' · ≈ ' + eur(gMois(a)) + '/mois ' + esc(volTxt(a))}</span></div>
       <div class="st1"><b>${esc(tps(s).b)}</b><span>${esc(tps(s).u)}</span></div>
-      <div class="st1"><b>${+s.automatisation || 0}<small>/10</small></b><span>automatisable</span></div>
+      <div class="st1 dfc d${d}"${s.difficulte_texte ? ` title="${esc(s.difficulte_texte)}"` : ''}><b>${d ? DF[d] : '—'}</b><span>difficulté pour un débutant</span>${pips(d)}</div>
+      <div class="st1 au"><b>${+s.automatisation || 0}<small>/10</small></b><span>automatisable</span></div>
     </div>`; };
-  const DF = ['', 'Très facile', 'Facile', 'Moyenne', 'Difficile', 'Très difficile'];
-  const badges = a => { const s = syn(a); return `${dfN(s) ? `<span class="bdg df d${dfN(s)}" title="${esc(s.difficulte_texte || '')}">Difficulté : ${DF[dfN(s)].toLowerCase()}</span>` : ''}${s.nature ? (s.nature === 'produit' ? (s.lien ? '<span class="bdg prod">Matériel vendu par un partenaire</span>' : '<span class="bdg prod">Matériel / produit</span>') : '<span class="bdg serv">Service / formation / en ligne</span>') : ''}${s.lien ? '<span class="bdg lien">Business de lien</span>' : ''}${s.invest_texte ? `<span class="bdg inv">Mise de départ : ${esc(String(s.invest_texte).split(' (')[0])}</span>` : ''}${(s.habilitation || 0) >= 8 ? '<span class="bdg ok">Sans habilitation</span>' : (s.habilitation || 0) >= 5 ? '<span class="bdg">Habilitation légère</span>' : '<span class="bdg warn2">Partenaire habilité requis</span>'}${a.kit ? '<span class="bdg kit">Messages prêts à copier</span>' : ''}${closR(a.id) ? '<span class="bdg warn2">Clos : déjà essayé</span>' : ''}`; };
-  const badges3 = a => { const s = syn(a), pl = s.nature === 'produit' && s.lien; return [s.nature ? (s.nature === 'produit' ? (pl ? '<span class="bdg prod">Matériel via partenaire</span>' : '<span class="bdg prod">Matériel</span>') : '<span class="bdg serv">Service</span>') : '', s.lien && !pl ? '<span class="bdg lien">Business de lien</span>' : '', s.invest_texte ? `<span class="bdg inv">Mise : ${esc(String(s.invest_texte).split(' (')[0].split(' : ')[0])}</span>` : ''].filter(Boolean).slice(0, 3).join(''); };
+  const badges = a => { const s = syn(a); return `${s.nature ? (s.nature === 'produit' ? (s.lien ? '<span class="bdg prod">Matériel vendu par un partenaire</span>' : '<span class="bdg prod">Matériel / produit</span>') : '<span class="bdg serv">Service / formation / en ligne</span>') : ''}${s.lien ? '<span class="bdg lien">Business de lien</span>' : ''}${s.invest_texte ? `<span class="bdg inv">Mise de départ : ${esc(String(s.invest_texte).split(' (')[0])}</span>` : ''}${(s.habilitation || 0) >= 8 ? '<span class="bdg ok">Sans habilitation</span>' : (s.habilitation || 0) >= 5 ? '<span class="bdg">Habilitation légère</span>' : '<span class="bdg warn2">Partenaire habilité requis</span>'}${a.kit ? '<span class="bdg kit">Messages prêts à copier</span>' : ''}${closR(a.id) ? '<span class="bdg warn2">Clos : déjà essayé</span>' : ''}`; };
+  const badges3 = a => { const s = syn(a), pl = s.nature === 'produit' && s.lien; return [`<span class="bdg au">Automatisable ${+s.automatisation || 0}/10</span>`, s.nature ? (s.nature === 'produit' ? (pl ? '<span class="bdg prod">Matériel via partenaire</span>' : '<span class="bdg prod">Matériel</span>') : '<span class="bdg serv">Service</span>') : '', s.lien && !pl ? '<span class="bdg lien">Business de lien</span>' : '', s.invest_texte ? `<span class="bdg inv">Mise : ${esc(String(s.invest_texte).split(' (')[0].split(' : ')[0])}</span>` : ''].filter(Boolean).slice(0, 3).join(''); };
   function opp(a, i) {
     const s = syn(a), cl = closed(a), p = plan(a);
     return `<article class="opp${cl ? ' cl' : ''}${closR(a.id) ? ' clos' : ''}" style="--i:${Math.min(i, 12)}" data-id="${esc(a.id)}">
@@ -189,7 +191,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
         <div class="swst">
           <div class="c money"><span class="k">Gain</span><b>${esc(g.r)}</b><small>${esc(g.u)}${m ? `<br>≈\u00a0${eur(m)}/mois` : ''}</small></div>
           <div class="c"><span class="k">Temps</span><b>${esc(tpsC(t.b))}</b><small>${esc(t.u.replace(/^de travail /, ''))}</small></div>
-          <div class="c dfc d${d}"><span class="k">Difficulté</span><b>${d ? DF[d] : '–'}</b><small class="pips" aria-hidden="true">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= d ? 'on' : ''}"></i>`).join('')}</small></div>
+          <div class="c dfc d${d}"><span class="k">Difficulté</span><b>${d ? DF[d] : '–'}</b>${pips(d)}</div>
         </div>
         <div class="bdgs">${badges3(a)}</div>
         ${p.length ? `<div class="swplan"><p class="k">Le plan en ${p.length} étapes</p><ol class="mini-steps">${p.slice(0, 4).map(x => `<li><span>${esc(x.t)}</span></li>`).join('')}</ol></div>` : ''}
@@ -236,6 +238,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const top = Q[0], nx = Q[1], nNo = Q.length ? 0 : all.filter(a => myNo(a.id)).length;
     const topCls = 'top' + (SW.ret ? ' ret-' + SW.ret : top && top.id === SW.prevNext ? ' promo' : '');
     z.innerHTML = `<div class="deck" id="deck">${Q.length ? (nx ? swCard(nx, 'next' + (nx.id !== SW.prevNext ? ' enter' : '')) : '') + swCard(top, topCls)
+      : !all.length ? `<div class="done"><h2>Aucune idée avec ces filtres</h2><p>Aucune idée ne correspond à ces filtres.</p><div class="row-btn"><button type="button" class="btn pri" id="swclear">Retirer les filtres</button><button type="button" class="btn" data-view="list">Voir la liste</button></div></div>`
       : `<div class="done"><h2>Tu as tout vu</h2><p>${all.length ? `Tu as vu les ${all.length} idées. Celles que tu as aimées sont dans <a href="#/suivi">Mon suivi</a>.${nNo ? ` Tu en as écarté ${nNo}.` : ''}` : 'Aucune idée ne correspond à ces filtres.'}</p><div class="row-btn">${nNo ? `<button type="button" class="btn pri" id="swreset">Revoir les idées écartées</button>` : ''}<button type="button" class="btn" data-view="list">Voir la liste</button></div></div>`}</div>
       <div class="sw-btns">
         <div><button type="button" class="round no" id="swno" aria-label="Pas intéressé" ${Q.length ? '' : 'disabled'}>✕</button><span aria-hidden="true">Pas intéressé</span></div>
@@ -245,6 +248,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     SW.prevNext = nx ? nx.id : null; SW.ret = '';
     fitCards(); bindDeck();
     const kb = document.querySelector('.bz.cards .kbd'); if (kb && !Q.length) kb.hidden = true;
+    const cf = $('swclear'); if (cf) cf.onclick = () => { Object.assign(F, { q: '', th: '', st: '', nat: '', dif: '', fav: false, val: false, hc: false }); ls.set('filters', F); ['q', 'th', 'st', 'nat', 'dif'].forEach(i => $(i) && ($(i).value = '')); ['fav', 'val', 'hc'].forEach(i => $(i) && ($(i).checked = false)); drawDeck(); toast('Filtres retirés.'); ($('swno') || app).focus(); };
     const rs = $('swreset'); if (rs) rs.onclick = () => { all.forEach(a => myNo(a.id) && SW.redo.add(a.id)); SW.hist = []; drawDeck(); toast('Les idées écartées sont de retour. Ton avis ne change que si tu choisis à nouveau.'); ($('swno') || app).focus(); };
   }
   // Montre seulement les étapes du plan qui tiennent dans la carte (rien ne déborde).
@@ -256,7 +260,11 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
       const lim = yb(bd, c) - parseFloat(getComputedStyle(bd).paddingBottom), t = bd.querySelector('.swt'), ac = bd.querySelector('.swac'), st = bd.querySelector('.swst'), pl = bd.querySelector('.swplan');
       if (ac) { ac.hidden = false; ac.classList.toggle('l3', t.offsetHeight < parseFloat(getComputedStyle(t).lineHeight) * 2.5);
         // Petit écran : si les 3 cases (gain, temps, difficulté) ne tiennent pas, on retire l'accroche.
-        if (st && yb(st, c) > lim) ac.hidden = true; }
+        const bg = bd.querySelector('.bdgs'), lb = bg && bg.offsetHeight ? bg : st; c.classList.remove('t1', 't2'); if (lb && yb(lb, c) > lim) ac.hidden = true;
+        // Très petit écran : pour garder « Automatisable » visible, on resserre la carte (jauge, puis titre sur 1 ligne).
+        if (lb && yb(lb, c) > lim) c.classList.add('t1'); if (lb && yb(lb, c) > lim) c.classList.add('t2'); }
+      // Badges : on garde « Automatisable » (le 1er) et on retire ceux qui débordent à droite.
+      const bg = bd.querySelector('.bdgs'); if (bg) { const bs = [...bg.children]; bs.forEach(x => x.hidden = false); const r = bg.getBoundingClientRect().right; for (let i = bs.length - 1; i > 0 && bs[i].getBoundingClientRect().right > r + 1; i--) bs[i].hidden = true; }
       if (!pl) return; const li = [...pl.querySelectorAll('li')]; li.forEach(x => x.hidden = false); pl.hidden = false;
       for (let i = li.length - 1; i >= 0 && yb(li[i], c) > lim; i--) li[i].hidden = true;
       if (li.filter(x => !x.hidden).length < 2) pl.hidden = true; });
@@ -533,10 +541,10 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     }
     return `<section class="band"><div class="wrap"><h1>Comment ça marche</h1><p class="lede">Ce site te propose des idées de petits business qui marchent grâce aux aides de l'État. Voici comment lire une carte, puis les méthodes pour démarrer.</p>
     <div class="md lire"><h2>Lire une carte</h2>
-    <h3>Les 3 cases de chaque carte</h3><p><b>Le montant vert</b> : ce que tu touches par dossier ou par client, et une estimation par mois (par exemple « si 8 dossiers par mois »). <b>La durée</b> : ton temps de travail pour un client. <b>Automatisable /10</b> : la part que des outils (e-mails programmés, modèles) peuvent faire à ta place. Sur les cartes à glisser, la 3e case montre plutôt la <b>difficulté</b> pour un débutant.</p>
+    <h3>Les 4 cases de chaque idée</h3><p><b>Le montant vert</b> : ce que tu touches par dossier ou par client, et une estimation par mois (par exemple « si 8 dossiers par mois »). <b>La durée</b> : ton temps de travail pour un client. <b>La difficulté pour un débutant</b> : de « Très facile » à « Très difficile », avec une petite jauge à 5 traits. <b>Automatisable /10</b> : la part que des outils (e-mails programmés, modèles) peuvent faire à ta place. Sur les cartes à glisser, il n'y a que 3 cases (gain, temps, difficulté) : la note d'automatisation est le premier badge, juste en dessous.</p>
     <h3>Le score sur 100</h3><p>Plus il est haut, plus l'idée est intéressante pour nous. Il mélange : 30 % le gain possible, 20 % ce qu'on peut automatiser, 15 % le fait de ne pas avoir besoin d'un diplôme ou d'un agrément (« habilitation »), 15 % la facilité pour un débutant, 10 % la facilité à trouver et convaincre des clients (marché accessible), 10 % une petite mise de départ.</p>
     <h3>Les badges</h3><dl class="glo">
-      <div><dt>Difficulté (pour un débutant)</dt><dd>À quel point c'est dur à lancer quand on n'y connaît rien : très facile, facile, moyenne, difficile, très difficile.</dd></div>
+      <div><dt>Automatisable n/10</dt><dd>Sur les cartes à glisser seulement : la même note que la 4e case ailleurs (la part du travail que des outils peuvent faire à ta place).</dd></div>
       <div><dt>Matériel / produit</dt><dd>Le client achète un équipement. Si c'est un business de lien, c'est le partenaire qui le vend : tu n'achètes rien (badge « Matériel vendu par un partenaire »).</dd></div>
       <div><dt>Service / formation / en ligne</dt><dd>Tu vends ton temps ou un service, sans stock.</dd></div>
       <div><dt>Business de lien</dt><dd>Tu mets en relation une entreprise et un prestataire, et tu touches une commission.</dd></div>

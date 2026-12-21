@@ -23,7 +23,7 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  await p.fill('#q','apprenti'); await p.waitForTimeout(150); const m=await p.locator('#lr .opp').count(); ok(m>0&&m<n,name+' recherche "apprenti" -> '+m);
  await p.fill('#q','');
  await p.selectOption('#srt','auto'); await p.waitForTimeout(150);
- const autos=await p.locator('#lr .opp:not(.cl) .st1:nth-child(3) b').allInnerTexts(); const v=autos.map(t=>parseInt(t)); ok(v.every((x,i)=>i===0||v[i-1]>=x),name+' tri automatisation');
+ const autos=await p.locator('#lr .opp:not(.cl) .st1:nth-child(4) b').allInnerTexts(); const v=autos.map(t=>parseInt(t)); ok(v.every((x,i)=>i===0||v[i-1]>=x),name+' tri automatisation');
  await p.selectOption('#srt','score');
  const first=await p.locator('#lr .opp h3 a').first().getAttribute('href');
  await p.goto(B+first); await p.waitForSelector('#seg');
