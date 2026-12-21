@@ -3,25 +3,42 @@ const B='http://localhost:8765/';
 const br=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
 const errs=[];const ok=(c,m)=>{console.log((c?'OK  ':'ÉCHEC ')+m); if(!c) process.exitCode=1;};
 for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tablette',{width:1000,height:800},'light'],['mobile',{width:375,height:812},'light']]){
- const ctx=await br.newContext({viewport:vp}); const p=await ctx.newPage();
+ const ctx=await br.newContext({viewport:vp,serviceWorkers:'block'}); const p=await ctx.newPage();
  // Mode local pour les tests (Supabase injoignable depuis la machine de test).
  await p.route('**/config.js',r=>r.fulfill({contentType:'text/javascript',body:'window.APP_CONFIG={SUPABASE_URL:"",SUPABASE_KEY:"",VAPID_PUBLIC_KEY:""};'}));
  await p.route('https://fonts.googleapis.com/**',r=>r.abort()); await p.route('https://fonts.gstatic.com/**',r=>r.abort());
  p.on('pageerror',e=>errs.push(name+': '+e.message)); p.on('console',m=>{if(m.type()==='error'&&!/ERR_FAILED|net::/.test(m.text()))errs.push(name+' console: '+m.text())});
  await p.addInitScript(t=>localStorage.setItem('aides:theme',JSON.stringify(t)),theme);
- await p.goto(B); await p.waitForSelector('#opps .opp',{timeout:15000}); ok(await p.evaluate(()=>window.__ready===true),name+' app prête');
- ok(await p.locator('h1').first().innerText().then(t=>/rapportent/i.test(t)),name+' accueil');
- ok(await p.locator('#opps .opp').count()===10,name+' top 10');
- ok(await p.locator('#opps .opp .rk').first().innerText()==='1',name+' rang 1 en tête');
- await p.waitForTimeout(900); await p.screenshot({path:`/home/user/tests/${name}-accueil.png`});
- await p.click('#opps .opp >> nth=0 >> .more'); await p.waitForTimeout(500);
- const h=await p.locator('#opps .opp >> nth=0 >> .exp').evaluate(e=>e.getBoundingClientRect().height); ok(h>100,name+' dépliage stratégie ('+Math.round(h)+'px)');
- await p.screenshot({path:`/home/user/tests/${name}-deplie.png`});
+ await p.goto(B); await p.waitForSelector('#dash',{timeout:15000}); ok(await p.evaluate(()=>window.__ready===true),name+' app prête');
+ ok(await p.locator('h1').first().innerText()==='Tableau de bord',name+' accueil = Tableau de bord');
+ // Accueil = uniquement le tableau de bord (ni étapes, ni « Qui es-tu ? », ni liste de business)
+ ok(await p.locator('#app .opp').count()===0,name+' accueil sans liste de business');
+ ok(await p.locator('#app .how3, #app [data-who], #app .whocard, #quisel').count()===0,name+' accueil sans étapes ni choix d\'identité');
+ ok(await p.locator('#gobiz').innerText()==='Voir les business',name+' bouton Voir les business');
+ ok(await p.locator('#app a[href^="#/business"]').count()===1,name+' un seul lien vers Business');
+ ok(await p.locator('.side #quisel, .side .qui').count()===0,name+' pas de « Je suis » dans la barre latérale');
+ ok(await p.locator('#dash .tile').count()===6 && parseInt(await p.locator('#dash [data-k="act"] b').innerText())>0,name+' cases chiffrées');
+ ok(await p.locator('#dash [data-k="type"] .hbars li').count()===3 && await p.locator('#dash [data-k="dif"] .hbars li').count()===5,name+' barres type et difficulté');
+ ok(await p.locator('#dash [data-k="team"] tbody tr').count()===3,name+' tableau équipe 3 lignes');
+ ok(await p.locator('#dash [data-k="suivi"] .minis > div').count()===3,name+' projets du suivi');
+ { const k=await p.locator('#dash [data-k="nouv"] li').count(); ok(k>=1&&k<=3,name+' 3 dernières nouveautés max ('+k+')'); }
+ ok(await p.locator('#dash [data-k="todo"] .hbars li').count()===3,name+' avancement du tri pour les 3');
+ await p.waitForTimeout(600); await p.screenshot({path:`/home/user/tests/${name}-accueil.png`,fullPage:true});
+ // Étape 1 obligatoire sur Business
+ await p.goto(B+'#/business'); await p.waitForSelector('.whocard'); ok(await p.locator('#deck').count()===0&&await p.locator('#lr').count()===0,name+' Business demande « Qui es-tu ? » d\'abord');
+ await p.screenshot({path:`/home/user/tests/${name}-quiestu.png`});
+ await p.click('.whocard [data-who="Reda"]'); await p.waitForTimeout(300);
+ ok(await p.evaluate(()=>localStorage.getItem('qui'))==='Reda',name+' identité mémorisée (qui = Reda)');
+ ok(await p.locator('#quisel').inputValue()==='Reda',name+' sélecteur « Je suis » à jour');
+ ok(await p.locator('#deck, #lr').count()===1,name+' Business affiché après le choix');
+ ok(await p.locator('.bhead #quisel').count()===1,name+' « Je suis » dans l\'en-tête de Business');
  await p.goto(B+'#/aides'); await p.waitForSelector('#lr .opp'); ok(await p.evaluate(()=>location.hash)==='#/business',name+' alias #/aides -> #/business');
  ok(await p.locator('.vt [data-view="list"]').getAttribute('aria-pressed')==='true',name+' vue Liste active');
  const n=await p.locator('#lr .opp').count(); ok(n===74,name+' classement '+n+' aides');
  await p.fill('#q','apprenti'); await p.waitForTimeout(150); const m=await p.locator('#lr .opp').count(); ok(m>0&&m<n,name+' recherche "apprenti" -> '+m);
  await p.fill('#q','');
+ await p.click('#lr .opp >> nth=0 >> .more'); await p.waitForTimeout(500);
+ { const h=await p.locator('#lr .opp >> nth=0 >> .exp').evaluate(e=>e.getBoundingClientRect().height); ok(h>100,name+' dépliage stratégie ('+Math.round(h)+'px)'); }
  await p.selectOption('#srt','auto'); await p.waitForTimeout(150);
  const autos=await p.locator('#lr .opp:not(.cl) .st1:nth-child(4) b').allInnerTexts(); const v=autos.map(t=>parseInt(t)); ok(v.every((x,i)=>i===0||v[i-1]>=x),name+' tri automatisation');
  await p.selectOption('#srt','score');
@@ -38,10 +55,17 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('aides:suivi')));
  const id=first.split('/').pop(); ok(saved[id]?.statut==='prospection'&&saved[id]?.favori&&saved[id]?.note.includes('OF'),name+' suivi enregistré');
  // Avis
- await p.selectOption('#who','Reda'); await p.click('#vd button[data-v="valide"]'); await p.click('#rate button[data-n="4"]'); await p.fill('#cmt','On lance');
+ ok(await p.locator('#avis #quisel').inputValue()==='Reda',name+' mon avis au nom de Reda'); await p.click('#vd button[data-v="valide"]'); await p.click('#rate button[data-n="4"]'); await p.fill('#cmt','On lance');
  await p.click('#sav'); await p.waitForTimeout(400);
  ok(await p.locator('#avis .vd.ok').count()===1,name+' avis « Validé » affiché');
  ok(await p.locator('#avis .stars').first().innerText().then(t=>t.startsWith('★★★★')),name+' intérêt 4/5 affiché');
+ // Même appareil, autre identité : un 2e avis distinct sur la même aide
+ ok(await p.locator('#avis #quisel').count()===1&&await p.locator('#quisel').count()===1,name+' « Je suis » dans le panneau Avis de la fiche');
+ await p.selectOption('#quisel','Nasrat'); await p.waitForTimeout(300); ok(await p.locator('#avis #quisel').inputValue()==='Nasrat',name+' changement d\'identité');
+ await p.click('#vd button[data-v="a_creuser"]'); await p.click('#sav'); await p.waitForTimeout(400);
+ { const av=await p.evaluate(i=>JSON.parse(localStorage.getItem('aides:avis')||'[]').filter(r=>r.aide_id===i),id); ok(av.length===2&&av.some(r=>r.nom==='Reda'&&r.verdict==='valide')&&av.some(r=>r.nom==='Nasrat'&&r.verdict==='a_creuser'),name+' 2 identités = 2 avis distincts'); }
+ ok(await p.locator('#avis .vd.ok').count()===1&&await p.locator('#avis .vd.mid').count()===1,name+' panneau équipe : 2 lignes distinctes');
+ await p.selectOption('#quisel','Reda'); await p.waitForTimeout(300);
  const fabv=await p.locator('#fab').evaluate(e=>getComputedStyle(e).display!=='none'); ok(name==='desktop'?!fabv:fabv,name+' bouton avis flottant '+(fabv?'présent':'absent'));
  if(name!=='desktop'){ await p.evaluate(()=>scrollTo(0,0)); await p.waitForTimeout(400); ok(!(await p.locator('#fab').isVisible()),name+' bouton avis caché en haut de fiche');
   await p.locator('#plan > li').nth(2).scrollIntoViewIfNeeded(); await p.waitForTimeout(400); ok(await p.locator('#fab').isVisible(),name+' bouton avis visible dans le plan'); }
@@ -62,8 +86,9 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  await p.click('#swun'); await p.waitForTimeout(300); ok(await p.locator('#deck .sw.top').getAttribute('data-id')===second,name+' annuler');
  await p.goto(B+'#/business/liste'); await p.waitForSelector('#val',{state:'attached'}); await p.evaluate(()=>{const d=document.getElementById('filt'); if(d) d.open=true;}); await p.check('#val'); await p.waitForTimeout(150); ok(await p.locator('#lr .opp').count()===1,name+' filtre validées par l\'équipe');
  await p.uncheck('#val');
- await p.goto(B+'#/'); await p.waitForSelector('#opps'); ok(await p.locator('.kpis b').nth(3).innerText()==='1',name+' compteur validées');
- await p.goto(B+'#/suivi'); await p.waitForTimeout(200); ok(await p.locator('.board .mini').count()===2,name+' tableau de suivi');
+ await p.goto(B+'#/'); await p.waitForSelector('#dash'); ok(await p.locator('#dash .vt1 b').innerText()==='1',name+' compteur validées');
+ ok(await p.locator('#dash [data-k="team"] tbody tr').nth(0).locator('td').nth(2).innerText()==='1' && await p.locator('#dash [data-k="team"] tbody tr').nth(1).locator('td').nth(0).innerText()==='1',name+' équipe : avis de Reda et Nasrat comptés');
+ await p.goto(B+'#/suivi'); await p.waitForTimeout(200); ok(await p.locator('.board .mini').count()===2,name+' tableau de suivi'); ok(/commun à l'équipe/.test(await p.locator('.note.shared').innerText()),name+' suivi commun signalé');
  await p.goto(B+'#/nouveautes'); await p.waitForTimeout(200); ok(await p.locator('.dead a').count()>10,name+' nouveautés');
  await p.goto(B+'#/alertes'); await p.waitForTimeout(300); ok(await p.locator('h1').innerText().then(t=>/Alertes|Comptes/.test(t)),name+' alertes');
  await p.goto(B+'#/plus'); await p.waitForTimeout(200); ok(await p.locator('.plus a').count()===3,name+' page Plus');

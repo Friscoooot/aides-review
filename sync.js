@@ -27,7 +27,8 @@
     async savePrefs(p) { ls.set('prefs', p); },
     async saveSub() {}, async delSub() {},
     async avis() { return ls.get('avis', []); },
-    async saveAvis(r) { const all = ls.get('avis', []).filter(x => !(x.aide_id === r.aide_id && x.user_id === 'moi')); all.push(Object.assign({}, r, { user_id: 'moi' })); ls.set('avis', all); }
+    // Clé locale : (aide, compte, prénom), comme dans la base : deux personnes sur le même appareil ont chacune leur avis.
+    async saveAvis(r) { const all = ls.get('avis', []).filter(x => !(x.aide_id === r.aide_id && x.user_id === 'moi' && (x.nom || '') === (r.nom || ''))); all.push(Object.assign({}, r, { user_id: 'moi' })); ls.set('avis', all); }
   };
   // Stockage distant Supabase (RLS : chacun ne voit que ses lignes).
   const remote = {
@@ -61,7 +62,7 @@
       if (error) throw error; return data || [];
     },
     async saveAvis(r) {
-      const { error } = await sb.from('avis').upsert({ aide_id: r.aide_id, user_id: user.id, nom: r.nom || '', verdict: r.verdict || '', interet: r.interet || 0, commentaire: r.commentaire || '', updated_at: new Date().toISOString() });
+      const { error } = await sb.from('avis').upsert({ aide_id: r.aide_id, user_id: user.id, nom: r.nom || '', verdict: r.verdict || '', interet: r.interet || 0, commentaire: r.commentaire || '', updated_at: new Date().toISOString() }, { onConflict: 'aide_id,user_id,nom' });
       if (error) throw error;
     }
   };

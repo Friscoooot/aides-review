@@ -23,12 +23,14 @@
   // ---------- En-tête utilisateur ----------
   function renderMe() {
     const s = Sync.status, lab = s === 'sync' ? 'Synchronisation…' : s === 'off' ? 'Hors ligne' : (Sync.mode === 'cloud' && Sync.user ? 'Synchronisé' : 'Tes choix sont enregistrés sur cet appareil');
-    const who = Sync.user ? esc(Sync.user.email) : (Sync.mode === 'cloud' ? '<a href="#/connexion">Se connecter</a>' : '');
+    const who = Sync.user ? esc(Sync.user.email) : '';
     const th = document.documentElement.dataset.theme === 'dark' ? 'Thème clair' : 'Thème sombre';
-    $('me').innerHTML = `<span class="sync ${s}"><i aria-hidden="true"></i>${lab}</span><span>${who}</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button id="thm" type="button">${th}</button>${Sync.user ? '<button id="out" type="button">Déconnexion</button>' : ''}</span>`;
+    $('me').innerHTML = `<span class="sync ${s}"><i aria-hidden="true"></i>${lab}</span><span>${who}</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button id="thm" type="button">${th}</button>${Sync.user ? '<button class="out" type="button">Se déconnecter</button>' : ''}</span>`;
     $('thm').onclick = toggleTheme;
-    if ($('out')) $('out').onclick = async () => { await Sync.signOut(); if (Sync.mode === 'cloud') { S = {}; A = []; P = null; } location.hash = '#/'; renderMe(); route(); };
   }
+  async function signOut() { await Sync.signOut(); if (Sync.mode === 'cloud') { S = {}; A = []; P = null; } renderMe(); route(); }
+  // Sélecteur « Je suis ▾ » : seulement dans l'en-tête de Business et dans le panneau Avis d'une fiche.
+  const quiSel = () => { const q = QUI(); return `<label class="qui" for="quisel"><span>Je suis</span><select id="quisel" aria-label="Je suis (sur cet appareil)">${q ? '' : '<option value="" selected>Choisir…</option>'}${TEAM.map(n => `<option${n === q ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`; };
   function toggleTheme() { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; ls.set('theme', t); renderMe(); const b = $('thm2'); if (b) b.textContent = t === 'dark' ? 'Passer en thème clair' : 'Passer en thème sombre'; }
   Sync.onStatus = renderMe;
 
@@ -55,7 +57,25 @@
   const TEAM = ['Reda', 'Nasrat', 'Samy'];
   const VD = { valide: ['Validé', 'ok'], interesse: ['Intéressé', 'int'], a_creuser: ['À creuser', 'mid'], non: ['Pas intéressé', 'no'], clos: ['Clos (déjà essayé)', 'no'] };
   let A = [];
-  const myName = () => (P && P.nom) || '';
+  // Identité choisie PAR APPAREIL (le compte peut être partagé par les trois) : localStorage 'qui'.
+  const QUI = () => { try { const q = localStorage.getItem('qui'); return TEAM.includes(q) ? q : ''; } catch (_) { return ''; } };
+  const myName = () => QUI() || (P && P.nom) || '';
+  const isMine = r => r.user_id === Sync.me && (r.nom || '') === myName();
+  function setQui(n) { if (!TEAM.includes(n)) return; try { localStorage.setItem('qui', n); } catch (_) {} }
+  const whoBtns = (cls) => `<div class="whob${cls ? ' ' + cls : ''}" role="group" aria-label="Qui es-tu ?">${TEAM.map(n => `<button type="button" class="btn" data-who="${n}" aria-pressed="${QUI() === n}"><i class="av ${QUI() === n ? 'ok' : 'none'}" aria-hidden="true">${n[0]}</i>${n}</button>`).join('')}</div>`;
+  // Fenêtre « Qui es-tu ? » : renvoie le prénom choisi (ou '' si annulé). Rien n'est enregistré sans identité.
+  function needWho(why) {
+    if (QUI()) return Promise.resolve(QUI());
+    return new Promise(res => {
+      const back = document.activeElement, d = document.createElement('div');
+      d.className = 'whodlg'; d.innerHTML = `<div class="whobox" role="dialog" aria-modal="true" aria-labelledby="whoh"><p class="tag">Étape 1</p><h2 id="whoh">Qui es-tu ?</h2><p class="note">${esc(why || 'Ton prénom s\'affiche sur tes choix pour l\'équipe.')} Cet appareil s'en souviendra.</p>${whoBtns('big')}<button type="button" class="btn ghost" data-x>Plus tard</button></div>`;
+      const close = n => { d.remove(); document.removeEventListener('keydown', esc1, true); if (n) { setQui(n); toast('Bonjour ' + n + ' !'); } back && back.focus && back.focus(); res(n || ''); };
+      const esc1 = e => { if (e.key === 'Escape') { e.stopPropagation(); close(''); } };
+      d.addEventListener('click', e => { const b = e.target.closest('[data-who]'); if (b) return close(b.dataset.who); if (e.target === d || e.target.closest('[data-x]')) close(''); });
+      document.addEventListener('keydown', esc1, true);
+      document.body.appendChild(d); d.querySelector('[data-who]').focus();
+    });
+  }
   const avisOf = id => A.filter(r => r.aide_id === id && (r.verdict || r.interet || r.commentaire));
   const team = id => { const L = avisOf(id), out = L.map(r => ({ n: r.nom || 'Membre', r })); TEAM.forEach(n => { if (!out.some(x => x.n.toLowerCase() === n.toLowerCase())) out.push({ n, r: null }); }); return out.sort((x, y) => { const ix = TEAM.indexOf(x.n), iy = TEAM.indexOf(y.n); return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy) || x.n.localeCompare(y.n, 'fr'); }); };
   const avL = r => r ? (VD[r.verdict]?.[0] || 'avis donné') : 'pas encore d\'avis';
@@ -63,11 +83,13 @@
   const closR = id => { const L = A.filter(r => r.aide_id === id && r.verdict).sort((x, y) => String(y.updated_at || '').localeCompare(String(x.updated_at || ''))); const r = L[0]; return r && (r.verdict === 'clos' || (r.verdict === 'non' && /^\[CLOS\]/.test(r.commentaire || ''))) ? Object.assign({}, r, { commentaire: String(r.commentaire || '').replace(/^\[CLOS\]\s*/, '') }) : null; };
   const off = a => closed(a) || (!!F.hc && !!closR(a.id));
   async function setClos(id, yes, com) {
-    const prev = A.find(r => r.aide_id === id && r.user_id === Sync.me) || {};
-    const r = { aide_id: id, user_id: Sync.me, nom: myName() || prev.nom || 'Moi', verdict: yes ? 'clos' : 'a_creuser', interet: prev.interet || 0, commentaire: yes ? (com || prev.commentaire || '') : (prev.commentaire || ''), updated_at: new Date().toISOString() };
-    A = A.filter(x => !(x.aide_id === id && x.user_id === Sync.me)).concat(r);
+    if (!(await needWho('Choisis ton prénom avant de clore ou de rouvrir un projet.'))) return false;
+    const prev = A.find(r => r.aide_id === id && isMine(r)) || {};
+    const r = { aide_id: id, user_id: Sync.me, nom: myName(), verdict: yes ? 'clos' : 'a_creuser', interet: prev.interet || 0, commentaire: yes ? (com || prev.commentaire || '') : (prev.commentaire || ''), updated_at: new Date().toISOString() };
+    A = A.filter(x => !(x.aide_id === id && isMine(x))).concat(r);
     if (!(await Sync.saveAvis(r)) && yes && Sync.mode === 'cloud') { Object.assign(r, { verdict: 'non', commentaire: ('[CLOS] ' + r.commentaire).slice(0, 1000) }); await Sync.saveAvis(r); }
     toast(yes ? 'Projet clos. Tu peux le rouvrir depuis Mon suivi.' : 'Projet rouvert.');
+    return true;
   }
   const validees = () => D.filter(a => avisOf(a.id).some(r => r.verdict === 'valide')).length;
 
@@ -158,24 +180,45 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
 
   // ---------- Vues ----------
   function vHome() {
-    const L = D.filter(a => !off(a)).sort(sortScore), top = L.slice(0, 10);
-    return `<header class="band hero"><div class="wrap"><h1>Les aides de l'État qui rapportent</h1>
-    <p class="lede">Des idées de petits business, déjà classées, où l'État paie une partie de la facture de tes clients.</p>
-    <ol class="how3" aria-label="Comment ça marche en 3 étapes"><li><b>Choisis une idée.</b> Chaque carte est un petit business que tu peux lancer grâce à une aide de l'État.</li><li><b>Ouvre son plan.</b> Tout est expliqué étape par étape, avec les messages à copier.</li><li><b>Suis ton avancée</b> dans <a href="#/suivi">Mon suivi</a>.</li></ol>
-    <div class="row-btn"><a class="btn pri big" href="#/business/cartes">Trier les idées en glissant</a><a class="btn big" href="#/business/liste">Voir toute la liste</a></div>
-    <div class="kpis">${[[L.length, 'idées actives'], [top[0] ? eur(gMois(top[0])) : '—', 'par mois possibles avec l\'idée n° 1' + (top[0] && volTxt(top[0]) ? ' (' + volTxt(top[0]) + ')' : '')], [L.filter(a => (syn(a).habilitation || 0) >= 8).length, 'sans diplôme ni agrément'], (validees() ? [validees(), 'validées par l\'équipe'] : [L.filter(a => dfN(syn(a)) && dfN(syn(a)) <= 2).length, 'faciles pour débuter'])].map(([n, l], i) => `<div><b class="${i === 1 ? 'money' : ''}">${n}</b><span>${esc(l)}</span></div>`).join('')}</div></div></header>
-    <section class="band" style="padding-top:0"><div class="wrap"><div class="h2row"><h2>Top 10</h2><a href="#/business/liste">Voir toute la liste →</a></div>
-    <div class="opps" id="opps">${top.map(opp).join('')}</div>
-    <p class="note" style="margin-top:14px">Le score sur 100 résume l'intérêt de l'idée (<a href="#/guide">explication</a>) : 30 % gain, 20 % automatisation, 15 % sans habilitation, 15 % facilité pour un débutant, 10 % facilité à trouver des clients, 10 % petite mise de départ. Gains estimés, à vérifier sur le terrain.</p></div></section>`;
+    const act = D.filter(a => !closed(a) && !closR(a.id)), fer = D.filter(closed).length, clo = D.filter(a => !closed(a) && closR(a.id)).length;
+    const best = act.slice().sort((x, y) => (+syn(y).gain_max || 0) - (+syn(x).gain_max || 0))[0];
+    const hbar = (l, n, max, lab) => `<li><span><span class="hl">${esc(l)}</span><span class="ht"><i style="--w:${max ? Math.round(n / max * 100) : 0}%"></i></span><b>${lab || n}</b></span></li>`;
+    const TY = [['produit', 'Matériel / produit', a => syn(a).nature === 'produit'], ['service', 'Service / formation', a => syn(a).nature === 'service'], ['lien', 'Business de lien', a => !!syn(a).lien]];
+    const ty = TY.map(([k, l, f]) => [k, l, act.filter(f).length]), dfc = [1, 2, 3, 4, 5].map(i => act.filter(a => dfN(syn(a)) === i).length);
+    const mx = Math.max(1, ...ty.map(x => x[2])), mxd = Math.max(1, ...dfc);
+    const isN = (r, n) => (r.nom || '').toLowerCase() === n.toLowerCase();
+    const av = n => A.filter(r => byId(r.aide_id) && isN(r, n) && (r.verdict || r.interet || r.commentaire));
+    const tri = n => act.filter(a => A.some(r => r.aide_id === a.id && isN(r, n) && r.verdict)).length;
+    const SV = Object.values(S).filter(r => byId(r.aide_id) && !closR(r.aide_id)), sc = k => SV.filter(r => r.statut === k).length;
+    const ev = events().slice(0, 3), nv = validees();
+    const tile = (k, n, l, cls) => `<div class="tile${cls ? ' ' + cls : ''}" data-k="${k}"><b>${n}</b><span>${l}</span></div>`;
+    return `<header class="band hero dhead"><div class="wrap"><div class="dtop"><div><p class="eyebrow">Accueil</p><h1>Tableau de bord</h1>
+    <p class="lede">Les idées de petits business où l'État paie une partie de la facture de tes clients : voici, en chiffres, où on en est (mis à jour chaque matin).</p></div>
+    <a class="btn pri big" href="#/business" id="gobiz">Voir les business</a></div></div></header>
+    <section class="band dashw"><div class="wrap">
+    <div class="dash" id="dash" aria-label="Tableau de bord">
+      <div class="tiles">${tile('act', act.length, 'idées actives')}${tile('fer', fer, 'fermées (aide terminée)', 'dim')}${tile('clo', clo, 'closes par l\'équipe', 'dim')}
+        ${tile('gain', best ? eur0(+syn(best).gain_max || 0) : '—', 'meilleur gain par contrat' + (best ? ` <em>${esc(short(best.nom, 48))}</em>` : ''), 'money')}${tile('fac', act.filter(a => dfN(syn(a)) && dfN(syn(a)) <= 2).length, 'faciles pour débuter')}${tile('hab', act.filter(a => (syn(a).habilitation || 0) >= 8).length, 'sans diplôme ni agrément')}</div>
+      <div class="dcard todo" data-k="todo"><p class="k">Avancement du tri</p><ul class="hbars tri">${TEAM.map(n => { const t = tri(n); return hbar(n, t, act.length, `${t}<small> / ${act.length}</small>`); }).join('')}</ul><p class="note">Idées actives déjà triées (♥ ou ✕) par chacun.</p></div>
+      <div class="dcard" data-k="suivi"><p class="k">Nos projets dans Mon suivi</p><div class="minis">${[['prospection', 'Prospection'], ['en_cours', 'En cours'], ['gagne', 'Gagné']].map(([k, l]) => `<div class="${k}"><b>${sc(k)}</b><span>${l}</span></div>`).join('')}</div><p class="note">Le suivi est commun à l'équipe. <a href="#/suivi">Ouvrir Mon suivi →</a></p></div>
+      <div class="dcard" data-k="type"><p class="k">Idées actives par type</p><ul class="hbars">${ty.map(([k, l, n]) => hbar(l, n, mx)).join('')}</ul><p class="note">Une idée peut être à la fois un service et un business de lien.</p></div>
+      <div class="dcard" data-k="dif"><p class="k">Idées actives par difficulté</p><ul class="hbars df">${dfc.map((n, i) => hbar(DF[i + 1], n, mxd)).join('')}</ul></div>
+      <div class="dcard team" data-k="team"><p class="k">Avis de l'équipe</p>
+        <table><thead><tr><th scope="col"><span class="sr">Membre</span></th><th scope="col">Avis donnés</th><th scope="col">Intéressé</th><th scope="col">Validé</th></tr></thead>
+        <tbody>${TEAM.map(n => { const L = av(n); return `<tr><th scope="row"><i class="av ${L.length ? 'int' : 'none'}" aria-hidden="true">${n[0]}</i>${n}</th><td>${L.length}</td><td>${L.filter(r => r.verdict === 'interesse').length}</td><td>${L.filter(r => r.verdict === 'valide').length}</td></tr>`; }).join('')}</tbody></table>
+        <p class="vt1"><b>${nv}</b> idée${nv > 1 ? 's' : ''} validée${nv > 1 ? 's' : ''} par au moins un membre</p></div>
+      <div class="dcard nouv" data-k="nouv"><p class="k">Dernières nouveautés</p>${ev.length ? `<ul>${ev.map(e => `<li><span class="sub">${esc(fr(e.d))}</span><b>${esc(short(e.a.nom, 70))}</b><span class="sub">${esc(simple(e.hs))}</span></li>`).join('')}</ul>` : '<p class="note">Aucune nouveauté.</p>'}<a href="#/nouveautes">Toutes les nouveautés →</a></div>
+    </div>
+    <p class="note" style="margin-top:14px">Le score sur 100 résume l'intérêt d'une idée (<a href="#/guide">explication</a>). Gains estimés, à vérifier sur le terrain.</p></div></section>`;
   }
 
   // ---------- Business : une seule page, deux affichages (cartes à glisser ou liste) ----------
   let SW = { hist: [], prevNext: null, ret: '', redo: new Set() };
   const VIEW = () => ls.get('bview', 'cards') === 'list' ? 'list' : 'cards';
   const THC = { 'sante-securite': '#b03a2e', 'alternance-emploi': '#2b5ea8', 'formation': '#6a45ad', 'ecologie-energie': '#1d7650', 'numerique': '#0f6a85', 'innovation-rd': '#86379b', 'investissement-industrie': '#4a5568', 'export': '#9a4f0e', 'creation-reprise': '#a24d2a', 'handicap-inclusion': '#245f8c', 'autre': '#59636f' };
-  const decided = id => A.some(r => r.aide_id === id && r.user_id === Sync.me && r.verdict);
+  const decided = id => A.some(r => r.aide_id === id && isMine(r) && r.verdict);
   const pool = () => rows().filter(a => !closed(a) && !closR(a.id));
-  const myNo = id => A.some(r => r.aide_id === id && r.user_id === Sync.me && r.verdict === 'non');
+  const myNo = id => A.some(r => r.aide_id === id && isMine(r) && r.verdict === 'non');
   // « Revoir les idées écartées » remet ces idées dans le paquet ; ton avis reste tant que tu ne choisis pas à nouveau.
   const queue = () => pool().filter(a => !decided(a.id) || SW.redo.has(a.id));
   const tpsC = b => String(b).replace(/^une demi-journée à /i, '½ à ').replace(/^une demi-journée/i, '½ journée');
@@ -213,13 +256,13 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
   }
   function vBusiness() {
     const v = VIEW(), ff = filtFields(v);
-    const head = `<div class="bhead"><h1>Business</h1><div class="vt" role="group" aria-label="Affichage des idées"><button type="button" data-view="cards" aria-pressed="${v === 'cards'}"><i class="ic-cards" aria-hidden="true"></i>Cartes</button><button type="button" data-view="list" aria-pressed="${v === 'list'}"><i class="ic-list" aria-hidden="true"></i>Liste</button></div></div>`;
+    const head = `<div class="bhead"><h1>Business</h1>${QUI() ? quiSel() : ''}<div class="vt" role="group" aria-label="Affichage des idées"><button type="button" data-view="cards" aria-pressed="${v === 'cards'}"><i class="ic-cards" aria-hidden="true"></i>Cartes</button><button type="button" data-view="list" aria-pressed="${v === 'list'}"><i class="ic-list" aria-hidden="true"></i>Liste</button></div></div>`;
+    if (!(Sync.mode === 'cloud' && !Sync.user) && !QUI()) return `<section class="band bz"><div class="wrap">${head}<div class="whocard"><p class="tag">Étape 1</p><h2>Qui es-tu ?</h2><p class="lede">Tes choix (♥ ou ✕) deviennent ton avis pour l'équipe. Choisis ton prénom : cet appareil s'en souviendra. Tu pourras le changer avec « Je suis », en haut de cette page.</p>${whoBtns('big')}</div></div></section>`;
     if (v === 'list') return `<section class="band bz"><div class="wrap">${head}<p class="lede">Toutes les idées, de la plus intéressante à la moins intéressante. Change le tri selon ce qui compte pour toi.</p>
     <div class="bar">${ff.qs}${ff.srt}<span class="count" id="cnt" aria-live="polite"></span>
     <details class="filt" id="filt"${matchMedia('(max-width: 860px)').matches ? '' : ' open'}><summary>Filtres <span id="nf"></span></summary><div class="fbody">${ff.f}</div></details></div>
     <div class="opps" id="lr"></div></div></section>`;
     if (Sync.mode === 'cloud' && !Sync.user) return `<section class="band bz"><div class="wrap">${head}</div></section>` + vLogin('Connecte-toi pour trier les idées.');
-    if (Sync.mode === 'cloud' && !myName()) return `<section class="band bz"><div class="wrap">${head}<h2>Qui es-tu ?</h2><p class="lede">Ton prénom s'affiche sur tes choix pour l'équipe.</p><div class="row-btn">${TEAM.map(n => `<button class="btn big" data-n="${n}">${n}</button>`).join('')}</div></div></section>`;
     return `<section class="band bz cards"><div class="wrap">${head}
       <p class="swl">Glisse à droite (♥) si l'idée t'intéresse : elle va dans Mon suivi. Glisse à gauche (✕) sinon. Ton choix apparaît aussi dans l'avis de l'équipe. <span id="nleft" class="nleft"></span></p>
       <div class="swbar"><details class="filt" id="filt"><summary>Filtres et recherche <span id="nf"></span></summary><div class="fbody">${ff.qs}${ff.srt}${ff.f}</div></details><span class="count" id="cnt" aria-live="polite"></span></div>
@@ -277,12 +320,12 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const deck = $('deck'); if (!deck) return;
     const top = deck.querySelector('.sw.top');
     const decide = yes => {
-      const c = deck.querySelector('.sw.top'); if (!c || c.dataset.busy) return; c.dataset.busy = 1;
+      const c = deck.querySelector('.sw.top'); if (!c || c.dataset.busy) return; if (!QUI()) { needWho().then(n => n && route()); return; } c.dataset.busy = 1;
       const id = c.dataset.id; c.classList.remove('drag'); c.style.transform = ''; c.classList.add(yes ? 'out-r' : 'out-l'); deck.style.setProperty('--p', 1);
-      const prev = A.find(r => r.aide_id === id && r.user_id === Sync.me) || null;
+      const prev = A.find(r => r.aide_id === id && isMine(r)) || null;
       SW.hist.push({ id, prev, fav: S[id] ? Object.assign({}, S[id]) : null, dir: yes ? 'r' : 'l', redo: SW.redo.delete(id) });
-      const r = { aide_id: id, user_id: Sync.me, nom: myName() || 'Moi', verdict: yes ? 'interesse' : 'non', interet: prev?.interet || 0, commentaire: prev?.commentaire || '' };
-      A = A.filter(x => !(x.aide_id === id && x.user_id === Sync.me)).concat(r);
+      const r = { aide_id: id, user_id: Sync.me, nom: myName(), verdict: yes ? 'interesse' : 'non', interet: prev?.interet || 0, commentaire: prev?.commentaire || '' };
+      A = A.filter(x => !(x.aide_id === id && isMine(x))).concat(r);
       Sync.saveAvis(r);
       if (yes) { S[id] = Object.assign({ aide_id: id, statut: 'a_etudier', note: '' }, S[id] || {}, { favori: true }); Sync.saveSuivi(S[id]); toast('Ajoutée à Mon suivi'); }
       else toast('Idée écartée. ↺ pour annuler.');
@@ -292,7 +335,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     $('swyes').onclick = () => decide(true); $('swno').onclick = () => decide(false);
     $('swun').onclick = () => {
       const h = SW.hist.pop(); if (!h) return;
-      A = A.filter(x => !(x.aide_id === h.id && x.user_id === Sync.me)); const r = h.prev || { aide_id: h.id, user_id: Sync.me, nom: myName(), verdict: '', interet: 0, commentaire: '' };
+      A = A.filter(x => !(x.aide_id === h.id && isMine(x))); const r = h.prev || { aide_id: h.id, user_id: Sync.me, nom: myName(), verdict: '', interet: 0, commentaire: '' };
       if (h.prev) A.push(h.prev); Sync.saveAvis(r);
       if (h.fav) { S[h.id] = h.fav; Sync.saveSuivi(h.fav); } else if (S[h.id]) { S[h.id].favori = false; Sync.saveSuivi(S[h.id]); }
       if (h.redo) SW.redo.add(h.id); SW.ret = h.dir; drawDeck();
@@ -314,7 +357,6 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     top.addEventListener('pointerup', end); top.addEventListener('pointercancel', end);
   }
   function bindBusiness() {
-    document.querySelectorAll('[data-n]').forEach(b => b.onclick = async () => { P = Object.assign({}, P || Sync.DEF_PREFS, { nom: b.dataset.n }); await Sync.savePrefs(P); route(); });
     app.addEventListener('click', bindBusiness.vt || (bindBusiness.vt = e => { const b = e.target.closest('[data-view]'); if (!b || !location.hash.startsWith('#/business')) return; ls.set('bview', b.dataset.view); route(); const n = document.querySelector(`.vt [data-view="${b.dataset.view}"]`); n && n.focus(); }));
     if (!$('q')) return;
     if (!['score', 'gain', 'auto', 'facile', 'hab', 'acc', 'date', 'nom'].includes(F.srt)) F.srt = 'score';
@@ -344,12 +386,11 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     $('lr').innerHTML = r.length ? r.map(opp).join('') : '<p class="pad empty">Aucune aide ne correspond à ces filtres.</p>';
   }
   function vAvis(a) {
-    const mine = A.find(r => r.aide_id === a.id && r.user_id === Sync.me) || { verdict: '', interet: 0, commentaire: '' };
+    const mine = A.find(r => r.aide_id === a.id && isMine(r)) || { verdict: '', interet: 0, commentaire: '' };
     const need = Sync.mode === 'cloud' && !Sync.user;
     return `<aside class="panel" id="avis"><h3>Avis de l'équipe</h3>
       <div class="tm">${team(a.id).map(({ n, r }) => `<div class="tr"><i class="av ${r ? (VD[r.verdict] || ['', 'mid'])[1] : 'none'}">${esc(n[0])}</i><div><b>${esc(n)}</b> ${r && VD[r.verdict] ? `<span class="vd ${VD[r.verdict][1]}">${VD[r.verdict][0]}</span>` : '<span class="sub">pas encore d\'avis</span>'}${r && r.interet ? (k => `<div class="stars" aria-label="Intérêt ${k} sur 5">${'★'.repeat(k)}<span>${'★'.repeat(5 - k)}</span></div>`)(Math.max(0, Math.min(5, r.interet | 0))) : ''}${r && r.commentaire ? `<p class="cm">${esc(String(r.commentaire).replace(/^\[CLOS\]\s*/, ''))}</p>` : ''}</div></div>`).join('')}</div>
-      ${need ? '<p class="note"><a href="#/connexion">Connecte-toi</a> pour donner ton avis.</p>' : `<div class="my"><h4>Mon avis${myName() ? ' (' + esc(myName()) + ')' : ''}</h4>
-        ${myName() ? '' : `<label class="f" for="who">Je suis<select id="who"><option value="">Choisir…</option>${TEAM.map(n => `<option>${n}</option>`).join('')}<option value="Autre">Autre</option></select></label>`}
+      ${need ? '<p class="note"><a href="#/connexion">Connecte-toi</a> pour donner ton avis.</p>' : !QUI() ? `<div class="my"><h4>Qui es-tu ?</h4><p class="note">Choisis ton prénom avant de donner ton avis. Cet appareil s'en souviendra.</p>${whoBtns()}</div>` : `<div class="my"><div class="myh"><h4>Mon avis</h4>${quiSel()}</div>
         <div class="seg sm" id="vd">${Object.entries(VD).filter(([k]) => k !== 'clos').map(([k, [l, c]]) => `<button type="button" class="${c}" data-v="${k}" aria-pressed="${mine.verdict === k}">${l}</button>`).join('')}</div>
         <div class="rate" id="rate" role="group" aria-label="Intérêt">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}" aria-pressed="${n <= mine.interet}" aria-label="Intérêt ${n} sur 5">${n <= mine.interet ? '★' : '☆'}</button>`).join('')}<span class="note">intérêt</span></div>
         <textarea id="cmt" placeholder="Un commentaire pour l'équipe (facultatif)" maxlength="1000">${esc(mine.commentaire)}</textarea>
@@ -359,15 +400,14 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
   function bindAvis(a) {
     if (!$('sav')) return;
     const st = { verdict: '', interet: 0 };
-    const mine = A.find(r => r.aide_id === a.id && r.user_id === Sync.me); if (mine) Object.assign(st, { verdict: mine.verdict, interet: mine.interet });
+    const mine = A.find(r => r.aide_id === a.id && isMine(r)); if (mine) Object.assign(st, { verdict: mine.verdict, interet: mine.interet });
     $('vd').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.verdict = st.verdict === b.dataset.v ? '' : b.dataset.v; $('vd').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === st.verdict)); });
     $('rate').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.interet = +b.dataset.n === st.interet ? 0 : +b.dataset.n; $('rate').querySelectorAll('button').forEach(x => { x.setAttribute('aria-pressed', +x.dataset.n <= st.interet); x.textContent = +x.dataset.n <= st.interet ? '★' : '☆'; }); });
     $('sav').onclick = async () => {
-      let nom = myName();
-      if (!nom) { nom = $('who') ? $('who').value : ''; if (!nom) { $('amsg').textContent = 'Choisis ton prénom.'; return; } P = Object.assign({}, P || Sync.DEF_PREFS, { nom }); await Sync.savePrefs(P); }
+      const nom = QUI(); if (!nom) { route(); return; }
       const r = { aide_id: a.id, user_id: Sync.me, nom, verdict: st.verdict, interet: st.interet, commentaire: $('cmt').value.trim() };
       const ok = await Sync.saveAvis(r);
-      if (ok) { A = A.filter(x => !(x.aide_id === a.id && x.user_id === Sync.me)).concat(r); $('avis').outerHTML = vAvis(a); bindAvis(a); const n = avisOf(a.id).length; $('fab').textContent = 'Avis et suivi' + (n ? ' (' + n + ')' : ''); toast('Avis enregistré'); }
+      if (ok) { A = A.filter(x => !(x.aide_id === a.id && isMine(x))).concat(r); $('avis').outerHTML = vAvis(a); bindAvis(a); const n = avisOf(a.id).length; $('fab').textContent = 'Avis et suivi' + (n ? ' (' + n + ')' : ''); toast('Avis enregistré'); }
       else $('amsg').textContent = 'Échec de l\'enregistrement, réessaie.';
     };
   }
@@ -415,7 +455,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
       </div></details>
     </section></div>
     <div class="fs">${vAvis(a)}
-    <div class="panel"><h3>Mon suivi</h3>
+    <div class="panel"><h3>Mon suivi</h3><p class="note">Le suivi est commun à l'équipe.</p>
       <div class="seg sm" id="seg">${ST.map(([k, l]) => `<button type="button" data-s="${k}" aria-pressed="${s.statut === k && !!S[a.id]}">${l}</button>`).join('')}</div>
       <label class="chk"><input id="favori" type="checkbox" ${s.favori ? 'checked' : ''}> Suivre (rappels de date limite)</label>
       <label class="f" for="note">Mes notes<textarea id="note">${esc(s.note)}</textarea></label>
@@ -458,7 +498,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
   function vSuivi() {
     const items = Object.values(S).filter(r => byId(r.aide_id) && !closR(r.aide_id) && (r.favori || r.statut !== 'a_etudier' || r.note)), CL = D.filter(a => closR(a.id));
     if (Sync.mode === 'cloud' && !Sync.user) return vLogin('Connecte-toi pour voir ton suivi.');
-    return `<section class="band"><div class="wrap"><h1>Mon suivi</h1><p class="lede">Les aides sur lesquelles tu travailles, par étape. Change l'étape depuis la fiche de chaque aide.</p>
+    return `<section class="band"><div class="wrap"><h1>Mon suivi</h1><p class="lede">Les aides sur lesquelles tu travailles, par étape. Change l'étape depuis la fiche de chaque aide.</p><p class="note shared">${Sync.mode === 'cloud' ? 'Le suivi est commun à l\'équipe : Reda, Nasrat et Samy voient et modifient les mêmes projets.' : 'Le suivi est commun à l\'équipe sur cet appareil.'}</p>
     ${items.length ? '' : '<p class="empty">Rien pour l\'instant. Dans <a href="#/business/cartes">Business</a>, clique sur ♥ ; ou ouvre une aide et clique sur « Suivre cette aide ».</p>'}
     ${items.length ? `<div class="board">${ST.map(([k, l]) => { const its = items.filter(r => r.statut === k); return `<div class="col"><h3>${l}<span class="sub">${its.length}</span></h3>${its.map(r => { const a = byId(r.aide_id); return `<a class="mini" href="#/aide/${esc(a.id)}">${r.favori ? '<span class="star">★</span> ' : ''}<b>${esc(a.nom)}</b><div class="sub">${/^\d{4}-\d{2}-\d{2}/.test(a.date_limite || '') ? 'Date limite : ' + esc(fr(a.date_limite.slice(0, 10))) + ' · ' : ''}${stepsDone(a.id).length}/${plan(a).length} étapes faites${r.note ? ' · ' + esc(r.note.slice(0, 80)) : ''}</div></a>`; }).join('') || '<span class="empty">Aucune</span>'}</div>`; }).join('')}</div>${ST.some(([k]) => !items.some(r => r.statut === k)) ? '<p class="note mob-only">Les étapes sans aide sont masquées.</p>' : ''}` : ''}
     <h2 style="margin-top:28px">Projets clos <span class="sub">${CL.length}</span></h2>${CL.length ? `<p class="note">Les projets déjà essayés par l'équipe. Ils restent visibles en grisé dans Business et sur l'Accueil. Ouvre-en un pour le rouvrir.</p>
@@ -488,10 +528,14 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     });
     return out.length ? out.slice(0, 3).join(' · ') : 'Fiche mise à jour';
   };
-  function vNouv() {
+  // Une ligne par aide et par jour, la plus récente en haut.
+  function events() {
     const G = new Map();
     D.forEach(a => (a.historique || []).forEach(h => { const k = (h.date || '') + '|' + a.id; if (!G.has(k)) G.set(k, { d: h.date || '', a, hs: [] }); G.get(k).hs.push(h); }));
-    const ev = [...G.values()].sort((x, y) => y.d.localeCompare(x.d) || (syn(y.a).score_global || 0) - (syn(x.a).score_global || 0));
+    return [...G.values()].sort((x, y) => y.d.localeCompare(x.d) || (syn(y.a).score_global || 0) - (syn(x.a).score_global || 0));
+  }
+  function vNouv() {
+    const ev = events();
     let last = '';
     return `<section class="band"><div class="wrap"><h1>Nouveautés</h1><p class="lede">Ce qui a changé dans les aides (nouvelles aides, montants, dates), le plus récent en haut. Une ligne par aide et par jour. Clique sur le nom pour ouvrir l'aide.</p>
     <div class="dead nv">${ev.slice(0, 120).map(e => { const day = e.d !== last ? `<h2 class="nvd">${esc(fr(e.d) || 'Sans date')}</h2>` : ''; last = e.d;
@@ -501,12 +545,10 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
   function vAlertes() {
     if (Sync.mode === 'cloud' && !Sync.user) return vLogin('Connecte-toi pour régler tes alertes.');
     const p = P || Sync.DEF_PREFS;
-    return `<section class="band"><div class="wrap"><h1>Alertes et profil</h1><p class="lede">Chaque matin, le site vérifie les aides publiques. Tu reçois une notification quand une nouvelle aide ou un changement correspond à tes critères, et quand la date limite d'une aide que tu suis approche. Toute l'équipe reçoit aussi chaque nouvelle aide dans le groupe Telegram.</p>
+    return `<section class="band"><div class="wrap"><h1>Alertes</h1><p class="lede">Chaque matin, le site vérifie les aides publiques. Tu reçois une notification quand une nouvelle aide ou un changement correspond à tes critères, et quand la date limite d'une aide que tu suis approche. Toute l'équipe reçoit aussi chaque nouvelle aide dans le groupe Telegram.</p>
     <div class="track"><h3>Notifications sur cet appareil</h3><p id="pst" class="note">Vérification…</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" id="pon" type="button">Activer les notifications</button><button id="poff" type="button">Désactiver</button><button id="ptest" type="button">Tester</button></div>
       <p class="note">Sur iPhone : ouvre l'appli dans Safari, Partager, « Sur l'écran d'accueil », puis ouvre-la depuis l'écran d'accueil pour activer les notifications.</p></div>
-    <div class="track" style="margin-top:16px"><h3>Mon profil</h3>
-      <label class="f" for="pnom">Mon prénom (affiché sur mes avis)<input id="pnom" type="text" maxlength="40" value="${esc(p.nom || '')}" placeholder="Reda, Nasrat, Samy…"></label></div>
     <div class="track" style="margin-top:16px"><h3>Ce qui déclenche une alerte</h3>
       <label class="chk"><input id="pn" type="checkbox" ${p.notify ? 'checked' : ''}> Nouvelles aides et changements</label>
       <label class="f" for="pa">Score global minimum (sur 100)<select id="pa">${[30, 40, 50, 60, 70].map(n => `<option ${(p.min_score ?? 40) === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
@@ -522,7 +564,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     $('poff').onclick = async () => { await Sync.disablePush(); toast('Notifications désactivées'); upd(); };
     $('ptest').onclick = async () => { try { if (Notification.permission !== 'granted') await Notification.requestPermission(); await Sync.testLocalNotif(); } catch (e) { toast('Test impossible : ' + e.message); } };
     $('psave').onclick = async () => {
-      P = { nom: $('pnom').value.trim(), notify: $('pn').checked, min_score: +$('pa').value, deadlines: $('pd').checked, themes: [...document.querySelectorAll('.pth:checked')].map(x => x.value) };
+      P = { nom: (P && P.nom) || '', notify: $('pn').checked, min_score: +$('pa').value, deadlines: $('pd').checked, themes: [...document.querySelectorAll('.pth:checked')].map(x => x.value) };
       const ok = await Sync.savePrefs(P); $('pmsg').textContent = ok ? 'Enregistré' : 'Échec de l\'enregistrement, réessaie.';
     };
   }
@@ -558,6 +600,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
       <div><dt>Messages prêts à copier</dt><dd>Les e-mails et le script d'appel sont déjà écrits dans le plan.</dd></div>
     </dl>
     <h3>Les pastilles R, N, S</h3><p>C'est l'avis de Reda, Nasrat et Samy. Vert = validé, bleu = intéressé, jaune = à creuser, gris plein = pas intéressé, gris vide = pas encore d'avis. Quand tu glisses une carte, ton choix devient ton avis (Intéressé ou Pas intéressé).</p>
+    <h3>Qui es-tu ?</h3><p>C'est l'étape 1, quand tu ouvres Business pour la première fois. Le compte peut être partagé : chaque appareil retient donc qui l'utilise (Reda, Nasrat ou Samy). Ton avis porte ton prénom, même sur un compte commun. Change-le avec « Je suis », en haut de la page Business ou dans le panneau Avis d'une fiche. Le suivi, lui, est commun à l'équipe.</p>
     <h3>Clore un projet</h3><p>Si l'équipe a déjà essayé une idée et qu'on arrête, ouvre-la et clique sur « Déjà essayé ? Clore ce projet ». Elle reste visible mais grisée, et tu peux la rouvrir depuis Mon suivi. Pour ne plus la voir du tout, ouvre « Filtres » dans Business et coche « Masquer les projets clos ».</p></div>
     <h2 class="gh">Les méthodes pour démarrer</h2><div class="guide">${html}</div></div></section>`;
   }
@@ -566,28 +609,40 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const dk = document.documentElement.dataset.theme === 'dark';
     return `<section class="band"><div class="wrap narrow"><h1>Plus</h1><div class="plus">
       <a href="#/nouveautes"><b>Nouveautés</b><span>Ce qui a changé dans les aides</span></a>
-      <a href="#/alertes"><b>Alertes et profil</b><span>Notifications sur ton téléphone et ton prénom</span></a>
+      <a href="#/alertes"><b>Alertes</b><span>Notifications sur ton téléphone</span></a>
       <a href="#/guide"><b>Comment ça marche</b><span>Lire une carte, le score, les badges</span></a>
-      <button type="button" id="thm2">${dk ? 'Passer en thème clair' : 'Passer en thème sombre'}</button></div></div></section>`;
+      <button type="button" id="thm2">${dk ? 'Passer en thème clair' : 'Passer en thème sombre'}</button>${Sync.user ? `<button type="button" class="out">Se déconnecter<span class="sub">${esc(Sync.user.email)}</span></button>` : ''}</div></div></section>`;
   }
+  // ---------- Connexion : écran plein écran, avant tout le reste (mode cloud uniquement) ----------
+  const gated = () => Sync.mode === 'cloud' && (auth.state === 'set-password' || !Sync.user);
+  const gateBox = (title, sub, form) => `<section class="gatew"><div class="gbox"><div class="glogo"><img src="icons/icon-192.png" alt="" width="56" height="56"><p>Business <b>Aides de l'État</b></p></div><h1>${title}</h1><p class="gsub">${sub}</p>${form}</div><p class="gfoot">Accès réservé à l'équipe, sur invitation.</p></section>`;
   function vLogin(msg, err) {
     if (Sync.mode !== 'cloud') return `<section class="band"><div class="wrap"><h1>Comptes pas encore activés</h1><p class="lede">L'application fonctionne pour l'instant sur cet appareil uniquement. Les comptes arrivent dès que la base Supabase est branchée.</p></div></section>`;
-    return `<section class="band"><div class="wrap"><h1>Connexion</h1><p class="lede">${esc(msg || 'Accès sur invitation uniquement.')}</p>
-    <form class="login" id="lf"><label class="f" for="em">Email<input id="em" type="email" autocomplete="username" required></label>
+    return gateBox('Connexion', esc(msg || 'Connecte-toi pour accéder à l\'appli.'), `<form class="login" id="lf" novalidate><label class="f" for="em">E-mail<input id="em" type="email" autocomplete="username" inputmode="email" required></label>
     <label class="f" for="pw">Mot de passe<input id="pw" type="password" autocomplete="current-password" required></label>
-    <p class="err" id="lerr">${esc(err || '')}</p><button class="pri" type="submit">Se connecter</button><button type="button" id="forgot">Mot de passe oublié ?</button></form></div></section>`;
+    <p class="err" id="lerr" role="alert">${esc(err || '')}</p><p class="okm" id="lok" role="status"></p><button class="pri big" type="submit" id="lgo">Se connecter</button><button type="button" class="lnk" id="forgot">Mot de passe oublié ?</button></form>`);
   }
   function bindLogin() {
     if (!$('lf')) return;
-    $('lf').addEventListener('submit', async e => { e.preventDefault(); $('lerr').textContent = ''; try { await Sync.signIn($('em').value, $('pw').value); await loadUser(); renderMe(); location.hash = '#/'; route(); } catch (x) { $('lerr').textContent = x.message; } });
-    $('forgot').onclick = async () => { const em = $('em').value; if (!em) { $('lerr').textContent = 'Indique ton email.'; return; } try { await Sync.resetPassword(em); toast('Email de réinitialisation envoyé'); } catch (x) { $('lerr').textContent = x.message; } };
+    $('lf').addEventListener('submit', async e => {
+      e.preventDefault(); $('lerr').textContent = ''; $('lok').textContent = '';
+      if (!$('em').value.trim() || !$('pw').value) { $('lerr').textContent = 'Indique ton e-mail et ton mot de passe.'; return; }
+      const b = $('lgo'); b.disabled = true; b.textContent = 'Connexion…';
+      try { await Sync.signIn($('em').value, $('pw').value); auth = { state: 'in' }; if (!D.length) { location.reload(); return; } await loadUser(); renderMe(); route(); app.focus({ preventScroll: true }); }
+      catch (x) { $('lerr').textContent = /fetch|network/i.test(x.message) ? 'Connexion impossible. Vérifie ton accès à Internet.' : x.message; b.disabled = false; b.textContent = 'Se connecter'; }
+    });
+    $('forgot').onclick = async () => {
+      $('lerr').textContent = ''; $('lok').textContent = '';
+      const em = $('em').value.trim(); if (!em) { $('lerr').textContent = 'Indique d\'abord ton e-mail, puis clique à nouveau sur « Mot de passe oublié ? ».'; $('em').focus(); return; }
+      try { await Sync.resetPassword(em); $('lok').textContent = 'C\'est envoyé. Ouvre l\'e-mail reçu et clique sur le lien pour choisir un nouveau mot de passe.'; } catch (x) { $('lerr').textContent = x.message; }
+    };
   }
   function vSetPw() {
-    return `<section class="band"><div class="wrap"><h1>Choisis ton mot de passe</h1><form class="login" id="sf"><label class="f" for="np">Nouveau mot de passe (10 caractères minimum)<input id="np" type="password" autocomplete="new-password" minlength="10" required></label><p class="err" id="serr"></p><button class="pri" type="submit">Enregistrer</button></form></div></section>`;
+    return gateBox('Choisis ton mot de passe', 'Tu l\'utiliseras pour te connecter sur tous tes appareils.', `<form class="login" id="sf"><label class="f" for="np">Nouveau mot de passe (10 caractères minimum)<input id="np" type="password" autocomplete="new-password" minlength="10" required></label><p class="err" id="serr" role="alert"></p><button class="pri big" type="submit">Enregistrer</button></form>`);
   }
   function bindSetPw() {
     if (!$('sf')) return;
-    $('sf').addEventListener('submit', async e => { e.preventDefault(); try { await Sync.setPassword($('np').value); auth.state = 'in'; await loadUser(); toast('Mot de passe enregistré'); location.hash = '#/'; route(); } catch (x) { $('serr').textContent = x.message; } });
+    $('sf').addEventListener('submit', async e => { e.preventDefault(); try { await Sync.setPassword($('np').value); auth = { state: 'in' }; await loadUser(); renderMe(); toast('Mot de passe enregistré'); location.hash = '#/'; route(); } catch (x) { $('serr').textContent = x.message; } });
   }
 
   // ---------- Routeur ----------
@@ -597,18 +652,22 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     if (location.hash.startsWith('#/aide/')) SY.delete(location.hash);
     lastH = location.hash;
     const h = location.hash.replace(/^#\/?/, '');
-    let [v, id] = h.split('/');
+    const [path, qs] = h.split('?');
+    let [v, id] = path.split('/');
+    if (qs && v === 'business') { const u = new URLSearchParams(qs); Object.assign(F, { q: '', th: '', st: '', nat: '', dif: '', fav: false, val: false, hc: false }); if (['produit', 'service', 'lien'].includes(u.get('nat'))) F.nat = u.get('nat'); if (u.get('val')) F.val = true; ls.set('filters', F); }
     if (['aides', 'decouvrir', 'business'].includes(v)) {
       const m = v === 'aides' || id === 'liste' ? 'list' : v === 'decouvrir' || id === 'cartes' ? 'cards' : '';
       if (m) ls.set('bview', m);
-      if (v !== 'business' || id) { history.replaceState(null, '', '#/business'); lastH = location.hash; }
+      if (v !== 'business' || id || qs) { history.replaceState(null, '', '#/business'); lastH = location.hash; }
       v = 'business';
     }
     const key = ['aide', 'business'].includes(v) ? 'business' : (v || 'home'), tk = ['nouveautes', 'alertes', 'guide'].includes(key) ? 'plus' : key;
     document.querySelectorAll('#nav a,#tabs a').forEach(a => { const on = a.dataset.v === (a.closest('#tabs') ? tk : key); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     let title = 'Business Aides de l\'État';
-    if (auth.state === 'set-password') { app.innerHTML = vSetPw(); bindSetPw(); }
-    else if (v === 'aide') { const a = byId(decodeURIComponent(id || '')); app.innerHTML = a ? vFiche(a) : vHome(); if (a) { bindFiche(a); title = a.nom; } else bindOpps($('opps')); }
+    const g = gated(); document.body.classList.toggle('gate', g);
+    if (g) { if (auth.state === 'set-password') { app.innerHTML = vSetPw(); bindSetPw(); title = 'Choisis ton mot de passe'; } else { app.innerHTML = vLogin(null, auth.error); bindLogin(); title = 'Connexion'; } }
+    else if (v === 'connexion' && Sync.mode === 'cloud') { history.replaceState(null, '', '#/'); lastH = location.hash; app.innerHTML = vHome(); title = 'Accueil · Tableau de bord'; }
+    else if (v === 'aide') { const a = byId(decodeURIComponent(id || '')); app.innerHTML = a ? vFiche(a) : vHome(); if (a) { bindFiche(a); title = a.nom; } }
     else if (v === 'business') { app.innerHTML = vBusiness(); bindBusiness(); bindLogin(); title = 'Business'; }
     else if (v === 'suivi') { app.innerHTML = vSuivi(); bindLogin(); title = 'Mon suivi'; }
     else if (v === 'nouveautes') { app.innerHTML = vNouv(); title = 'Nouveautés'; }
@@ -616,7 +675,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     else if (v === 'guide') { app.innerHTML = vGuide(); title = 'Comment ça marche'; }
     else if (v === 'plus') { app.innerHTML = vPlus(); $('thm2').onclick = toggleTheme; title = 'Plus'; }
     else if (v === 'connexion') { app.innerHTML = vLogin(null, auth.error); bindLogin(); title = 'Connexion'; }
-    else { app.innerHTML = vHome(); bindOpps($('opps')); }
+    else { app.innerHTML = vHome(); title = 'Accueil · Tableau de bord'; }
     document.title = title;
     app.classList.remove('in'); void app.offsetWidth; app.classList.add('in');
     const sd = document.querySelector('.side'), tb = $('tabs'); document.documentElement.style.setProperty('--hh', (sd ? sd.offsetHeight : 0) + 'px'); document.documentElement.style.setProperty('--tb', (tb && tb.offsetHeight ? tb.offsetHeight : 0) + 'px');
@@ -630,12 +689,17 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
     auth = await Sync.init();
     renderMe();
-    try { const r = await fetch('data/aides.json', { cache: 'no-cache' }); D = await r.json(); } catch (e) { app.innerHTML = '<p class="pad">La base n\'a pas pu être chargée. Vérifie ta connexion.</p>'; return; }
-    if (auth.state === 'in' || auth.state === 'local' || window.__store) await loadUser();
+    let dataErr = false;
+    try { const r = await fetch('data/aides.json', { cache: 'no-cache' }); D = await r.json(); } catch (e) { dataErr = true; }
+    document.body.classList.remove('boot');
+    if (dataErr && !gated()) { app.innerHTML = '<p class="pad">La base n\'a pas pu être chargée. Vérifie ta connexion.</p>'; return; }
+    if (!gated() && (auth.state === 'in' || auth.state === 'local' || window.__store)) await loadUser();
     window.addEventListener('hashchange', () => { NAV++; route(); app.focus({ preventScroll: true }); });
+    document.addEventListener('click', e => { if (e.target.closest('.out')) signOut(); });
+    document.addEventListener('change', e => { if (e.target.id !== 'quisel' || !e.target.value) return; setQui(e.target.value); toast('Tu es ' + e.target.value + ' sur cet appareil.'); const y = scrollY; route(); scrollTo(0, y); const q = $('quisel'); q && q.focus({ preventScroll: true }); });
+    document.addEventListener('click', e => { const b = e.target.closest('[data-who]'); if (!b || b.closest('.whodlg')) return; const n = b.dataset.who, was = QUI(); setQui(n); if (n !== was) toast('Bonjour ' + n + ' ! Cet appareil s\'en souviendra.'); const y = scrollY; route(); scrollTo(0, y); const f = document.querySelector(`[data-who="${n}"]`) || app; f.focus({ preventScroll: true }); });
     document.querySelector('.skip')?.addEventListener('click', e => { e.preventDefault(); app.focus(); });
     window.addEventListener('focus', async () => { if (Sync.user) { S = await Sync.loadSuivi(); A = await Sync.loadAvis(); } });
-    if (auth.error) location.hash = '#/connexion';
     route();
     window.__ready = true;
   }

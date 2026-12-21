@@ -110,3 +110,15 @@ create trigger avis_nom before insert or update on public.avis for each row exec
 -- v2.2 : verdict « clos » (projet déjà essayé, clos pour l'équipe ; rouvrir = nouvel avis plus récent).
 alter table public.avis drop constraint if exists avis_verdict_check;
 alter table public.avis add constraint avis_verdict_check check (verdict in ('','valide','interesse','a_creuser','non','clos'));
+
+-- v2.3 (21/12/2026, exécuté) : un même compte (partagé) peut porter un avis par membre (Reda, Nasrat, Samy).
+create or replace function public.avis_set_nom() returns trigger language plpgsql security definer set search_path to 'public' as $function$
+begin
+  if new.nom is null or new.nom not in ('Reda','Nasrat','Samy') then
+    new.nom := coalesce((select nom from public.prefs where user_id = new.user_id), '');
+  end if;
+  new.updated_at := now();
+  return new;
+end $function$;
+alter table public.avis drop constraint avis_pkey;
+alter table public.avis add constraint avis_pkey primary key (aide_id, user_id, nom);
