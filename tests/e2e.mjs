@@ -37,6 +37,12 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  const n=await p.locator('#lr .opp').count(); ok(n===74,name+' classement '+n+' aides');
  await p.fill('#q','apprenti'); await p.waitForTimeout(150); const m=await p.locator('#lr .opp').count(); ok(m>0&&m<n,name+' recherche "apprenti" -> '+m);
  await p.fill('#q','');
+ // Coût pour l'entreprise : deux catégories, filtre visible et badge sur chaque aide.
+ ok(await p.locator('.bar #ct').isVisible(),name+' filtre « Coût pour l\'entreprise » visible sans ouvrir les filtres');
+ ok(await p.locator('#lr .opp .bdg.free').count()+await p.locator('#lr .opp .bdg.ce').count()===74,name+' badge de coût sur les 74 aides');
+ await p.selectOption('#ct','aucun'); await p.waitForTimeout(150); { const g=await p.locator('#lr .opp').count(); ok(g===12&&await p.locator('#lr .opp .bdg.ce').count()===0,name+' filtre « Rien à payer » -> '+g); }
+ await p.selectOption('#ct','partiel'); await p.waitForTimeout(150); { const g=await p.locator('#lr .opp').count(); ok(g===62&&await p.locator('#lr .opp .bdg.ce').count()===62,name+' filtre « L\'entreprise paie une part » -> '+g); }
+ await p.selectOption('#ct',''); await p.waitForTimeout(150); ok(await p.locator('#lr .opp').count()===74,name+' filtre coût retiré');
  await p.click('#lr .opp >> nth=0 >> .more'); await p.waitForTimeout(500);
  { const h=await p.locator('#lr .opp >> nth=0 >> .exp').evaluate(e=>e.getBoundingClientRect().height); ok(h>100,name+' dépliage stratégie ('+Math.round(h)+'px)'); }
  await p.selectOption('#srt','auto'); await p.waitForTimeout(150);
@@ -49,6 +55,7 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  await p.check('#plan input[data-i="0"]'); ok(await p.locator('#plan > li.done').count()===1,name+' étape cochée');
  ok(await p.locator('details.acc').count()>=3,name+' sections de détails');
  ok(await p.locator('#follow').isVisible(),name+' bouton Suivre en haut de fiche');
+ ok(await p.locator('.fiche header .bdgs .bdg.free, .fiche header .bdgs .bdg.ce').count()===1&&(await p.locator('.fiche').textContent()).includes('Ce que paie l\'entreprise'),name+' fiche : badge et détail du coût pour l\'entreprise');
  await p.click('details.acc >> nth=0 >> summary'); ok(await p.locator('details.acc >> nth=0').evaluate(d=>d.open),name+' détails dépliables');
  await p.click('#seg button[data-s="prospection"]'); await p.check('#favori'); await p.fill('#note','Appeler 3 OF habilités');
  await p.waitForTimeout(600);

@@ -4,6 +4,7 @@ Application web installable (téléphone et ordinateur) qui recense les aides pu
 
 - Front-end statique, sans framework ni build : `index.html`, `style.css`, `app.js`, `sync.js`, `sw.js`, `config.js`.
 - Données : `data/aides.json` (mise à jour chaque matin par la veille automatique) et `data/playbooks.md` (guide pour démarrer).
+- Coût pour l'entreprise aidée : chaque aide a un champ `cout_entreprise` = `{ "categorie": "aucun" | "partiel", "detail": "…" }`. `aucun` : l'entreprise touche l'aide sans rien débourser (prise en charge à 100 %, exonération, aide sur une dépense déjà faite). `partiel` : elle paie une part, avance la dépense, embauche ou rembourse un prêt. La veille doit remplir ce champ pour chaque nouvelle aide ; sans lui, l'aide n'a pas de badge et sort du filtre « Coût pour l'entreprise ».
 - Comptes et suivi : Supabase (formule gratuite), inscriptions fermées, accès sur invitation, règles RLS (chacun ne voit que ses lignes).
 - Notifications : Web Push (VAPID). GitHub Actions envoie les alertes à chaque mise à jour de la base, et les rappels de dates limites chaque matin.
 - Hébergement : GitHub Pages (dépôt public, branche `main`).

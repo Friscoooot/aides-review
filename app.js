@@ -13,9 +13,14 @@
   const today = () => { const n = new Date(); return `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`; };
   const daysTo = d => Math.round((Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) - Date.UTC(...today().split('-').map((x, i) => i === 1 ? x - 1 : +x))) / 864e5);
   const ls = { get(k, d) { try { const v = localStorage.getItem('aides:' + k); return v == null ? d : JSON.parse(v); } catch (_) { return d; } }, set(k, v) { try { localStorage.setItem('aides:' + k, JSON.stringify(v)); } catch (_) {} } };
+  // Coût pour l'entreprise aidée : « aucun » (rien à débourser) ou « partiel » (elle paie une part, avance ou rembourse).
+  const CE = { aucun: ['Rien à payer pour l\'entreprise', 'free'], partiel: ['L\'entreprise paie une part', 'ce'] };
+  const isCE = k => typeof k === 'string' && Object.hasOwn(CE, k);
+  const ce = a => isCE(a.cout_entreprise?.categorie) ? a.cout_entreprise.categorie : '';
+  const ceB = a => ce(a) ? `<span class="bdg ${CE[ce(a)][1]}">${CE[ce(a)][0]}</span>` : '';
   const link = s => /^https:\/\//.test(s?.url || '') ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.titre || s.url)}</a>` : esc(s?.titre || '');
 
-  let D = [], S = {}, P = null, PB = null, auth = { state: 'local' }, F = Object.assign({ q: '', th: '', st: '', srt: 'score', nat: '', dif: '', fav: false, val: false, hc: false }, ls.get('filters', {}));
+  let D = [], S = {}, P = null, PB = null, auth = { state: 'local' }, F = Object.assign({ q: '', th: '', st: '', srt: 'score', nat: '', dif: '', ct: '', fav: false, val: false, hc: false }, ls.get('filters', {}));
   const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); };
   const live = () => D.filter(a => a.statut !== 'fermée');
   const byId = id => D.find(a => a.id === id);
@@ -158,8 +163,8 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
       <div class="st1 dfc d${d}"${s.difficulte_texte ? ` title="${esc(s.difficulte_texte)}"` : ''}><b>${d ? DF[d] : '—'}</b><span>difficulté pour un débutant</span>${pips(d)}</div>
       <div class="st1 au"><b>${+s.automatisation || 0}<small>/10</small></b><span>automatisable</span></div>
     </div>`; };
-  const badges = a => { const s = syn(a); return `${s.nature ? (s.nature === 'produit' ? (s.lien ? '<span class="bdg prod">Matériel vendu par un partenaire</span>' : '<span class="bdg prod">Matériel / produit</span>') : '<span class="bdg serv">Service / formation / en ligne</span>') : ''}${s.lien ? '<span class="bdg lien">Business de lien</span>' : ''}${s.invest_texte ? `<span class="bdg inv">Mise de départ : ${esc(String(s.invest_texte).split(' (')[0])}</span>` : ''}${(s.habilitation || 0) >= 8 ? '<span class="bdg ok">Sans habilitation</span>' : (s.habilitation || 0) >= 5 ? '<span class="bdg">Habilitation légère</span>' : '<span class="bdg warn2">Partenaire habilité requis</span>'}${a.kit ? '<span class="bdg kit">Messages prêts à copier</span>' : ''}${closR(a.id) ? '<span class="bdg warn2">Clos : déjà essayé</span>' : ''}`; };
-  const badges3 = a => { const s = syn(a), pl = s.nature === 'produit' && s.lien; return [`<span class="bdg au">Automatisable ${+s.automatisation || 0}/10</span>`, s.nature ? (s.nature === 'produit' ? (pl ? '<span class="bdg prod">Matériel via partenaire</span>' : '<span class="bdg prod">Matériel</span>') : '<span class="bdg serv">Service</span>') : '', s.lien && !pl ? '<span class="bdg lien">Business de lien</span>' : '', s.invest_texte ? `<span class="bdg inv">Mise : ${esc(String(s.invest_texte).split(' (')[0].split(' : ')[0])}</span>` : ''].filter(Boolean).slice(0, 3).join(''); };
+  const badges = a => { const s = syn(a); return `${ceB(a)}${s.nature ? (s.nature === 'produit' ? (s.lien ? '<span class="bdg prod">Matériel vendu par un partenaire</span>' : '<span class="bdg prod">Matériel / produit</span>') : '<span class="bdg serv">Service / formation / en ligne</span>') : ''}${s.lien ? '<span class="bdg lien">Business de lien</span>' : ''}${s.invest_texte ? `<span class="bdg inv">Mise de départ : ${esc(String(s.invest_texte).split(' (')[0])}</span>` : ''}${(s.habilitation || 0) >= 8 ? '<span class="bdg ok">Sans habilitation</span>' : (s.habilitation || 0) >= 5 ? '<span class="bdg">Habilitation légère</span>' : '<span class="bdg warn2">Partenaire habilité requis</span>'}${a.kit ? '<span class="bdg kit">Messages prêts à copier</span>' : ''}${closR(a.id) ? '<span class="bdg warn2">Clos : déjà essayé</span>' : ''}`; };
+  const badges3 = a => { const s = syn(a), pl = s.nature === 'produit' && s.lien; return [`<span class="bdg au">Automatisable ${+s.automatisation || 0}/10</span>`, s.nature ? (s.nature === 'produit' ? (pl ? '<span class="bdg prod">Matériel via partenaire</span>' : '<span class="bdg prod">Matériel</span>') : '<span class="bdg serv">Service</span>') : '', s.lien && !pl ? '<span class="bdg lien">Business de lien</span>' : '', s.invest_texte ? `<span class="bdg inv">Mise : ${esc(String(s.invest_texte).split(' (')[0].split(' : ')[0])}</span>` : ''].filter(Boolean).slice(0, 3).concat(ceB(a) || []).join(''); };
   function opp(a, i) {
     const s = syn(a), cl = closed(a), p = plan(a);
     return `<article class="opp${cl ? ' cl' : ''}${closR(a.id) ? ' clos' : ''}" style="--i:${Math.min(i, 12)}" data-id="${esc(a.id)}">
@@ -246,7 +251,8 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const opts = Object.entries(TH).filter(([k]) => D.some(a => a.thematique === k)).map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
     const qs = `<label class="f" for="q">Rechercher<input id="q" type="search" placeholder="FIPU, apprentissage, CEE…"></label>`;
     const srt = `<label class="f" for="srt">${v === 'cards' ? 'Ordre des cartes' : 'Trier par'}<select id="srt"><option value="score">Score global</option><option value="gain">Gain mensuel</option><option value="auto">Automatisation</option><option value="facile">Le plus facile</option><option value="hab">Sans habilitation</option><option value="acc">Accessibilité</option><option value="date">Date limite</option><option value="nom">Nom</option></select></label>`;
-    return { qs, srt, f: `<label class="f" for="th">Thème<select id="th"><option value="">Tous</option>${opts}</select></label>
+    const ct = `<label class="f" for="ct">Coût pour l'entreprise<select id="ct"><option value="">Toutes les aides</option><option value="aucun">Rien à payer</option><option value="partiel">L'entreprise paie une part</option></select></label>`;
+    return { qs, srt, ct, f: `<label class="f" for="th">Thème<select id="th"><option value="">Tous</option>${opts}</select></label>
     <label class="f" for="st">Statut<select id="st"><option value="">Tous</option><option value="ouverte">Ouverte</option><option value="à venir">À venir</option><option value="à confirmer">À confirmer</option><option value="fermée">Fermée</option></select></label>
     <label class="f" for="dif">Difficulté<select id="dif"><option value="">Toutes</option><option value="2">Facile ou très facile</option><option value="3">Jusqu'à moyenne</option><option value="4">Jusqu'à difficile</option></select></label>
     <label class="f" for="nat">Type<select id="nat"><option value="">Tous</option><option value="produit">Matériel / produit</option><option value="service">Service / formation / en ligne</option><option value="lien">Business de lien</option></select></label>
@@ -259,13 +265,13 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const head = `<div class="bhead"><h1>Business</h1>${QUI() ? quiSel() : ''}<div class="vt" role="group" aria-label="Affichage des idées"><button type="button" data-view="cards" aria-pressed="${v === 'cards'}"><i class="ic-cards" aria-hidden="true"></i>Cartes</button><button type="button" data-view="list" aria-pressed="${v === 'list'}"><i class="ic-list" aria-hidden="true"></i>Liste</button></div></div>`;
     if (!(Sync.mode === 'cloud' && !Sync.user) && !QUI()) return `<section class="band bz"><div class="wrap">${head}<div class="whocard"><p class="tag">Étape 1</p><h2>Qui es-tu ?</h2><p class="lede">Tes choix (♥ ou ✕) deviennent ton avis pour l'équipe. Choisis ton prénom : cet appareil s'en souviendra. Tu pourras le changer avec « Je suis », en haut de cette page.</p>${whoBtns('big')}</div></div></section>`;
     if (v === 'list') return `<section class="band bz"><div class="wrap">${head}<p class="lede">Toutes les idées, de la plus intéressante à la moins intéressante. Change le tri selon ce qui compte pour toi.</p>
-    <div class="bar">${ff.qs}${ff.srt}<span class="count" id="cnt" aria-live="polite"></span>
+    <div class="bar">${ff.qs}${ff.srt}${ff.ct}<span class="count" id="cnt" aria-live="polite"></span>
     <details class="filt" id="filt"${matchMedia('(max-width: 860px)').matches ? '' : ' open'}><summary>Filtres <span id="nf"></span></summary><div class="fbody">${ff.f}</div></details></div>
     <div class="opps" id="lr"></div></div></section>`;
     if (Sync.mode === 'cloud' && !Sync.user) return `<section class="band bz"><div class="wrap">${head}</div></section>` + vLogin('Connecte-toi pour trier les idées.');
     return `<section class="band bz cards"><div class="wrap">${head}
       <p class="swl">Glisse à droite (♥) si l'idée t'intéresse : elle va dans Mon suivi. Glisse à gauche (✕) sinon. Ton choix apparaît aussi dans l'avis de l'équipe. <span id="nleft" class="nleft"></span></p>
-      <div class="swbar"><details class="filt" id="filt"><summary>Filtres et recherche <span id="nf"></span></summary><div class="fbody">${ff.qs}${ff.srt}${ff.f}</div></details><span class="count" id="cnt" aria-live="polite"></span></div>
+      <div class="swbar"><details class="filt" id="filt"><summary>Filtres et recherche <span id="nf"></span></summary><div class="fbody">${ff.qs}${ff.srt}${ff.ct}${ff.f}</div></details><span class="count" id="cnt" aria-live="polite"></span></div>
       <div class="prog" aria-hidden="true"><i id="progb"></i></div>
       <div class="deckz" id="deckz"></div></div></section>`;
   }
@@ -276,7 +282,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     $('progb').style.width = (all.length ? seen / all.length * 100 : 0) + '%';
     $('nleft').textContent = Q.length ? `${Q.length} idée${Q.length > 1 ? 's' : ''} restante${Q.length > 1 ? 's' : ''}.` : '';
     const swl = document.querySelector('.swl'); if (swl) swl.hidden = !Q.length;
-    const nf = ['q', 'th', 'st', 'dif', 'nat', 'val', 'hc', 'fav'].filter(k => k === 'q' ? F.q.trim() : F[k]).length;
+    const nf = ['q', 'th', 'st', 'dif', 'nat', 'ct', 'val', 'hc', 'fav'].filter(k => k === 'q' ? F.q.trim() : F[k]).length;
     $('nf').textContent = nf ? `(${nf} actif${nf > 1 ? 's' : ''})` : '';
     const top = Q[0], nx = Q[1], nNo = Q.length ? 0 : all.filter(a => myNo(a.id)).length;
     const topCls = 'top' + (SW.ret ? ' ret-' + SW.ret : top && top.id === SW.prevNext ? ' promo' : '');
@@ -291,7 +297,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     SW.prevNext = nx ? nx.id : null; SW.ret = '';
     fitCards(); bindDeck();
     const kb = document.querySelector('.bz.cards .kbd'); if (kb && !Q.length) kb.hidden = true;
-    const cf = $('swclear'); if (cf) cf.onclick = () => { Object.assign(F, { q: '', th: '', st: '', nat: '', dif: '', fav: false, val: false, hc: false }); ls.set('filters', F); ['q', 'th', 'st', 'nat', 'dif'].forEach(i => $(i) && ($(i).value = '')); ['fav', 'val', 'hc'].forEach(i => $(i) && ($(i).checked = false)); drawDeck(); toast('Filtres retirés.'); ($('swno') || app).focus(); };
+    const cf = $('swclear'); if (cf) cf.onclick = () => { Object.assign(F, { q: '', th: '', st: '', nat: '', dif: '', ct: '', fav: false, val: false, hc: false }); ls.set('filters', F); ['q', 'th', 'st', 'nat', 'dif', 'ct'].forEach(i => $(i) && ($(i).value = '')); ['fav', 'val', 'hc'].forEach(i => $(i) && ($(i).checked = false)); drawDeck(); toast('Filtres retirés.'); ($('swno') || app).focus(); };
     const rs = $('swreset'); if (rs) rs.onclick = () => { all.forEach(a => myNo(a.id) && SW.redo.add(a.id)); SW.hist = []; drawDeck(); toast('Les idées écartées sont de retour. Ton avis ne change que si tu choisis à nouveau.'); ($('swno') || app).focus(); };
   }
   // Montre seulement les étapes du plan qui tiennent dans la carte (rien ne déborde).
@@ -361,7 +367,8 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     if (!$('q')) return;
     if (!['score', 'gain', 'auto', 'facile', 'hab', 'acc', 'date', 'nom'].includes(F.srt)) F.srt = 'score';
     const redraw = () => VIEW() === 'list' ? drawRows() : drawDeck();
-    ['q', 'th', 'st', 'srt', 'nat', 'dif'].forEach(i => { $(i).value = F[i]; $(i).addEventListener('input', () => { F[i] = $(i).value; ls.set('filters', F); redraw(); }); });
+    if (F.ct && !isCE(F.ct)) F.ct = '';
+    ['q', 'th', 'st', 'srt', 'nat', 'dif', 'ct'].forEach(i => { $(i).value = F[i]; $(i).addEventListener('input', () => { F[i] = $(i).value; ls.set('filters', F); redraw(); }); });
     ['fav', 'val', 'hc'].forEach(i => { $(i).checked = !!F[i]; $(i).addEventListener('change', () => { F[i] = $(i).checked; ls.set('filters', F); redraw(); }); });
     if ($('lr')) bindOpps($('lr'));
     redraw();
@@ -369,7 +376,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
 
   function rows() {
     const q = F.q.trim().toLowerCase();
-    const r = D.filter(a => (!F.th || a.thematique === F.th) && (!F.st || a.statut === F.st) && (!F.dif || (syn(a).difficulte || 5) <= +F.dif) && (!F.hc || !closR(a.id)) && (!F.nat || (F.nat === 'lien' ? syn(a).lien : syn(a).nature === F.nat)) && (!F.fav || S[a.id]?.favori) && (!F.val || avisOf(a.id).some(x => x.verdict === 'valide')) && (!q || [a.nom, a.financeur, a.montant_resume, a.beneficiaires, a.id, syn(a).accroche].join(' ').toLowerCase().includes(q)));
+    const r = D.filter(a => (!F.th || a.thematique === F.th) && (!F.st || a.statut === F.st) && (!F.dif || (syn(a).difficulte || 5) <= +F.dif) && (!F.hc || !closR(a.id)) && (!F.nat || (F.nat === 'lien' ? syn(a).lien : syn(a).nature === F.nat)) && (!F.ct || ce(a) === F.ct) && (!F.fav || S[a.id]?.favori) && (!F.val || avisOf(a.id).some(x => x.verdict === 'valide')) && (!q || [a.nom, a.financeur, a.montant_resume, a.beneficiaires, a.id, syn(a).accroche].join(' ').toLowerCase().includes(q)));
     const k = { gain: a => gMois(a), auto: a => syn(a).automatisation || 0, hab: a => syn(a).habilitation || 0, facile: a => 6 - (syn(a).difficulte || 5), acc: a => acc(a) }[F.srt];
     if (F.srt === 'nom') r.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
     else if (F.srt === 'date') r.sort((a, b) => (/^\d/.test(a.date_limite || '') ? a.date_limite : '9').localeCompare(/^\d/.test(b.date_limite || '') ? b.date_limite : '9'));
@@ -437,7 +444,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     <section class="band" style="padding-top:0"><h2>Pour aller plus loin</h2>
       ${y.modeles?.length ? `<details class="acc"><summary>Les ${y.modeles.length} façons de gagner de l'argent</summary><div class="dl1"><div class="mods">${y.modeles.map(m => `<div class="mod"><span class="mt ${esc(m.type)}">${esc(MT[m.type] || m.type)}</span><b>${esc(m.titre)}</b><p>${esc(m.comment)}</p><em>${esc(m.gain || '')}</em></div>`).join('')}</div>${y.automatisation_comment ? `<p class="note"><b>Ce qui s'automatise :</b> ${esc(y.automatisation_comment)}</p>` : ''}</div></details>` : ''}
       <details class="acc"><summary>Comment fonctionne l'aide</summary><div class="dl">
-        <section><h4>Montant</h4><p>${esc(a.montant_resume)}</p><h4>Qui peut en bénéficier</h4><p>${esc(a.beneficiaires)}</p><h4>Territoire</h4><p>${esc(a.territoire)}</p></section>
+        <section><h4>Montant</h4><p>${esc(a.montant_resume)}</p>${ce(a) ? `<h4>Ce que paie l'entreprise</h4><p>${ceB(a)} ${esc(a.cout_entreprise.detail || '')}</p>` : ''}<h4>Qui peut en bénéficier</h4><p>${esc(a.beneficiaires)}</p><h4>Territoire</h4><p>${esc(a.territoire)}</p></section>
         <section><h4>Ce qui est financé</h4>${ul(a.depenses_eligibles)}${a.paliers?.length ? '<h4>Paliers</h4>' + ul(a.paliers) : ''}</section>
         <section><h4>Conditions à remplir</h4>${ul(a.conditions_cles)}</section>
         <section><h4>Qui doit réaliser la prestation</h4><p>${p.oui ? esc(p.type) : 'Pas de prestataire obligatoire'}</p><h4>Démarche</h4><p>${esc(a.demarche)}</p>${a.date_limite ? `<h4>Échéance</h4><p>${esc(a.date_limite)}</p>` : ''}</section>
@@ -654,7 +661,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const h = location.hash.replace(/^#\/?/, '');
     const [path, qs] = h.split('?');
     let [v, id] = path.split('/');
-    if (qs && v === 'business') { const u = new URLSearchParams(qs); Object.assign(F, { q: '', th: '', st: '', nat: '', dif: '', fav: false, val: false, hc: false }); if (['produit', 'service', 'lien'].includes(u.get('nat'))) F.nat = u.get('nat'); if (u.get('val')) F.val = true; ls.set('filters', F); }
+    if (qs && v === 'business') { const u = new URLSearchParams(qs); Object.assign(F, { q: '', th: '', st: '', nat: '', dif: '', ct: '', fav: false, val: false, hc: false }); if (['produit', 'service', 'lien'].includes(u.get('nat'))) F.nat = u.get('nat'); if (isCE(u.get('ct'))) F.ct = u.get('ct'); if (u.get('val')) F.val = true; ls.set('filters', F); }
     if (['aides', 'decouvrir', 'business'].includes(v)) {
       const m = v === 'aides' || id === 'liste' ? 'list' : v === 'decouvrir' || id === 'cartes' ? 'cards' : '';
       if (m) ls.set('bview', m);
