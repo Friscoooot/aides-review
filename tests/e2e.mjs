@@ -81,6 +81,15 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  await p.goto(B+'#/business'); await p.click('.vt [data-view="cards"]'); await p.waitForSelector('#deck .sw.top');
  ok(await p.evaluate(()=>localStorage.getItem('aides:bview'))==='"cards"',name+' choix Cartes mémorisé');
  { const vh=await p.evaluate(()=>[document.documentElement.scrollHeight<=innerHeight+1, document.querySelector('.sw-btns').getBoundingClientRect().bottom<=(document.getElementById('tabs').getBoundingClientRect().top||innerHeight)]); ok(vh[0]&&vh[1],name+' vue cartes tient dans l\'écran sans défiler'); }
+ // Carte détaillée : elle défile pour montrer plus (en clair, coût, plan complet) ; sur ordinateur elle prend toute la largeur et se glisse à la souris.
+ { const d=await p.evaluate(()=>{const c=document.querySelector('.sw.top'),b=c.querySelector('.swbody');return {w:c.getBoundingClientRect().width,scroll:getComputedStyle(b).overflowY,plan:c.querySelectorAll('.swplan li').length,more:!!c.querySelector('.swmore')};});
+   ok(d.scroll==='auto'&&d.more&&d.plan>=3,name+' carte défilante avec détails et plan complet ('+d.plan+' étapes)');
+   if(name==='desktop'){ ok(d.w>1000,name+' carte large sur ordinateur ('+Math.round(d.w)+' px)');
+     const id0=await p.locator('.sw.top').getAttribute('data-id'), bb=await p.locator('.sw.top').boundingBox(), y=bb.y+bb.height/2;
+     await p.mouse.move(bb.x+bb.width/2,y); await p.mouse.down(); for(let k=1;k<=10;k++) await p.mouse.move(bb.x+bb.width/2-k*25,y); await p.mouse.up(); await p.waitForTimeout(700);
+     ok(await p.locator('.sw.top').getAttribute('data-id')!==id0&&(await p.evaluate(()=>location.hash)).startsWith('#/business'),name+' glisser à la souris vers la gauche = carte suivante');
+     await p.click('#swun'); await p.waitForTimeout(500); ok(await p.locator('.sw.top').getAttribute('data-id')===id0,name+' annuler après le glisser à la souris'); }
+   else { const s1=await p.evaluate(()=>{const b=document.querySelector('.sw.top .swbody');b.scrollTop=200;return b.scrollTop;}); ok(s1>0,name+' la carte défile sur petit écran'); await p.evaluate(()=>{document.querySelector('.sw.top .swbody').scrollTop=0}); } }
  { const c0=await p.locator('#cnt').innerText(); await p.evaluate(()=>{document.getElementById('filt').open=true}); await p.selectOption('#nat','produit'); await p.waitForTimeout(150); const c1=await p.locator('#cnt').innerText(); ok(c0!==c1,name+' filtre Type appliqué aux cartes ('+c0+' -> '+c1+')'); await p.selectOption('#nat',''); await p.evaluate(()=>{document.getElementById('filt').open=false}); }
  const first2=await p.locator('#deck .sw.top').getAttribute('data-id');
  await p.screenshot({path:`/home/user/tests/${name}-decouvrir.png`});

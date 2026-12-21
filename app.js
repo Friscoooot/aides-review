@@ -233,7 +233,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     let tn = a.nom; if (tn.length > 45) { tn = tn.replace(/\s*\([^)]*\)/g, '').trim(); const t0 = tn.split(/\s[:–-]\s/)[0]; if (tn.length > 45 && t0.length >= 12) tn = t0; if (tn.split('«').length > tn.split('»').length) tn += ' »'; }
     return `<article class="sw ${cls}" data-id="${esc(a.id)}" style="--th:${THC[a.thematique] || THC.autre}"${cls.includes('next') ? ' aria-hidden="true" inert' : ''}>
       <div class="swtop"><p><span class="swrk">N° ${esc(s.rang)}</span><span class="swth">${esc(TH[a.thematique] || a.thematique)}</span></p>${ring(s.score_global)}</div>
-      <div class="swbody">
+      <div class="swbody"><div class="swmain">
         <h2 class="swt"${a.nom !== tn ? ` title="${esc(a.nom)}"` : ''}>${esc(tn)}</h2>
         <p class="swac">${esc(s.accroche || '')}</p>
         <div class="swst">
@@ -241,9 +241,14 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
           <div class="c"><span class="k">Temps</span><b>${esc(tpsC(t.b))}</b><small>${esc(t.u.replace(/^de travail /, ''))}</small></div>
           <div class="c dfc d${d}"><span class="k">Difficulté</span><b>${d ? DF[d] : '–'}</b>${pips(d)}</div>
         </div>
-        <div class="bdgs">${badges3(a)}</div>
-        ${p.length ? `<div class="swplan"><p class="k">Le plan en ${p.length} étapes</p><ol class="mini-steps">${p.slice(0, 4).map(x => `<li><span>${esc(x.t)}</span></li>`).join('')}</ol></div>` : ''}
-      </div>
+        <div class="bdgs">${badges3(a)}</div></div>
+        <div class="swmore">
+          ${s.en_clair ? `<section><p class="k">En clair</p><p>${esc(short(s.en_clair, 480))}</p></section>` : ''}
+          ${ce(a) || s.invest_texte || s.prix_propose ? `<section class="swmoney">${ce(a) ? `<div><span class="k">Ce que paie l'entreprise</span><p>${ceB(a)} ${esc(a.cout_entreprise.detail || '')}</p></div>` : ''}${s.prix_propose ? `<div><span class="k">Prix à proposer</span><p>${esc(s.prix_propose)}</p></div>` : ''}${s.invest_texte ? `<div><span class="k">Ta mise de départ</span><p>${esc(s.invest_texte)}</p></div>` : ''}</section>` : ''}
+          ${p.length ? `<section class="swplan"><p class="k">Le plan en ${p.length} étapes</p><ol class="mini-steps">${p.map(x => `<li><span><b>${esc(x.t)}</b>${x.d ? ' ' + esc(short(x.d, 160)) : ''}</span></li>`).join('')}</ol></section>` : ''}
+          ${s.attention ? `<p class="swwarn">${esc(s.attention)}</p>` : ''}
+        </div>
+      </div><p class="swhint" aria-hidden="true">Fais défiler la carte pour voir plus ↓</p>
       <a class="swgo" href="#/aide/${esc(a.id)}" draggable="false">Voir le plan complet <span aria-hidden="true">→</span></a>
       <span class="stamp yes" aria-hidden="true">Intéressé</span><span class="stamp no" aria-hidden="true">Pas intéressé</span></article>`;
   }
@@ -293,7 +298,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
         <div><button type="button" class="round no" id="swno" aria-label="Pas intéressé" ${Q.length ? '' : 'disabled'}>✕</button><span aria-hidden="true">Pas intéressé</span></div>
         <div><button type="button" class="round undo" id="swun" aria-label="Annuler le dernier choix" ${SW.hist.length ? '' : 'disabled'}>↺</button><span aria-hidden="true">Annuler</span></div>
         <div><button type="button" class="round yes" id="swyes" aria-label="Ça m'intéresse" ${Q.length ? '' : 'disabled'}>♥</button><span aria-hidden="true">Ça m'intéresse</span></div>
-      </div><p class="note center kbd">Au clavier : flèche gauche ou flèche droite. Touche la carte pour ouvrir son plan.</p>`;
+      </div><p class="note center kbd">À la souris : attrape la carte et glisse-la à gauche ou à droite. Au clavier : flèches gauche et droite. Clique sur la carte pour ouvrir son plan, ou fais-la défiler pour lire les détails.</p>`;
     SW.prevNext = nx ? nx.id : null; SW.ret = '';
     fitCards(); bindDeck();
     const kb = document.querySelector('.bz.cards .kbd'); if (kb && !Q.length) kb.hidden = true;
@@ -302,24 +307,11 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
   }
   // Montre seulement les étapes du plan qui tiennent dans la carte (rien ne déborde).
   // Bas d'un élément dans sa carte, sans tenir compte des animations (transform) en cours.
-  const yb = (el, root) => { let y = el.offsetHeight, e = el; while (e && e !== root) { y += e.offsetTop; e = e.offsetParent; } return y; };
-  function fitCards(again) {
-    const kbd = document.querySelector('.bz.cards .kbd'); if (kbd && !again) kbd.hidden = false;
-    document.querySelectorAll('.sw').forEach(c => { const bd = c.querySelector('.swbody'); if (!bd) return;
-      const lim = yb(bd, c) - parseFloat(getComputedStyle(bd).paddingBottom), t = bd.querySelector('.swt'), ac = bd.querySelector('.swac'), st = bd.querySelector('.swst'), pl = bd.querySelector('.swplan');
-      if (ac) { ac.hidden = false; ac.classList.toggle('l3', t.offsetHeight < parseFloat(getComputedStyle(t).lineHeight) * 2.5);
-        // Petit écran : si les 3 cases (gain, temps, difficulté) ne tiennent pas, on retire l'accroche.
-        const bg = bd.querySelector('.bdgs'), lb = bg && bg.offsetHeight ? bg : st; c.classList.remove('t1', 't2'); if (lb && yb(lb, c) > lim) ac.hidden = true;
-        // Très petit écran : pour garder « Automatisable » visible, on resserre la carte (jauge, puis titre sur 1 ligne).
-        if (lb && yb(lb, c) > lim) c.classList.add('t1'); if (lb && yb(lb, c) > lim) c.classList.add('t2'); }
-      // Badges : on garde « Automatisable » (le 1er) et on retire ceux qui débordent à droite.
-      const bg = bd.querySelector('.bdgs'); if (bg) { const bs = [...bg.children]; bs.forEach(x => x.hidden = false); const r = bg.getBoundingClientRect().right; for (let i = bs.length - 1; i > 0 && bs[i].getBoundingClientRect().right > r + 1; i--) bs[i].hidden = true; }
-      if (!pl) return; const li = [...pl.querySelectorAll('li')]; li.forEach(x => x.hidden = false); pl.hidden = false;
-      for (let i = li.length - 1; i >= 0 && yb(li[i], c) > lim; i--) li[i].hidden = true;
-      if (li.filter(x => !x.hidden).length < 2) pl.hidden = true; });
-    // Sur ordinateur, si 2 étapes ne tiennent pas, on retire la ligne d'aide clavier (déjà dite plus haut) pour gagner de la place.
-    const tp = document.querySelector('.sw.top .swplan');
-    if (!again && kbd && tp && tp.hidden && tp.querySelectorAll('li').length >= 2 && matchMedia('(min-width: 861px)').matches) { kbd.hidden = true; fitCards(true); }
+  function fitCards() {
+    const kbd = document.querySelector('.bz.cards .kbd'); if (kbd && document.querySelector('.sw.top')) kbd.hidden = false;
+    // La carte défile : on ne coupe plus son contenu. On retire seulement les badges qui débordent à droite (on garde « Automatisable »).
+    document.querySelectorAll('.sw').forEach(c => { const bg = c.querySelector('.swmain .bdgs'); if (!bg) return; const bs = [...bg.children]; bs.forEach(x => x.hidden = false); const r = bg.getBoundingClientRect().right; for (let i = bs.length - 1; i > 0 && bs[i].getBoundingClientRect().right > r + 1; i--) bs[i].hidden = true;
+      const bd = c.querySelector('.swbody'), h = c.querySelector('.swhint'); if (bd && h) { const up = () => h.classList.toggle('off', bd.scrollTop > 20 || bd.scrollHeight - bd.clientHeight < 24); requestAnimationFrame(() => setTimeout(up, 60)); bd.onscroll = () => { bd.dataset.st = Date.now(); up(); }; } });
   }
   addEventListener('resize', () => { clearTimeout(fitCards.t); fitCards.t = setTimeout(() => fitCards(), 150); });
   function bindDeck() {
@@ -355,11 +347,14 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     if (!top) return;
     let x0 = null, y0 = 0, dx = 0, dy = 0;
     const set = (x, y) => { top.style.transform = `translate(${x}px,${y * .15}px) rotate(${x / 22}deg)`; top.style.setProperty('--yes', Math.max(0, Math.min(1, x / 100))); top.style.setProperty('--no', Math.max(0, Math.min(1, -x / 100))); deck.style.setProperty('--p', Math.min(1, Math.abs(x) / 140)); };
-    top.addEventListener('pointerdown', e => { if (e.button > 0 || e.target.closest('a,button')) return; x0 = e.clientX; y0 = e.clientY; dx = dy = 0; top.setPointerCapture(e.pointerId); top.classList.add('drag'); });
+    top.addEventListener('pointerdown', e => { if (e.button > 0 || e.target.closest('a,button')) return;
+      // Clic sur la barre de défilement de la carte : on laisse défiler, sans glisser.
+      const sb = e.target.closest('.swbody'); if (sb && e.pointerType === 'mouse' && sb.offsetWidth > sb.clientWidth && e.clientX > sb.getBoundingClientRect().left + sb.clientWidth) return; x0 = e.clientX; y0 = e.clientY; dx = dy = 0; top.setPointerCapture(e.pointerId); top.classList.add('drag'); });
     top.addEventListener('pointermove', e => { if (x0 == null) return; dx = e.clientX - x0; dy = e.clientY - y0; set(dx, dy); });
     const end = ev => { if (x0 == null) return; x0 = null; top.classList.remove('drag');
       if (Math.abs(dx) > 100) decide(dx > 0);
-      else { set(0, 0); top.style.transform = ''; if (ev.type === 'pointerup' && Math.abs(dx) < 6 && Math.abs(dy) < 6) location.hash = '#/aide/' + encodeURIComponent(top.dataset.id); } };
+      else { set(0, 0); top.style.transform = ''; const sb = top.querySelector('.swbody'), justScrolled = sb && Date.now() - (+sb.dataset.st || 0) < 350;
+        if (ev.type === 'pointerup' && !justScrolled && Math.abs(dx) < 6 && Math.abs(dy) < 6) location.hash = '#/aide/' + encodeURIComponent(top.dataset.id); } };
     top.addEventListener('pointerup', end); top.addEventListener('pointercancel', end);
   }
   function bindBusiness() {
