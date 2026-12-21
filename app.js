@@ -164,16 +164,18 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     <div class="kpis">${[[L.length, 'idées actives'], [top[0] ? eur(gMois(top[0])) : '—', 'par mois possibles avec l\'idée n° 1' + (top[0] && volTxt(top[0]) ? ' (' + volTxt(top[0]) + ')' : '')], [L.filter(a => (syn(a).habilitation || 0) >= 8).length, 'sans diplôme ni agrément'], (validees() ? [validees(), 'validées par l\'équipe'] : [L.filter(a => dfN(syn(a)) && dfN(syn(a)) <= 2).length, 'faciles pour débuter'])].map(([n, l], i) => `<div><b class="${i === 1 ? 'money' : ''}">${n}</b><span>${esc(l)}</span></div>`).join('')}</div></div></header>
     <section class="band" style="padding-top:0"><div class="wrap"><div class="h2row"><h2>Top 10</h2><a href="#/business/liste">Voir toute la liste →</a></div>
     <div class="opps" id="opps">${top.map(opp).join('')}</div>
-    <p class="note" style="margin-top:14px">Le score sur 100 résume l'intérêt de l'idée (<a href="#/guide">explication</a>) : 30 % gain, 20 % automatisation, 15 % sans habilitation, 15 % facilité pour un débutant, 10 % accessibilité, 10 % petite mise de départ. Gains estimés, à vérifier sur le terrain.</p></div></section>`;
+    <p class="note" style="margin-top:14px">Le score sur 100 résume l'intérêt de l'idée (<a href="#/guide">explication</a>) : 30 % gain, 20 % automatisation, 15 % sans habilitation, 15 % facilité pour un débutant, 10 % facilité à trouver des clients, 10 % petite mise de départ. Gains estimés, à vérifier sur le terrain.</p></div></section>`;
   }
 
   // ---------- Business : une seule page, deux affichages (cartes à glisser ou liste) ----------
-  let SW = { hist: [], prevNext: null, ret: '' };
+  let SW = { hist: [], prevNext: null, ret: '', redo: new Set() };
   const VIEW = () => ls.get('bview', 'cards') === 'list' ? 'list' : 'cards';
   const THC = { 'sante-securite': '#b03a2e', 'alternance-emploi': '#2b5ea8', 'formation': '#6a45ad', 'ecologie-energie': '#1d7650', 'numerique': '#0f6a85', 'innovation-rd': '#86379b', 'investissement-industrie': '#4a5568', 'export': '#9a4f0e', 'creation-reprise': '#a24d2a', 'handicap-inclusion': '#245f8c', 'autre': '#59636f' };
   const decided = id => A.some(r => r.aide_id === id && r.user_id === Sync.me && r.verdict);
   const pool = () => rows().filter(a => !closed(a) && !closR(a.id));
-  const queue = () => pool().filter(a => !decided(a.id));
+  const myNo = id => A.some(r => r.aide_id === id && r.user_id === Sync.me && r.verdict === 'non');
+  // « Revoir les idées écartées » remet ces idées dans le paquet ; ton avis reste tant que tu ne choisis pas à nouveau.
+  const queue = () => pool().filter(a => !decided(a.id) || SW.redo.has(a.id));
   const tpsC = b => String(b).replace(/^une demi-journée à /i, '½ à ').replace(/^une demi-journée/i, '½ journée');
   function swCard(a, cls) {
     const s = syn(a), g = gUnit(a), t = tps(s), d = dfN(s), m = gMois(a), p = plan(a);
@@ -231,10 +233,10 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const swl = document.querySelector('.swl'); if (swl) swl.hidden = !Q.length;
     const nf = ['q', 'th', 'st', 'dif', 'nat', 'val', 'hc', 'fav'].filter(k => k === 'q' ? F.q.trim() : F[k]).length;
     $('nf').textContent = nf ? `(${nf} actif${nf > 1 ? 's' : ''})` : '';
-    const top = Q[0], nx = Q[1];
+    const top = Q[0], nx = Q[1], nNo = Q.length ? 0 : all.filter(a => myNo(a.id)).length;
     const topCls = 'top' + (SW.ret ? ' ret-' + SW.ret : top && top.id === SW.prevNext ? ' promo' : '');
     z.innerHTML = `<div class="deck" id="deck">${Q.length ? (nx ? swCard(nx, 'next' + (nx.id !== SW.prevNext ? ' enter' : '')) : '') + swCard(top, topCls)
-      : `<div class="done"><h2>Tu as tout vu</h2><p>${all.length ? `Tu as vu les ${all.length} idées. Celles que tu as aimées sont dans <a href="#/suivi">Mon suivi</a>. Pour revoir une idée écartée, passe en vue Liste et ouvre-la.` : 'Aucune idée ne correspond à ces filtres.'}</p><button type="button" class="btn" data-view="list">Voir la liste</button></div>`}</div>
+      : `<div class="done"><h2>Tu as tout vu</h2><p>${all.length ? `Tu as vu les ${all.length} idées. Celles que tu as aimées sont dans <a href="#/suivi">Mon suivi</a>.${nNo ? ` Tu en as écarté ${nNo}.` : ''}` : 'Aucune idée ne correspond à ces filtres.'}</p><div class="row-btn">${nNo ? `<button type="button" class="btn pri" id="swreset">Revoir les idées écartées</button>` : ''}<button type="button" class="btn" data-view="list">Voir la liste</button></div></div>`}</div>
       <div class="sw-btns">
         <div><button type="button" class="round no" id="swno" aria-label="Pas intéressé" ${Q.length ? '' : 'disabled'}>✕</button><span aria-hidden="true">Pas intéressé</span></div>
         <div><button type="button" class="round undo" id="swun" aria-label="Annuler le dernier choix" ${SW.hist.length ? '' : 'disabled'}>↺</button><span aria-hidden="true">Annuler</span></div>
@@ -242,6 +244,8 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
       </div><p class="note center kbd">Au clavier : flèche gauche ou flèche droite. Touche la carte pour ouvrir son plan.</p>`;
     SW.prevNext = nx ? nx.id : null; SW.ret = '';
     fitCards(); bindDeck();
+    const kb = document.querySelector('.bz.cards .kbd'); if (kb && !Q.length) kb.hidden = true;
+    const rs = $('swreset'); if (rs) rs.onclick = () => { all.forEach(a => myNo(a.id) && SW.redo.add(a.id)); SW.hist = []; drawDeck(); toast('Les idées écartées sont de retour. Ton avis ne change que si tu choisis à nouveau.'); ($('swno') || app).focus(); };
   }
   // Montre seulement les étapes du plan qui tiennent dans la carte (rien ne déborde).
   // Bas d'un élément dans sa carte, sans tenir compte des animations (transform) en cours.
@@ -268,8 +272,8 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
       const c = deck.querySelector('.sw.top'); if (!c || c.dataset.busy) return; c.dataset.busy = 1;
       const id = c.dataset.id; c.classList.remove('drag'); c.style.transform = ''; c.classList.add(yes ? 'out-r' : 'out-l'); deck.style.setProperty('--p', 1);
       const prev = A.find(r => r.aide_id === id && r.user_id === Sync.me) || null;
-      SW.hist.push({ id, prev, fav: S[id] ? Object.assign({}, S[id]) : null, dir: yes ? 'r' : 'l' });
-      const r = { aide_id: id, user_id: Sync.me, nom: myName() || 'Moi', verdict: yes ? 'interesse' : 'non', interet: prev?.interet || (yes ? 4 : 0), commentaire: prev?.commentaire || '' };
+      SW.hist.push({ id, prev, fav: S[id] ? Object.assign({}, S[id]) : null, dir: yes ? 'r' : 'l', redo: SW.redo.delete(id) });
+      const r = { aide_id: id, user_id: Sync.me, nom: myName() || 'Moi', verdict: yes ? 'interesse' : 'non', interet: prev?.interet || 0, commentaire: prev?.commentaire || '' };
       A = A.filter(x => !(x.aide_id === id && x.user_id === Sync.me)).concat(r);
       Sync.saveAvis(r);
       if (yes) { S[id] = Object.assign({ aide_id: id, statut: 'a_etudier', note: '' }, S[id] || {}, { favori: true }); Sync.saveSuivi(S[id]); toast('Ajoutée à Mon suivi'); }
@@ -283,7 +287,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
       A = A.filter(x => !(x.aide_id === h.id && x.user_id === Sync.me)); const r = h.prev || { aide_id: h.id, user_id: Sync.me, nom: myName(), verdict: '', interet: 0, commentaire: '' };
       if (h.prev) A.push(h.prev); Sync.saveAvis(r);
       if (h.fav) { S[h.id] = h.fav; Sync.saveSuivi(h.fav); } else if (S[h.id]) { S[h.id].favori = false; Sync.saveSuivi(S[h.id]); }
-      SW.ret = h.dir; drawDeck();
+      if (h.redo) SW.redo.add(h.id); SW.ret = h.dir; drawDeck();
       $('swun').disabled ? $('swno')?.focus() : $('swun').focus();
     };
     document.onkeydown = e => {
@@ -339,7 +343,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
       ${need ? '<p class="note"><a href="#/connexion">Connecte-toi</a> pour donner ton avis.</p>' : `<div class="my"><h4>Mon avis${myName() ? ' (' + esc(myName()) + ')' : ''}</h4>
         ${myName() ? '' : `<label class="f" for="who">Je suis<select id="who"><option value="">Choisir…</option>${TEAM.map(n => `<option>${n}</option>`).join('')}<option value="Autre">Autre</option></select></label>`}
         <div class="seg sm" id="vd">${Object.entries(VD).filter(([k]) => k !== 'clos').map(([k, [l, c]]) => `<button type="button" class="${c}" data-v="${k}" aria-pressed="${mine.verdict === k}">${l}</button>`).join('')}</div>
-        <div class="rate" id="rate" role="group" aria-label="Intérêt">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}" aria-pressed="${n <= mine.interet}" aria-label="Intérêt ${n} sur 5">★</button>`).join('')}<span class="note">intérêt</span></div>
+        <div class="rate" id="rate" role="group" aria-label="Intérêt">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}" aria-pressed="${n <= mine.interet}" aria-label="Intérêt ${n} sur 5">${n <= mine.interet ? '★' : '☆'}</button>`).join('')}<span class="note">intérêt</span></div>
         <textarea id="cmt" placeholder="Un commentaire pour l'équipe (facultatif)" maxlength="1000">${esc(mine.commentaire)}</textarea>
         <button class="pri" id="sav" type="button">Enregistrer mon avis</button><span class="note" id="amsg"></span></div>`}
     </aside>`;
@@ -349,7 +353,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const st = { verdict: '', interet: 0 };
     const mine = A.find(r => r.aide_id === a.id && r.user_id === Sync.me); if (mine) Object.assign(st, { verdict: mine.verdict, interet: mine.interet });
     $('vd').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.verdict = st.verdict === b.dataset.v ? '' : b.dataset.v; $('vd').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === st.verdict)); });
-    $('rate').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.interet = +b.dataset.n === st.interet ? 0 : +b.dataset.n; $('rate').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.n <= st.interet)); });
+    $('rate').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.interet = +b.dataset.n === st.interet ? 0 : +b.dataset.n; $('rate').querySelectorAll('button').forEach(x => { x.setAttribute('aria-pressed', +x.dataset.n <= st.interet); x.textContent = +x.dataset.n <= st.interet ? '★' : '☆'; }); });
     $('sav').onclick = async () => {
       let nom = myName();
       if (!nom) { nom = $('who') ? $('who').value : ''; if (!nom) { $('amsg').textContent = 'Choisis ton prénom.'; return; } P = Object.assign({}, P || Sync.DEF_PREFS, { nom }); await Sync.savePrefs(P); }
@@ -446,7 +450,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     if (Sync.mode === 'cloud' && !Sync.user) return vLogin('Connecte-toi pour voir ton suivi.');
     return `<section class="band"><div class="wrap"><h1>Mon suivi</h1><p class="lede">Les aides sur lesquelles tu travailles, par étape. Change l'étape depuis la fiche de chaque aide.</p>
     ${items.length ? '' : '<p class="empty">Rien pour l\'instant. Dans <a href="#/business/cartes">Business</a>, clique sur ♥ ; ou ouvre une aide et clique sur « Suivre cette aide ».</p>'}
-    ${items.length ? `<div class="board">${ST.map(([k, l]) => { const its = items.filter(r => r.statut === k); return `<div class="col"><h3>${l}<span class="sub">${its.length}</span></h3>${its.map(r => { const a = byId(r.aide_id); return `<a class="mini" href="#/aide/${esc(a.id)}">${r.favori ? '<span class="star">★</span> ' : ''}<b>${esc(a.nom)}</b><div class="sub">${/^\d{4}-\d{2}-\d{2}/.test(a.date_limite || '') ? 'Date limite : ' + esc(fr(a.date_limite.slice(0, 10))) + ' · ' : ''}${stepsDone(a.id).length}/${plan(a).length} étapes faites${r.note ? ' · ' + esc(r.note.slice(0, 80)) : ''}</div></a>`; }).join('') || '<span class="empty">Aucune</span>'}</div>`; }).join('')}</div>` : ''}
+    ${items.length ? `<div class="board">${ST.map(([k, l]) => { const its = items.filter(r => r.statut === k); return `<div class="col"><h3>${l}<span class="sub">${its.length}</span></h3>${its.map(r => { const a = byId(r.aide_id); return `<a class="mini" href="#/aide/${esc(a.id)}">${r.favori ? '<span class="star">★</span> ' : ''}<b>${esc(a.nom)}</b><div class="sub">${/^\d{4}-\d{2}-\d{2}/.test(a.date_limite || '') ? 'Date limite : ' + esc(fr(a.date_limite.slice(0, 10))) + ' · ' : ''}${stepsDone(a.id).length}/${plan(a).length} étapes faites${r.note ? ' · ' + esc(r.note.slice(0, 80)) : ''}</div></a>`; }).join('') || '<span class="empty">Aucune</span>'}</div>`; }).join('')}</div>${ST.some(([k]) => !items.some(r => r.statut === k)) ? '<p class="note mob-only">Les étapes sans aide sont masquées.</p>' : ''}` : ''}
     <h2 style="margin-top:28px">Projets clos <span class="sub">${CL.length}</span></h2>${CL.length ? `<p class="note">Les projets déjà essayés par l'équipe. Ils restent visibles en grisé dans Business et sur l'Accueil. Ouvre-en un pour le rouvrir.</p>
     <div class="dead" id="clos-list">${CL.map(a => { const c = closR(a.id); return `<a href="#/aide/${esc(a.id)}"><b>${esc(fr(String(c.updated_at || '').slice(0, 10)) || '')}</b><span><b style="color:inherit;min-width:0">${esc(a.nom)}</b><br><span class="sub">Clos par ${esc(c.nom || 'un membre')}${c.commentaire ? ' : ' + esc(c.commentaire.slice(0, 120)) : ''}</span></span></a>`; }).join('')}</div>` : '<p class="note">Aucun projet clos pour l\'instant. Un projet déjà essayé se clôt depuis sa fiche (« Déjà essayé ? Clore ce projet »).</p>'}</div></section>`;
   }
@@ -518,7 +522,11 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const md = t => marked.parse(t.replace(/<[^>]*>/g, '')).replace(/<a\s+href="([^"]*)"/gi, (m0, u) => /^https:/i.test(u) ? `<a href="${u}" target="_blank" rel="noopener"` : /^#/.test(u) ? m0 : '<a');
     let html = '<p>Le guide n\'a pas pu être chargé.</p>';
     if (PB && window.marked) {
-      const parts = PB.replace(/business n°\s*(\d)/gi, 'Méthode $1').split(/^## /m).slice(1);
+      const parts = PB.replace(/\b(le|Le|du|au)\s+business n°\s*(\d)/g, (m, a, n) => ({ le: 'la', Le: 'La', du: 'de la', au: 'à la' })[a] + ' méthode ' + n)
+        .replace(/\b(aux|des|les)\s+business n°\s*(\d)/gi, '$1 méthodes $2')
+        .replace(/méthodes (\d) et n°\s*(\d)/g, 'méthodes $1 et $2')
+        .replace(/business n°\s*(\d) et n°\s*(\d)/gi, 'méthodes $1 et $2')
+        .replace(/business n°\s*(\d)/gi, (m, n) => 'Méthode ' + n).split(/^## /m).slice(1);
       html = `<p class="note">Ces fiches sont détaillées : ouvre seulement celle de l'idée que tu veux lancer.</p>` + parts.map((p, i) => { const nl = p.indexOf('\n'), t = (nl < 0 ? p : p.slice(0, nl)).trim(), body = nl < 0 ? '' : p.slice(nl + 1).replace(/^\s*---\s*$/gm, '');
         const sum = /^0\./.test(t) ? 'Les règles à connaître avant de commencer (statut, assurance, interdits)' : t.replace(/[*_`]/g, '');
         return `<details class="acc"><summary><h2>${esc(sum)}</h2></summary><div class="dl1 md0">${md(body)}</div></details>`; }).join('');
@@ -526,7 +534,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     return `<section class="band"><div class="wrap"><h1>Comment ça marche</h1><p class="lede">Ce site te propose des idées de petits business qui marchent grâce aux aides de l'État. Voici comment lire une carte, puis les méthodes pour démarrer.</p>
     <div class="md lire"><h2>Lire une carte</h2>
     <h3>Les 3 cases de chaque carte</h3><p><b>Le montant vert</b> : ce que tu touches par dossier ou par client, et une estimation par mois (par exemple « si 8 dossiers par mois »). <b>La durée</b> : ton temps de travail pour un client. <b>Automatisable /10</b> : la part que des outils (e-mails programmés, modèles) peuvent faire à ta place. Sur les cartes à glisser, la 3e case montre plutôt la <b>difficulté</b> pour un débutant.</p>
-    <h3>Le score sur 100</h3><p>Plus il est haut, plus l'idée est intéressante pour nous. Il mélange : 30 % le gain possible, 20 % ce qu'on peut automatiser, 15 % le fait de ne pas avoir besoin d'un diplôme ou d'un agrément (« habilitation »), 15 % la facilité pour un débutant, 10 % l'accessibilité, 10 % une petite mise de départ.</p>
+    <h3>Le score sur 100</h3><p>Plus il est haut, plus l'idée est intéressante pour nous. Il mélange : 30 % le gain possible, 20 % ce qu'on peut automatiser, 15 % le fait de ne pas avoir besoin d'un diplôme ou d'un agrément (« habilitation »), 15 % la facilité pour un débutant, 10 % la facilité à trouver et convaincre des clients (marché accessible), 10 % une petite mise de départ.</p>
     <h3>Les badges</h3><dl class="glo">
       <div><dt>Difficulté (pour un débutant)</dt><dd>À quel point c'est dur à lancer quand on n'y connaît rien : très facile, facile, moyenne, difficile, très difficile.</dd></div>
       <div><dt>Matériel / produit</dt><dd>Le client achète un équipement. Si c'est un business de lien, c'est le partenaire qui le vend : tu n'achètes rien (badge « Matériel vendu par un partenaire »).</dd></div>
