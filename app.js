@@ -372,12 +372,13 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     };
   }
 
+  function nbr(a) { let list = rows(); if (!list.some(x => x.id === a.id)) list = D.slice().sort(sortScore); const i = list.findIndex(x => x.id === a.id); return { list, i, prev: list[i - 1] || null, next: list[i + 1] || null }; }
   function vFiche(a) {
     const o = a.opportunite || {}, p = a.prestataire_requis || {}, s = S[a.id] || { aide_id: a.id, statut: 'a_etudier', favori: false, note: '' }, y = syn(a), cl = closed(a);
     const dl = /^\d{4}-\d{2}-\d{2}/.test(a.date_limite || '') ? daysTo(a.date_limite.slice(0, 10)) : null;
     const n = avisOf(a.id).length, pl = plan(a), done = stepsDone(a.id);
     return `<div class="fiche"><div class="fm">
-    <header class="band"><a href="#/business" id="back">← Retour</a>
+    <header class="band"><div class="fnav"><a href="#/business" id="back">← Retour</a>${(n => n.list.length > 1 ? `<nav class="pn" aria-label="Business précédent ou suivant">${n.prev ? `<a class="btn sm" id="prevb" href="#/aide/${esc(n.prev.id)}" title="${esc(n.prev.nom)}">‹ Précédent</a>` : '<span class="btn sm" aria-disabled="true">‹ Précédent</span>'}<span class="pos">${n.i + 1} / ${n.list.length}</span>${n.next ? `<a class="btn sm" id="nextb" href="#/aide/${esc(n.next.id)}" title="${esc(n.next.nom)}">Suivant ›</a>` : '<span class="btn sm" aria-disabled="true">Suivant ›</span>'}</nav>` : '')(nbr(a))}</div>
     <p class="tag" style="margin-top:12px">${cl ? '' : 'N° ' + esc(y.rang) + ' · '}${esc(TH[a.thematique] || a.thematique)} · <span class="st ${stc(a.statut)}">${esc(a.statut)}</span>${dl != null && dl >= 0 ? ` · Date limite dans ${dl} j` : ''}</p>
     <h1>${esc(a.nom)}</h1><p class="big">${esc(y.accroche || '')}</p>
     <div class="fhead">${ring(cl ? 0 : y.score_global, true)}${stats(a, true)}</div>
@@ -427,6 +428,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     catch (_) { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast(okMsg || 'Copié'); } catch (e) { toast('Copie impossible'); } ta.remove(); }
   }
   function bindFiche(a) {
+    document.onkeydown = e => { if (!location.hash.startsWith('#/aide/') || /input|textarea|select/i.test(e.target.tagName) || e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowRight' && $('nextb')) location.hash = $('nextb').getAttribute('href'); if (e.key === 'ArrowLeft' && $('prevb')) location.hash = $('prevb').getAttribute('href'); };
     const rr = () => { const y = scrollY; route(); scrollTo(0, y); };
     if ($('closbtn')) { $('closbtn').onclick = () => { $('closf').hidden = false; $('closbtn').hidden = true; $('closc').focus(); }; $('closno').onclick = () => { $('closf').hidden = true; $('closbtn').hidden = false; }; $('closok').onclick = async () => { await setClos(a.id, true, $('closc').value.trim().slice(0, 1000)); rr(); }; }
     $('back').onclick = e => { if (NAV > 0) { e.preventDefault(); history.back(); } };

@@ -371,3 +371,7 @@ main:has(.bz.cards){padding-bottom:0}
 .deck:has(>.done){flex:none;min-height:0;height:auto}
 .deck>.done{position:static;min-height:0;height:auto;padding:32px 24px}
 .deck>.done .row-btn{justify-content:center;margin-top:6px}
+
+.fnav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pn{display:flex;align-items:center;gap:8px}.pn .pos{font-size:14px;color:var(--mute);min-width:52px;text-align:center}
+.pn [aria-disabled=true]{opacity:.45;pointer-events:none}
