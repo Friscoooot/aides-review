@@ -20,7 +20,7 @@
   const ceB = a => ce(a) ? `<span class="bdg ${CE[ce(a)][1]}">${CE[ce(a)][0]}</span>` : '';
   const link = s => /^https:\/\//.test(s?.url || '') ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.titre || s.url)}</a>` : esc(s?.titre || '');
 
-  let D = [], S = {}, P = null, PB = null, auth = { state: 'local' }, F = Object.assign({ q: '', th: '', st: '', srt: 'score', nat: '', dif: '', ct: '', cat: '', fav: false, val: false, hc: false }, ls.get('filters', {}));
+  let D = [], S = {}, P = null, PB = null, auth = { state: 'local' }, F = Object.assign({ q: '', th: '', st: '', srt: 'score', nat: '', dif: '', ct: '', cat: '', mod: '', na: false, fav: false, val: false, hc: false }, ls.get('filters', {}));
   const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); };
   const live = () => D.filter(a => a.statut !== 'fermée');
   const byId = id => D.find(a => a.id === id);
@@ -59,6 +59,7 @@
   // ---------- Carte d'identité : catégorie, réussite, marché (champs optionnels de synthese) ----------
   const CAT = Object.assign(Object.create(null), { service: 'Service', materiel: 'Matériel', revente: 'Revente', formation: 'Formation', en_ligne: 'En ligne', mise_en_relation: 'Mise en relation' });
   // Catégorie fournie par les données, sinon déduite des anciens champs (nature, lien).
+  const MOD = { service: a => syn(a).nature === 'service', materiel: a => syn(a).nature === 'produit', revente: a => !!(syn(a).invest_revente_texte || syn(a).categorie === 'revente'), relation: a => !!(syn(a).lien || syn(a).categorie === 'mise_en_relation') };
   const catK = a => { const s = syn(a); if (CAT[s.categorie]) return s.categorie; return s.lien ? 'mise_en_relation' : s.nature === 'produit' ? 'materiel' : s.nature === 'service' ? 'service' : ''; };
   const catTag = (a, cls) => { const k = catK(a); return k ? `<span class="cat c-${k}${cls ? ' ' + cls : ''}">${CAT[k]}</span>` : ''; };
   // Ce que le client achète (nature) + badge Revente : met en avant le vrai type de business, surtout pour les « mise en relation ».
@@ -301,11 +302,11 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const qs = `<label class="f" for="q">Rechercher<input id="q" type="search" placeholder="FIPU, apprentissage, CEE…"></label>`;
     const srt = `<label class="f" for="srt">${v === 'cards' ? 'Ordre des cartes' : 'Trier par'}<select id="srt"><option value="score">Score global</option><option value="gain">Gain mensuel</option><option value="auto">Automatisation</option><option value="facile">Le plus facile</option><option value="hab">Sans habilitation</option><option value="acc">Accessibilité</option><option value="reu">Meilleur taux de réussite</option><option value="date">Date limite</option><option value="nom">Nom</option></select></label>`;
     const ct = `<label class="f" for="ct">Coût pour l'entreprise<select id="ct"><option value="">Toutes les aides</option><option value="aucun">Rien à payer</option><option value="partiel">L'entreprise paie une part</option></select></label>`;
-    return { qs, srt, ct, f: `<label class="f" for="th">Thème<select id="th"><option value="">Tous</option>${opts}</select></label>
+    const ess = `<div class="fess"><label class="f" for="mod"><span class="fessl">Type de business</span><select id="mod"><option value="">Tous les types</option><option value="revente">Revente (tu achètes et revends)</option><option value="relation">Mise en relation (commission ou prix fixe)</option><option value="service">Service</option><option value="materiel">Matériel</option></select></label><label class="chk" for="na"><input id="na" type="checkbox"> Sans aucun avis<span class="flong"> (ni de toi, ni de l'équipe)</span></label></div>`;
+    return { ess, qs, srt, ct, f: `<label class="f" for="th">Thème<select id="th"><option value="">Tous</option>${opts}</select></label>
     <label class="f" for="st">Statut<select id="st"><option value="">Tous</option><option value="ouverte">Ouverte</option><option value="à venir">À venir</option><option value="à confirmer">À confirmer</option><option value="fermée">Fermée</option></select></label>
     <label class="f" for="dif">Difficulté<select id="dif"><option value="">Toutes</option><option value="2">Facile ou très facile</option><option value="3">Jusqu'à moyenne</option><option value="4">Jusqu'à difficile</option></select></label>
     <label class="f" for="cat">Catégorie<select id="cat"><option value="">Toutes</option>${Object.entries(CAT).map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></label>
-    <label class="f" for="nat">Type<select id="nat"><option value="">Tous</option><option value="produit">Matériel / produit</option><option value="service">Service / formation / en ligne</option><option value="lien">Business de lien</option></select></label>
     <label class="chk"><input id="val" type="checkbox"> Validées par l'équipe</label>
     <label class="chk"><input id="hc" type="checkbox"> Masquer les projets clos</label>
     <label class="chk"><input id="fav" type="checkbox"> Mes aides suivies</label>` };
@@ -315,13 +316,13 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const head = `<div class="bhead"><h1>Business</h1>${QUI() ? quiSel() : ''}<div class="vt" role="group" aria-label="Affichage des idées"><button type="button" data-view="cards" aria-pressed="${v === 'cards'}"><i class="ic-cards" aria-hidden="true"></i>Cartes</button><button type="button" data-view="list" aria-pressed="${v === 'list'}"><i class="ic-list" aria-hidden="true"></i>Liste</button></div></div>`;
     if (!(Sync.mode === 'cloud' && !Sync.user) && !QUI()) return `<section class="band bz"><div class="wrap">${head}<div class="whocard"><p class="tag">Étape 1</p><h2>Qui es-tu ?</h2><p class="lede">Tes choix (♥ ou ✕) deviennent ton avis pour l'équipe. Choisis ton prénom : cet appareil s'en souviendra. Tu pourras le changer avec « Je suis », en haut de cette page.</p>${whoBtns('big')}</div></div></section>`;
     if (v === 'list') return `<section class="band bz"><div class="wrap">${head}<p class="lede">Toutes les idées, de la plus intéressante à la moins intéressante. Change le tri selon ce qui compte pour toi.</p>
-    <div class="bar">${ff.qs}${ff.srt}${ff.ct}<span class="count" id="cnt" aria-live="polite"></span>
-    <details class="filt" id="filt"${matchMedia('(max-width: 860px)').matches ? '' : ' open'}><summary>Filtres <span id="nf"></span></summary><div class="fbody">${ff.f}</div></details></div>
+    <div class="bar">${ff.ess}<span class="count" id="cnt" aria-live="polite"></span>
+    <details class="filt" id="filt"><summary>Filtres avancés <span id="nf"></span></summary><div class="fbody">${ff.qs}${ff.srt}${ff.ct}${ff.f}</div></details></div>
     <div class="opps" id="lr"></div></div></section>`;
     if (Sync.mode === 'cloud' && !Sync.user) return `<section class="band bz"><div class="wrap">${head}</div></section>` + vLogin('Connecte-toi pour trier les idées.');
     return `<section class="band bz cards"><div class="wrap">${head}
       <p class="swl">Glisse à droite (♥) si l'idée t'intéresse : elle va dans Mon suivi. Glisse à gauche (✕) sinon. Ton choix apparaît aussi dans l'avis de l'équipe. <span id="nleft" class="nleft"></span></p>
-      <div class="swbar"><details class="filt" id="filt"><summary>Filtres<span class="flong"> et recherche</span> <span id="nf"></span></summary><div class="fbody">${ff.qs}${ff.srt}${ff.ct}${ff.f}</div></details><span class="count" id="cnt" aria-live="polite"></span></div>
+      <div class="swbar">${ff.ess}<details class="filt" id="filt"><summary>Filtres avancés <span id="nf"></span></summary><div class="fbody">${ff.qs}${ff.srt}${ff.ct}${ff.f}</div></details><span class="count" id="cnt" aria-live="polite"></span></div>
       <div class="prog" aria-hidden="true"><i id="progb"></i></div>
       <div class="deckz" id="deckz"></div></div></section>`;
   }
@@ -332,7 +333,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     $('progb').style.width = (all.length ? seen / all.length * 100 : 0) + '%';
     $('nleft').textContent = Q.length ? `${Q.length} idée${Q.length > 1 ? 's' : ''} restante${Q.length > 1 ? 's' : ''}.` : '';
     const swl = document.querySelector('.swl'); if (swl) swl.hidden = !Q.length;
-    const nf = ['q', 'th', 'st', 'dif', 'nat', 'ct', 'cat', 'val', 'hc', 'fav'].filter(k => k === 'q' ? F.q.trim() : F[k]).length;
+    const nf = ['q', 'srt', 'th', 'st', 'dif', 'ct', 'cat', 'val', 'hc', 'fav'].filter(k => k === 'q' ? F.q.trim() : k === 'srt' ? F.srt !== 'score' : F[k]).length;
     $('nf').textContent = nf ? `(${nf} actif${nf > 1 ? 's' : ''})` : '';
     const top = Q[0], nx = Q[1], nNo = Q.length ? 0 : all.filter(a => myNo(a.id)).length;
     const topCls = 'top' + (SW.ret ? ' ret-' + SW.ret : top && top.id === SW.prevNext ? ' promo' : '');
@@ -347,7 +348,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     SW.prevNext = nx ? nx.id : null; SW.ret = '';
     fitCards(); bindDeck();
     const kb = document.querySelector('.bz.cards .kbd'); if (kb && !Q.length) kb.hidden = true;
-    const cf = $('swclear'); if (cf) cf.onclick = () => { Object.assign(F, { q: '', th: '', st: '', nat: '', dif: '', ct: '', cat: '', fav: false, val: false, hc: false }); ls.set('filters', F); ['q', 'th', 'st', 'nat', 'dif', 'ct', 'cat'].forEach(i => $(i) && ($(i).value = '')); ['fav', 'val', 'hc'].forEach(i => $(i) && ($(i).checked = false)); drawDeck(); toast('Filtres retirés.'); ($('swno') || app).focus(); };
+    const cf = $('swclear'); if (cf) cf.onclick = () => { Object.assign(F, { q: '', th: '', st: '', nat: '', dif: '', ct: '', cat: '', mod: '', na: false, fav: false, val: false, hc: false }); ls.set('filters', F); ['q', 'th', 'st', 'nat', 'dif', 'ct', 'cat', 'mod'].forEach(i => $(i) && ($(i).value = '')); ['fav', 'val', 'hc', 'na'].forEach(i => $(i) && ($(i).checked = false)); drawDeck(); toast('Filtres retirés.'); ($('swno') || app).focus(); };
     const rs = $('swreset'); if (rs) rs.onclick = () => { all.forEach(a => myNo(a.id) && SW.redo.add(a.id)); SW.hist = []; drawDeck(); toast('Les idées écartées sont de retour. Ton avis ne change que si tu choisis à nouveau.'); ($('swno') || app).focus(); };
   }
   // Montre seulement les étapes du plan qui tiennent dans la carte (rien ne déborde).
@@ -359,6 +360,30 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
       const bd = c.querySelector('.swbody'), h = c.querySelector('.swhint'); if (bd && h) { const up = () => h.classList.toggle('off', bd.scrollTop > 20); requestAnimationFrame(() => setTimeout(up, 60)); bd.onscroll = () => { bd.dataset.st = Date.now(); up(); }; } });
   }
   addEventListener('resize', () => { clearTimeout(fitCards.t); fitCards.t = setTimeout(() => fitCards(), 150); });
+  // Après chaque glissement : petite boîte pour écrire son avis (facultatif, ne bloque pas les cartes suivantes).
+  const RVP = new WeakMap();
+  function askReview(r, yes) {
+    const old = $('rvbox'); if (old) old.querySelector('form').requestSubmit();
+    const a = byId(r.aide_id); if (!a) return;
+    const box = document.createElement('div'); box.id = 'rvbox'; box.className = 'rvbox ' + (yes ? 'yes' : 'no'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Ton avis sur ce business');
+    box.innerHTML = `<form><p class="rvt"><b>${yes ? '♥ Intéressé' : '✕ Pas intéressé'}</b> · ${esc(a.nom.length > 60 ? a.nom.slice(0, 58) + '…' : a.nom)}</p>
+      <label class="f" for="rvtxt">Ton avis pour l'équipe<textarea id="rvtxt" maxlength="1000" rows="3" placeholder="${yes ? 'Pourquoi ça t\'intéresse ? Ex. je connais des boulangers, facile à démarcher' : 'Pourquoi pas ? Ex. trop de concurrence, besoin d\'un agrément'}"></textarea></label>
+      <p class="rvi"><em>Ton avis est vital : il aide les autres membres à choisir, et l'IA s'en sert pour adapter ses conseils et ses plans d'action.</em></p>
+      <div class="row-btn"><button type="submit" class="btn pri sm">Enregistrer l'avis</button><button type="button" class="btn sm" data-skip>Passer</button></div></form>`;
+    document.body.appendChild(box);
+    const ta = box.querySelector('textarea'); ta.value = r.commentaire || '';
+    const close = () => { const inBox = box.contains(document.activeElement); box.remove(); const y = $('swyes'); if (y && inBox) y.focus(); };
+    const save = async () => { const t = ta.value.trim().slice(0, 1000); close();
+      if (t === (r.commentaire || '')) return;
+      r.commentaire = t; const cur = A.find(x => x.aide_id === r.aide_id && isMine(x)); if (cur) cur.commentaire = t;
+      await RVP.get(r); const ok = await Sync.saveAvis(cur || r);
+      toast(ok === false ? 'Avis non envoyé : vérifie ta connexion puis réessaie depuis la fiche.' : 'Avis enregistré pour l\'équipe.'); };
+    box.querySelector('form').addEventListener('submit', e => { e.preventDefault(); save(); });
+    // « Passer » ou Échap : rien n'est perdu, un texte déjà tapé est enregistré.
+    const skip = () => ta.value.trim() ? save() : close();
+    box.querySelector('[data-skip]').addEventListener('click', skip);
+    box.addEventListener('keydown', e => { if (e.key === 'Escape') skip(); });
+  }
   function bindDeck() {
     const deck = $('deck'); if (!deck) return;
     const top = deck.querySelector('.sw.top');
@@ -369,7 +394,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
       SW.hist.push({ id, prev, fav: S[id] ? Object.assign({}, S[id]) : null, dir: yes ? 'r' : 'l', redo: SW.redo.delete(id) });
       const r = { aide_id: id, user_id: Sync.me, nom: myName(), verdict: yes ? 'interesse' : 'non', interet: prev?.interet || 0, commentaire: prev?.commentaire || '' };
       A = A.filter(x => !(x.aide_id === id && isMine(x))).concat(r);
-      Sync.saveAvis(r);
+      RVP.set(r, Sync.saveAvis(r)); if (!/^\[CLOS\]/.test(r.commentaire || '')) askReview(r, yes);
       if (yes) { S[id] = Object.assign({ aide_id: id, statut: 'a_etudier', note: '' }, S[id] || {}, { favori: true }); Sync.saveSuivi(S[id]); toast('Ajoutée à Mon suivi'); }
       else toast('Idée écartée. ↺ pour annuler.');
       const kb = document.activeElement && document.activeElement.id;
@@ -377,7 +402,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     };
     $('swyes').onclick = () => decide(true); $('swno').onclick = () => decide(false);
     $('swun').onclick = () => {
-      const h = SW.hist.pop(); if (!h) return;
+      const h = SW.hist.pop(); if (!h) return; $('rvbox')?.remove();
       A = A.filter(x => !(x.aide_id === h.id && isMine(x))); const r = h.prev || { aide_id: h.id, user_id: Sync.me, nom: myName(), verdict: '', interet: 0, commentaire: '' };
       if (h.prev) A.push(h.prev); Sync.saveAvis(r);
       if (h.fav) { S[h.id] = h.fav; Sync.saveSuivi(h.fav); } else if (S[h.id]) { S[h.id].favori = false; Sync.saveSuivi(S[h.id]); }
@@ -408,16 +433,17 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     if (!['score', 'gain', 'auto', 'facile', 'hab', 'acc', 'reu', 'date', 'nom'].includes(F.srt)) F.srt = 'score';
     const redraw = () => VIEW() === 'list' ? drawRows() : drawDeck();
     if (F.ct && !isCE(F.ct)) F.ct = '';
-    if (!Object.hasOwn(CAT, F.cat || '')) F.cat = '';
-    ['q', 'th', 'st', 'srt', 'nat', 'dif', 'ct', 'cat'].forEach(i => { $(i).value = F[i]; $(i).addEventListener('input', () => { F[i] = $(i).value; ls.set('filters', F); redraw(); }); });
-    ['fav', 'val', 'hc'].forEach(i => { $(i).checked = !!F[i]; $(i).addEventListener('change', () => { F[i] = $(i).checked; ls.set('filters', F); redraw(); }); });
+    if (!Object.hasOwn(CAT, F.cat || '')) F.cat = ''; if (!MOD[F.mod]) F.mod = '';
+    ['q', 'th', 'st', 'srt', 'dif', 'ct', 'cat', 'mod'].forEach(i => { $(i).value = F[i]; $(i).addEventListener('input', () => { F[i] = $(i).value; ls.set('filters', F); redraw(); }); });
+    { const fd = $('filt'); if (fd) fd.addEventListener('toggle', () => { const fb = fd.querySelector('.fbody'); if (!fb) return; if (fd.open && getComputedStyle(fb).position === 'fixed') { const t = Math.round(fd.querySelector('summary').getBoundingClientRect().bottom + 6); fb.style.top = t + 'px'; fb.style.maxHeight = `calc(100svh - ${t}px - var(--tb,56px) - 12px)`; } else { fb.style.top = ''; fb.style.maxHeight = ''; } }); }
+    F.nat = ''; ['fav', 'val', 'hc', 'na'].forEach(i => { $(i).checked = !!F[i]; $(i).addEventListener('change', () => { F[i] = $(i).checked; ls.set('filters', F); redraw(); }); });
     if ($('lr')) bindOpps($('lr'));
     redraw();
   }
 
   function rows() {
     const q = F.q.trim().toLowerCase();
-    const r = D.filter(a => (!F.th || a.thematique === F.th) && (!F.st || a.statut === F.st) && (!F.dif || (syn(a).difficulte || 5) <= +F.dif) && (!F.hc || !closR(a.id)) && (!F.nat || (F.nat === 'lien' ? syn(a).lien : syn(a).nature === F.nat)) && (!F.ct || ce(a) === F.ct) && (!F.cat || catK(a) === F.cat) && (!F.fav || S[a.id]?.favori) && (!F.val || avisOf(a.id).some(x => x.verdict === 'valide')) && (!q || [a.nom, a.financeur, a.montant_resume, a.beneficiaires, a.id, syn(a).accroche].join(' ').toLowerCase().includes(q)));
+    const r = D.filter(a => (!F.th || a.thematique === F.th) && (!F.st || a.statut === F.st) && (!F.dif || (syn(a).difficulte || 5) <= +F.dif) && (!F.hc || !closR(a.id)) && (!F.nat || (F.nat === 'lien' ? syn(a).lien : syn(a).nature === F.nat)) && (!F.ct || ce(a) === F.ct) && (!F.cat || catK(a) === F.cat) && (!F.mod || !MOD[F.mod] || MOD[F.mod](a)) && (!F.na || !avisOf(a.id).length) && (!F.fav || S[a.id]?.favori) && (!F.val || avisOf(a.id).some(x => x.verdict === 'valide')) && (!q || [a.nom, a.financeur, a.montant_resume, a.beneficiaires, a.id, syn(a).accroche].join(' ').toLowerCase().includes(q)));
     const k = { gain: a => gMois(a), auto: a => syn(a).automatisation || 0, hab: a => syn(a).habilitation || 0, facile: a => 6 - (syn(a).difficulte || 5), acc: a => acc(a), reu: a => reu(a)?.t ?? -1 }[F.srt];
     if (F.srt === 'nom') r.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
     else if (F.srt === 'date') r.sort((a, b) => (/^\d/.test(a.date_limite || '') ? a.date_limite : '9').localeCompare(/^\d/.test(b.date_limite || '') ? b.date_limite : '9'));
@@ -429,7 +455,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const r = rows();
     const on = r.filter(a => !closed(a) && !closR(a.id)).length, offN = r.length - on;
     $('cnt').textContent = `${on} idée${on > 1 ? 's' : ''} active${on > 1 ? 's' : ''}${offN ? ` · ${offN} fermée${offN > 1 ? 's' : ''} ou close${offN > 1 ? 's' : ''}` : ''}`;
-    const nf = ['th', 'st', 'dif', 'nat', 'cat'].filter(k => F[k]).length + ['val', 'hc', 'fav'].filter(k => F[k]).length;
+    const nf = ['th', 'st', 'dif', 'ct', 'cat'].filter(k => F[k]).length + (F.q.trim() ? 1 : 0) + (F.srt !== 'score' ? 1 : 0) + ['val', 'hc', 'fav'].filter(k => F[k]).length;
     if ($('nf')) $('nf').textContent = nf ? `(${nf} actif${nf > 1 ? 's' : ''})` : '';
     $('lr').innerHTML = r.length ? r.map(opp).join('') : '<p class="pad empty">Aucune aide ne correspond à ces filtres.</p>';
   }
@@ -797,12 +823,13 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
   const SY = new Map(); let lastH = location.hash, NAV = 0;
   window.addEventListener('scroll', () => { SY.set(lastH, scrollY); }, { passive: true });
   function route() {
+    { const rb = $('rvbox'); if (rb) rb.querySelector('form').requestSubmit(); }
     if (location.hash.startsWith('#/aide/')) SY.delete(location.hash);
     lastH = location.hash;
     const h = location.hash.replace(/^#\/?/, '');
     const [path, qs] = h.split('?');
     let [v, id] = path.split('/');
-    if (qs && v === 'business') { const u = new URLSearchParams(qs); Object.assign(F, { q: '', th: '', st: '', nat: '', dif: '', ct: '', cat: '', fav: false, val: false, hc: false }); if (Object.hasOwn(CAT, u.get('cat') || '')) F.cat = u.get('cat'); if (['produit', 'service', 'lien'].includes(u.get('nat'))) F.nat = u.get('nat'); if (isCE(u.get('ct'))) F.ct = u.get('ct'); if (u.get('val')) F.val = true; ls.set('filters', F); }
+    if (qs && v === 'business') { const u = new URLSearchParams(qs); Object.assign(F, { q: '', th: '', st: '', nat: '', dif: '', ct: '', cat: '', mod: '', na: false, fav: false, val: false, hc: false }); if (Object.hasOwn(CAT, u.get('cat') || '')) F.cat = u.get('cat'); if (MOD[u.get('mod')]) F.mod = u.get('mod'); if (['produit', 'service', 'lien'].includes(u.get('nat'))) F.mod = { produit: 'materiel', service: 'service', lien: 'relation' }[u.get('nat')]; if (isCE(u.get('ct'))) F.ct = u.get('ct'); if (u.get('val')) F.val = true; ls.set('filters', F); }
     if (['aides', 'decouvrir', 'business'].includes(v)) {
       const m = v === 'aides' || id === 'liste' ? 'list' : v === 'decouvrir' || id === 'cartes' ? 'cards' : '';
       if (m) ls.set('bview', m);

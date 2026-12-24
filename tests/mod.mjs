@@ -1,0 +1,57 @@
+import { chromium } from 'playwright-core';
+import fs from 'fs';
+const D = JSON.parse(fs.readFileSync('/home/user/app/data/aides.json','utf8'));
+const b = await chromium.launch({executablePath:'/usr/bin/google-chrome'});
+const ok=(c,m)=>{console.log((c?'OK ':'FAIL ')+m); if(!c) process.exitCode=1;};
+for (const [w,h] of [[1280,900],[375,780]]) {
+  const p = await b.newPage({viewport:{width:w,height:h},serviceWorkers:'block'}); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+  await p.route('**/config.js', r=>r.fulfill({contentType:'text/javascript',body:'window.APP_CONFIG={SUPABASE_URL:"",SUPABASE_KEY:"",VAPID_PUBLIC_KEY:""};'}));
+  await p.addInitScript(()=>{ try{ if(!localStorage.getItem('qui')) localStorage.setItem('qui','Reda'); }catch(_){} });
+  await p.route(/fonts\.(googleapis|gstatic)/, r=>r.abort());
+  await p.goto('http://localhost:8765/#/business/liste'); await p.waitForSelector('#lr .opp');
+  const all = await p.locator('#lr .opp').count();
+  ok(await p.locator('#mod').isVisible() && await p.locator('#na').isVisible(), `${w}px filtres essentiels visibles (Type, Sans avis)`);
+  ok(!(await p.locator('#th').isVisible()) && (await p.locator('#filt > summary').innerText()).includes('Filtres avancés'), `${w}px autres filtres repliés derrière « Filtres avancés »`);
+  ok(await p.locator('#nat').count()===0, `${w}px ancien filtre Type en double supprimé`);
+  await p.selectOption('#mod','revente'); await p.waitForTimeout(400);
+  const rv = await p.locator('#lr .opp').count();
+  const expRv = D.filter(a=>a.synthese.invest_revente_texte||a.synthese.categorie==='revente').length;
+  ok(rv===expRv, `${w}px Revente : ${rv} (attendu ${expRv})`);
+  await p.selectOption('#mod','relation'); await p.waitForTimeout(400);
+  const rl = await p.locator('#lr .opp').count();
+  const expRl = D.filter(a=>a.synthese.lien||a.synthese.categorie==='mise_en_relation').length;
+  ok(rl===expRl, `${w}px Mise en relation : ${rl} (attendu ${expRl})`);
+  await p.selectOption('#mod',''); await p.check('#na'); await p.waitForTimeout(400);
+  const na = await p.locator('#lr .opp').count(); ok(na===all, `${w}px Sans avis (aucun avis en local) : ${na}`);
+  await p.click('#lr .opp h3 a'); await p.waitForSelector('#avis'); await p.click('#avis button:has-text("Validé")').catch(()=>{}); await p.waitForTimeout(300);
+  const sv = p.locator('#avis button:has-text("Enregistrer")'); if (await sv.count()) await sv.click(); await p.waitForTimeout(300);
+  await p.goto('http://localhost:8765/#/business/liste'); await p.waitForSelector('#lr .opp');
+  ok(await p.locator('#na').isChecked() && (await p.locator('#lr .opp').count())===all-1, `${w}px un business avec avis disparaît de « Sans avis » (${await p.locator('#lr .opp').count()})`);
+  await p.uncheck('#na');
+  await p.goto('http://localhost:8765/#/business/cartes'); await p.waitForTimeout(800);
+  ok(await p.locator('#mod').isVisible() && await p.locator('#na').isVisible(), `${w}px essentiels visibles en vue Cartes`);
+  await p.click('#filt > summary'); await p.waitForTimeout(300); ok(await p.locator('#th').isVisible() && await p.locator('#srt').isVisible() && await p.locator('#q').isVisible(), `${w}px Filtres avancés : thème, tri, recherche`);
+  await p.click('#filt > summary'); await p.waitForTimeout(200);
+  ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), `${w}px pas de défilement horizontal`);
+  await p.screenshot({path:`/home/user/tests/mod-${w}.png`});
+  // Boîte d'avis après un glissement
+  const id1 = await p.locator('.sw.top').getAttribute('data-id');
+  await p.click('#swyes'); await p.waitForSelector('#rvbox');
+  ok((await p.locator('#rvbox em').innerText()).includes('vital'), `${w}px boîte d'avis après glissement, avec la phrase en italique`);
+  await p.waitForTimeout(3000); await p.screenshot({path:`/home/user/tests/rv-${w}.png`});
+  await p.fill('#rvtxt','Je connais des clients'); await p.click('#rvbox button[type=submit]'); await p.waitForTimeout(300);
+  ok(await p.locator('#rvbox').count()===0, `${w}px boîte fermée après Enregistrer`);
+  await p.goto('http://localhost:8765/#/aide/'+id1); await p.waitForSelector('#avis'); await p.waitForTimeout(300);
+  ok((await p.locator('#avis').innerText()).includes('Je connais des clients'), `${w}px avis écrit visible dans la fiche`);
+  await p.goto('http://localhost:8765/#/business/cartes'); await p.waitForTimeout(800);
+  await p.click('#swno'); await p.waitForSelector('#rvbox'); ok(!(await p.evaluate(()=>document.activeElement?.id==='rvtxt')), `${w}px pas de focus forcé dans la boîte (flèches du clavier OK)`);
+  await p.click('#rvbox [data-skip]'); await p.waitForTimeout(200);
+  ok(await p.locator('#rvbox').count()===0, `${w}px bouton Passer`);
+  { const idk = await p.locator('.sw.top').getAttribute('data-id'); await p.click('#swno'); await p.waitForSelector('#rvbox'); await p.fill('#rvtxt','Texte pas perdu'); await p.keyboard.press('Escape'); await p.waitForTimeout(400);
+    ok(await p.locator('#rvbox').count()===0 && await p.evaluate(id=>JSON.parse(localStorage.getItem('aides:avis')||'[]').some(x=>x.aide_id===id&&x.commentaire==='Texte pas perdu'), idk), `${w}px Échap avec texte tapé : l'avis est gardé`); }
+  await p.click('#swno'); await p.waitForSelector('#rvbox'); await p.click('#swun'); await p.waitForTimeout(400);
+  ok(await p.locator('#rvbox').count()===0, `${w}px Annuler ferme aussi la boîte`);
+  ok(errs.length===0, `${w}px pas d'erreur JS ${errs.join(' | ')}`);
+  await p.close();
+}
+await b.close();

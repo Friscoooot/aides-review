@@ -711,3 +711,37 @@ abbr.gls:focus-visible{outline:2px solid var(--acc2);outline-offset:1px;border-r
 @media(max-width:860px){.fiche{padding-bottom:calc(150px + env(safe-area-inset-bottom))}}
 .ppm span{min-width:0;max-width:100%}.ppm .ppv{font-style:normal;min-width:0;overflow-wrap:anywhere}
 .ppm>span{display:block}.ppm>span>i{display:inline-block;margin-right:6px}
+
+/* Filtres essentiels (toujours visibles) + bouton « Filtres avancés » (24/12) */
+.fess{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.fess label.f{display:flex;flex-direction:row;align-items:center;color:var(--ink);gap:8px;margin:0;font-weight:600;font-size:14px}
+.fess select{min-height:38px;border-radius:999px;padding:4px 12px;max-width:62vw;width:auto}
+.fess .chk{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:4px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);font-size:14px;cursor:pointer}
+.swbar{flex-wrap:wrap}
+@media(max-width:600px){.fess{width:100%}.fess label.f{flex:1 1 100%}.fess label.f select{flex:1;max-width:none}.swbar .count{margin-left:auto}}
+
+/* Boîte d'avis après un glissement (24/12) */
+.rvbox{position:fixed;left:50%;transform:translateX(-50%);top:16px;width:min(520px,calc(100vw - 20px));z-index:60;background:var(--panel);border:1px solid var(--rule);border-left:5px solid #2f9e6b;border-radius:16px;box-shadow:0 18px 40px -12px rgba(16,24,40,.45);padding:12px 14px;animation:rvin .18s ease-out}
+.rvbox.no{border-left-color:#c2553a}
+.rvbox .rvt{margin:0 0 8px;font-size:14px;line-height:1.35}
+.rvbox label.f{display:block;font-size:13px;font-weight:600;margin:0 0 8px}
+.rvbox textarea{width:100%;margin-top:4px;font:inherit;font-size:15px;border-radius:10px;padding:8px}
+.rvbox .row-btn{display:flex;gap:8px;justify-content:flex-end}
+@keyframes rvin{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(max-width:860px){.rvbox{top:calc(var(--hh,52px) + 8px)}}
+.rvbox .rvi{margin:0 0 10px;font-size:13px;color:var(--mute);line-height:1.4}
+@media(max-width:600px){
+ .bz.cards>.wrap{grid-template-rows:auto auto auto minmax(0,1fr)}
+ .bz.cards .swbar{display:contents}
+ .bz.cards .swbar .filt{grid-column:2;grid-row:1;justify-self:end;align-self:center}
+ .bz.cards .swbar .fess{grid-column:1/-1;grid-row:2;flex-wrap:nowrap;gap:6px;margin-top:8px;width:auto}
+ .bz.cards .swbar .fess label.f{flex:1 1 auto;min-width:0}.bz.cards .swbar .fess .fessl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .bz.cards .swbar .fess select{min-height:34px;font-size:14px;width:100%}
+ .bz.cards .swbar .fess .chk{min-height:34px;white-space:nowrap;flex:none;padding:2px 10px}.bz.cards .swbar .fess .flong{display:none}
+ .bz.cards .swbar .count{grid-column:1/-1;grid-row:3;justify-self:end;margin:2px 0 0}
+ .bz.cards .prog{grid-row:3;margin:10px 0 6px;max-width:calc(100% - 60px)}
+ .bz.cards .deckz{grid-row:4}
+}
+.fess label.f select{width:auto;min-width:210px;flex:none}@media(max-width:600px){.bz.cards .swbar .fess label.f select{width:100%;min-width:0;flex:1}}
+@media(min-width:601px){.fess label.f select{max-width:280px}.swbar{flex-wrap:nowrap}.swbar .fess{flex-wrap:nowrap}}
+@media(max-width:600px){.fess label.f select{min-width:0;width:100%;flex:1;max-width:none}.fess .chk{white-space:normal}}

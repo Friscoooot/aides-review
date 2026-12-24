@@ -35,10 +35,10 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  await p.goto(B+'#/aides'); await p.waitForSelector('#lr .opp'); ok(await p.evaluate(()=>location.hash)==='#/business',name+' alias #/aides -> #/business');
  ok(await p.locator('.vt [data-view="list"]').getAttribute('aria-pressed')==='true',name+' vue Liste active');
  const n=await p.locator('#lr .opp').count(); ok(n===75,name+' classement '+n+' aides');
- await p.fill('#q','apprenti'); await p.waitForTimeout(150); const m=await p.locator('#lr .opp').count(); ok(m>0&&m<n,name+' recherche "apprenti" -> '+m);
+ await p.evaluate(()=>{document.getElementById('filt').open=true}); await p.fill('#q','apprenti'); await p.waitForTimeout(150); const m=await p.locator('#lr .opp').count(); ok(m>0&&m<n,name+' recherche "apprenti" -> '+m);
  await p.fill('#q','');
  // Coût pour l'entreprise : deux catégories, filtre visible et badge sur chaque aide.
- ok(await p.locator('.bar #ct').isVisible(),name+' filtre « Coût pour l\'entreprise » visible sans ouvrir les filtres');
+ ok(await p.locator('.bar #mod').isVisible()&&await p.locator('.bar #na').isVisible()&&await p.locator('.bar #ct').isVisible(),name+' filtres essentiels visibles, « Coût pour l\'entreprise » dans Filtres avancés');
  ok(await p.locator('#lr .opp .bdg.free').count()+await p.locator('#lr .opp .bdg.ce').count()===75,name+' badge de coût sur les 75 aides');
  await p.selectOption('#ct','aucun'); await p.waitForTimeout(150); { const g=await p.locator('#lr .opp').count(); ok(g===12&&await p.locator('#lr .opp .bdg.ce').count()===0,name+' filtre « Rien à payer » -> '+g); }
  await p.selectOption('#ct','partiel'); await p.waitForTimeout(150); { const g=await p.locator('#lr .opp').count(); ok(g===63&&await p.locator('#lr .opp .bdg.ce').count()===63,name+' filtre « L\'entreprise paie une part » -> '+g); }
@@ -47,7 +47,7 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  { const h=await p.locator('#lr .opp >> nth=0 >> .exp').evaluate(e=>e.getBoundingClientRect().height); ok(h>100,name+' dépliage stratégie ('+Math.round(h)+'px)'); }
  await p.selectOption('#srt','auto'); await p.waitForTimeout(150);
  const autos=await p.locator('#lr .opp:not(.cl) .st1:nth-child(4) b').allInnerTexts(); const v=autos.map(t=>parseInt(t)); ok(v.every((x,i)=>i===0||v[i-1]>=x),name+' tri automatisation');
- await p.selectOption('#srt','score');
+ await p.selectOption('#srt','score'); await p.evaluate(()=>{document.getElementById('filt').open=false});
  const first=await p.locator('#lr .opp h3 a').first().getAttribute('href');
  await p.goto(B+first); await p.waitForSelector('#seg');
  ok(await p.locator('#plan > li').count()>=5,name+' plan étape par étape ('+await p.locator('#plan > li').count()+')');
@@ -97,7 +97,7 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
      ok(await p.locator('.sw.top').getAttribute('data-id')!==id0&&(await p.evaluate(()=>location.hash)).startsWith('#/business'),name+' glisser à la souris vers la gauche = carte suivante');
      await p.click('#swun'); await p.waitForTimeout(500); ok(await p.locator('.sw.top').getAttribute('data-id')===id0,name+' annuler après le glisser à la souris'); }
    else { const s1=await p.evaluate(()=>{const b=document.querySelector('.sw.top .swbody');b.scrollTop=200;return b.scrollTop;}); ok(s1>0,name+' la carte défile sur petit écran'); await p.evaluate(()=>{document.querySelector('.sw.top .swbody').scrollTop=0}); } }
- { const c0=await p.locator('#cnt').innerText(); await p.evaluate(()=>{document.getElementById('filt').open=true}); await p.selectOption('#nat','produit'); await p.waitForTimeout(150); const c1=await p.locator('#cnt').innerText(); ok(c0!==c1,name+' filtre Type appliqué aux cartes ('+c0+' -> '+c1+')'); await p.selectOption('#nat',''); await p.evaluate(()=>{document.getElementById('filt').open=false}); }
+ { const c0=await p.locator('#cnt').innerText(); await p.evaluate(()=>{document.getElementById('filt').open=true}); await p.selectOption('#mod','materiel'); await p.waitForTimeout(150); const c1=await p.locator('#cnt').innerText(); ok(c0!==c1,name+' filtre Type appliqué aux cartes ('+c0+' -> '+c1+')'); await p.selectOption('#mod',''); await p.evaluate(()=>{document.getElementById('filt').open=false}); }
  const first2=await p.locator('#deck .sw.top').getAttribute('data-id');
  await p.screenshot({path:`/home/user/tests/${name}-decouvrir.png`});
  await p.click('#swyes'); await p.waitForTimeout(700);
