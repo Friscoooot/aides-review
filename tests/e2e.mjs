@@ -34,15 +34,15 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  ok(await p.locator('.bhead #quisel').count()===1,name+' « Je suis » dans l\'en-tête de Business');
  await p.goto(B+'#/aides'); await p.waitForSelector('#lr .opp'); ok(await p.evaluate(()=>location.hash)==='#/business',name+' alias #/aides -> #/business');
  ok(await p.locator('.vt [data-view="list"]').getAttribute('aria-pressed')==='true',name+' vue Liste active');
- const n=await p.locator('#lr .opp').count(); ok(n===74,name+' classement '+n+' aides');
+ const n=await p.locator('#lr .opp').count(); ok(n===75,name+' classement '+n+' aides');
  await p.fill('#q','apprenti'); await p.waitForTimeout(150); const m=await p.locator('#lr .opp').count(); ok(m>0&&m<n,name+' recherche "apprenti" -> '+m);
  await p.fill('#q','');
  // Coût pour l'entreprise : deux catégories, filtre visible et badge sur chaque aide.
  ok(await p.locator('.bar #ct').isVisible(),name+' filtre « Coût pour l\'entreprise » visible sans ouvrir les filtres');
- ok(await p.locator('#lr .opp .bdg.free').count()+await p.locator('#lr .opp .bdg.ce').count()===74,name+' badge de coût sur les 74 aides');
+ ok(await p.locator('#lr .opp .bdg.free').count()+await p.locator('#lr .opp .bdg.ce').count()===75,name+' badge de coût sur les 75 aides');
  await p.selectOption('#ct','aucun'); await p.waitForTimeout(150); { const g=await p.locator('#lr .opp').count(); ok(g===12&&await p.locator('#lr .opp .bdg.ce').count()===0,name+' filtre « Rien à payer » -> '+g); }
- await p.selectOption('#ct','partiel'); await p.waitForTimeout(150); { const g=await p.locator('#lr .opp').count(); ok(g===62&&await p.locator('#lr .opp .bdg.ce').count()===62,name+' filtre « L\'entreprise paie une part » -> '+g); }
- await p.selectOption('#ct',''); await p.waitForTimeout(150); ok(await p.locator('#lr .opp').count()===74,name+' filtre coût retiré');
+ await p.selectOption('#ct','partiel'); await p.waitForTimeout(150); { const g=await p.locator('#lr .opp').count(); ok(g===63&&await p.locator('#lr .opp .bdg.ce').count()===63,name+' filtre « L\'entreprise paie une part » -> '+g); }
+ await p.selectOption('#ct',''); await p.waitForTimeout(150); ok(await p.locator('#lr .opp').count()===75,name+' filtre coût retiré');
  await p.click('#lr .opp >> nth=0 >> .more'); await p.waitForTimeout(500);
  { const h=await p.locator('#lr .opp >> nth=0 >> .exp').evaluate(e=>e.getBoundingClientRect().height); ok(h>100,name+' dépliage stratégie ('+Math.round(h)+'px)'); }
  await p.selectOption('#srt','auto'); await p.waitForTimeout(150);
