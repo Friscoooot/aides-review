@@ -52,13 +52,13 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  await p.goto(B+first); await p.waitForSelector('#seg');
  ok(await p.locator('#plan > li').count()>=5,name+' plan étape par étape ('+await p.locator('#plan > li').count()+')');
  ok((await p.locator('#claude').getAttribute('href')).startsWith('https://claude.ai/new?q='),name+' bouton Lancer avec Claude');
- await p.check('#plan input[data-i="0"]'); ok(await p.locator('#plan > li.done').count()===1,name+' étape cochée');
+ if(await p.locator('#s-pas').count()) await p.click('#s-pas > summary'); await p.check('#plan input[data-i="0"]'); ok(await p.locator('#plan > li.done').count()===1,name+' étape cochée');
  ok(await p.locator('details.acc').count()>=3,name+' sections de détails');
  ok(await p.locator('#follow').isVisible(),name+' bouton Suivre en haut de fiche');
  { const pg=await ctx.newPage(); await pg.route('**/config.js',r=>r.fulfill({contentType:'text/javascript',body:'window.APP_CONFIG={SUPABASE_URL:"",SUPABASE_KEY:"",VAPID_PUBLIC_KEY:""};'})); pg.on('pageerror',e=>errs.push(name+': '+e.message));
    await pg.goto(B+'#/aide/opco-pdc-moins-50'); await pg.waitForSelector('#avis');
    ok(await pg.locator('#avis .rc').count()===1&&(await pg.locator('#avis .rc').innerText()).includes('Reda'),name+' réponse de Claude à l\'avis de Reda');
-   ok((await pg.locator('#plan').innerText()).includes('Choisis une formation qui se vend'),name+' étape ajoutée au plan suite à l\'avis');
+   ok((await pg.locator('#plan').textContent()).includes('Choisis une formation qui se vend'),name+' étape ajoutée au plan suite à l\'avis');
    await pg.goto(B+'#/aide/subvention-prevention-chutes'); await pg.waitForSelector('#avis'); await pg.waitForTimeout(200);
    ok(await pg.locator('.objs > div').count()===3&&await pg.locator('.objs').isVisible(),name+' objections des clients visibles dans la fiche');
    if(name==='mobile') await pg.screenshot({path:'/tmp/reponses-mobile.png',fullPage:true}); await pg.close(); }
@@ -82,7 +82,7 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  await p.selectOption('#quisel','Reda'); await p.waitForTimeout(300);
  const fabv=await p.locator('#fab').evaluate(e=>getComputedStyle(e).display!=='none'); ok(name==='desktop'?!fabv:fabv,name+' bouton avis flottant '+(fabv?'présent':'absent'));
  if(name!=='desktop'){ await p.evaluate(()=>scrollTo(0,0)); await p.waitForTimeout(400); ok(!(await p.locator('#fab').isVisible()),name+' bouton avis caché en haut de fiche');
-  await p.locator('#plan > li').nth(2).scrollIntoViewIfNeeded(); await p.waitForTimeout(400); ok(await p.locator('#fab').isVisible(),name+' bouton avis visible dans le plan'); }
+  await p.locator((await p.locator('#pplan').count())?'#pplan > li':'#plan > li').nth(2).scrollIntoViewIfNeeded(); await p.waitForTimeout(400); ok(await p.locator('#fab').isVisible(),name+' bouton avis visible dans le plan'); }
  await p.screenshot({path:`/home/user/tests/${name}-fiche.png`,fullPage:name==='desktop'});
  // Découvrir
  await p.goto(B+'#/business'); await p.click('.vt [data-view="cards"]'); await p.waitForSelector('#deck .sw.top');
