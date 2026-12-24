@@ -730,18 +730,45 @@ abbr.gls:focus-visible{outline:2px solid var(--acc2);outline-offset:1px;border-r
 @keyframes rvin{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
 @media(max-width:860px){.rvbox{top:calc(var(--hh,52px) + 8px)}}
 .rvbox .rvi{margin:0 0 10px;font-size:13px;color:var(--mute);line-height:1.4}
-@media(max-width:600px){
- .bz.cards>.wrap{grid-template-rows:auto auto auto minmax(0,1fr)}
- .bz.cards .swbar{display:contents}
- .bz.cards .swbar .filt{grid-column:2;grid-row:1;justify-self:end;align-self:center}
- .bz.cards .swbar .fess{grid-column:1/-1;grid-row:2;flex-wrap:nowrap;gap:6px;margin-top:8px;width:auto}
- .bz.cards .swbar .fess label.f{flex:1 1 auto;min-width:0}.bz.cards .swbar .fess .fessl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
- .bz.cards .swbar .fess select{min-height:34px;font-size:14px;width:100%}
- .bz.cards .swbar .fess .chk{min-height:34px;white-space:nowrap;flex:none;padding:2px 10px}.bz.cards .swbar .fess .flong{display:none}
- .bz.cards .swbar .count{grid-column:1/-1;grid-row:3;justify-self:end;margin:2px 0 0}
- .bz.cards .prog{grid-row:3;margin:10px 0 6px;max-width:calc(100% - 60px)}
- .bz.cards .deckz{grid-row:4}
-}
 .fess label.f select{width:auto;min-width:210px;flex:none}@media(max-width:600px){.bz.cards .swbar .fess label.f select{width:100%;min-width:0;flex:1}}
 @media(min-width:601px){.fess label.f select{max-width:280px}.swbar{flex-wrap:nowrap}.swbar .fess{flex-wrap:nowrap}}
 @media(max-width:600px){.fess label.f select{min-width:0;width:100%;flex:1;max-width:none}.fess .chk{white-space:normal}}
+
+/* Téléphone, vue Cartes : tout sur UNE ligne (24/12, demande de Reda) */
+@media(max-width:600px){
+ .bz.cards .swbar{flex-wrap:nowrap;gap:5px;overflow-x:auto;scrollbar-width:none}
+ .bz.cards .swbar::-webkit-scrollbar{display:none}
+ .bz.cards .swbar .fess{flex-wrap:nowrap;gap:5px;width:auto;margin:0;flex:0 1 auto;min-width:0}
+ .bz.cards .swbar .fess label.f{flex:0 1 auto;min-width:0}
+ .bz.cards .swbar .fess .fessl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .bz.cards .swbar .fess label.f select{min-height:34px;font-size:13px;width:92px;min-width:0;flex:none;padding:2px 22px 2px 8px}
+ .bz.cards .swbar .fess .chk{min-height:34px;white-space:nowrap;flex:none;padding:2px 8px;font-size:13px;gap:4px}
+ .bz.cards .swbar .fess .flong{display:none}
+ .bz.cards .swbar .filt{flex:none}
+ .bz.cards .swbar .filt summary{padding:4px 10px;font-size:13px}
+ .bz.cards .swbar .filt summary .fadv{display:none}
+ .bz.cards .swbar .count{display:none}
+}
+@media(max-width:600px){
+ .bz.cards .vt button{padding:4px 7px}
+ .bz.cards .bhead .qui select{padding:2px 20px 2px 7px;font-size:13px}
+ .bz.cards .bhead .qui > span:first-child,.bz.cards .bhead .qui .lbl{display:none}
+ .bz.cards .swbar .fess label.f select{width:84px}
+}
+.qui-m{display:none}
+@media(max-width:600px){
+ .bz.cards .bhead .qui{display:none}
+ .bz.cards .qui-m{display:block;width:100%}.bz.cards .qui-m .qui{display:flex;align-items:center;gap:8px}.bz.cards .qui-m select{width:auto!important}
+ .bz.cards .swbar .fess label.f{flex:none}
+ .bz.cards .swbar .fess label.f select{width:80px}
+ .bz.cards .swbar .fess .chk{padding:2px 8px}
+}
+@media(max-width:600px){
+ .bz.cards .swbar .fess label.f select{width:88px;font-size:13px;padding:2px 18px 2px 8px;background-position:right 6px center}
+ .bz.cards .swbar .fess .chk{font-size:13px;padding:2px 8px;gap:5px}
+ .bz.cards .swbar .fess .chk input{width:16px;height:16px;margin:0}
+ .bz.cards .swbar .filt{margin:0}
+}
+@media(max-width:600px){.bz.cards .swbar .fess label.f select{width:84px}.bz.cards .swbar .fess .chk{padding:2px 7px;gap:4px}.bz.cards .swbar .filt summary{padding:4px 9px}}
+@media(max-width:350px){.bz.cards .swbar .fess label.f select{width:72px}}
+.fess .fessl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.fess label.f select{min-width:0;width:auto}
