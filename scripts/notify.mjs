@@ -63,7 +63,10 @@ export function telegramText(evs, app = APP) {
   if (evs.length > 4) lines.push(`… et ${evs.length - 4} autre(s) : <a href="${h(app + '#/nouveautes')}">toutes les nouveautés</a>`);
   return lines.join('\n\n');
 }
+// Reda (25/12) : Telegram seulement pour les business où l'entreprise cliente ne paie rien (coût inconnu = pas de message).
+export const gratuit = evs => evs.filter(e => e.a.cout_entreprise?.categorie === 'aucun');
 async function telegram(evs) {
+  evs = gratuit(evs);
   const T = env.TELEGRAM_BOT_TOKEN; if (!T || !evs.length) return;
   const api = m => 'https://api.telegram.org/bot' + T + '/' + m;
   let chat = env.TELEGRAM_CHAT_ID;
@@ -96,7 +99,7 @@ async function main() {
   }
   console.log(`Mode ${MODE} : ${events.length} événement(s) dans la base.`);
   if (MODE === 'test') {
-    const top = cur.filter(a => (a.synthese?.score_global || 0) > 0).sort((x, y) => y.synthese.score_global - x.synthese.score_global).slice(0, 3).map(a => ({ a, kind: 'new' }));
+    const top = cur.filter(a => (a.synthese?.score_global || 0) > 0 && a.cout_entreprise?.categorie === 'aucun').sort((x, y) => y.synthese.score_global - x.synthese.score_global).slice(0, 3).map(a => ({ a, kind: 'new' }));
     await telegram(top);
     return;
   }
