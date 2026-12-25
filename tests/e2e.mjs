@@ -114,7 +114,7 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  await p.goto(B+'#/suivi'); await p.waitForTimeout(200); ok(await p.locator('.board .mini').count()===2,name+' tableau de suivi'); ok(/commun à l'équipe/.test(await p.locator('.note.shared').innerText()),name+' suivi commun signalé');
  await p.goto(B+'#/nouveautes'); await p.waitForTimeout(200); ok(await p.locator('.dead a').count()>10,name+' nouveautés');
  await p.goto(B+'#/alertes'); await p.waitForTimeout(300); ok(await p.locator('h1').innerText().then(t=>/Alertes|Comptes/.test(t)),name+' alertes');
- await p.goto(B+'#/plus'); await p.waitForTimeout(200); ok(await p.locator('.plus a').count()===3,name+' page Plus');
+ await p.goto(B+'#/plus'); await p.waitForTimeout(200); ok(await p.locator('.plus a').count()===4,name+' page Plus');
  if(name==='mobile'){ ok(await p.locator('#tabs a[data-v="plus"]').isVisible(),name+' onglet Plus visible'); }
  await p.goto(B+'#/guide'); await p.waitForSelector('.guide details.acc',{timeout:8000}); ok(await p.locator('.guide details.acc').count()>3,name+' guide replié par parties');
  for (const r of ['#/','#/business/liste','#/business/cartes','#/decouvrir',first]) { await p.goto(B+r); await p.waitForTimeout(400); const ow=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1); ok(!ow,name+' pas de défilement horizontal '+r); }

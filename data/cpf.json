@@ -1,0 +1,227 @@
+[
+ {
+  "id": "cpf-excel-tosa",
+  "titre": "Excel, du niveau débutant au niveau pratique",
+  "en_clair": "La personne apprend à faire des tableaux et des calculs utiles au travail. Elle paie avec son CPF parce qu'Excel est demandé dans beaucoup de métiers de bureau.",
+  "duree_heures": 20,
+  "prix_moyen": 1500,
+  "prix_note": "Prix conseillé : le CPF ne paie pas plus de 1 500 € pour ce type de certification.",
+  "gain_texte": "Environ 400 à 800 € par personne avec un formateur payé ; plus si tu donnes les cours toi-même. Examen (90 € HT) et publicité déjà retirés.",
+  "simplicite": 5,
+  "rapidite": 3,
+  "automatisation": 4,
+  "certification": "TOSA Excel (RS7256), propriété d'Isograd. Examen en ligne d'une heure.",
+  "obstacles": [
+   "Qualiopi (certificat de qualité), pas encore obtenu",
+   "Accord écrit du propriétaire de la certification (« habilitation »)",
+   "Inscription sur Mon Compte Formation : jusqu'à 2 mois de réponse",
+   "Coût et conditions du partenariat Isograd : à demander",
+   "L'apprenant paie 150 € (sauf exceptions). Un supplément est voté pour 2027, montant pas encore fixé",
+   "Beaucoup de concurrents",
+   "Interdit de démarcher les gens pour leur CPF (téléphone, SMS, réseaux sociaux)"
+  ],
+  "demande": "Forte : environ 20 000 dossiers CPF pour Excel comptés sur 2025-2026 (marque de l'examen non précisée), à 2 359 € en moyenne.",
+  "gain_est_une_estimation": true,
+  "verifie_le": "2026-12-25",
+  "sources": [
+   {
+    "titre": "Examen TOSA Excel RS7256 - HUB Formation",
+    "url": "https://www.hubformation.com/certification-tosa-excel_TOSA-EX.html"
+   },
+   {
+    "titre": "Prix d'une formation CPF en 2026 (données Caisse des Dépôts)",
+    "url": "https://macalculatriceenligne.com/etudes/prix-formation-cpf-2026/"
+   },
+   {
+    "titre": "Formations à distance et CPF",
+    "url": "https://up-academie.com/formations-a-distance-cpf/"
+   }
+  ]
+ },
+ {
+  "id": "cpf-ia-generative",
+  "titre": "Utiliser l'IA (ChatGPT) au travail",
+  "en_clair": "La personne apprend à gagner du temps avec l'IA : écrire, résumer, préparer des images. Elle paie avec son CPF car le sujet est très recherché.",
+  "duree_heures": 20,
+  "prix_moyen": 1500,
+  "prix_note": "Prix conseillé : le CPF ne paie pas plus de 1 500 € pour ce type de certification.",
+  "gain_texte": "Environ 600 à 1 000 € par personne, après l'examen, le jury et la publicité.",
+  "simplicite": 4,
+  "rapidite": 1,
+  "automatisation": 3,
+  "certification": "RS6776 (InKréa) est la plus répandue. Autres : RS7311 (Creactifs), RS7344 (Webmarketing & Co'm), RS7232 (CCI France).",
+  "obstacles": [
+   "Qualiopi (certificat de qualité), pas encore obtenu",
+   "Accord écrit du propriétaire de la certification (« habilitation »)",
+   "Inscription sur Mon Compte Formation : jusqu'à 2 mois de réponse",
+   "InKréa demande 2 ans d'ancienneté et d'être déjà sur Mon Compte Formation : voir d'abord les autres",
+   "Au moins 8 h de cours en direct chez InKréa",
+   "Le formateur doit avoir la certification lui-même (InKréa)",
+   "L'apprenant paie 150 € (sauf exceptions). Un supplément est voté pour 2027, montant pas encore fixé",
+   "Interdit de démarcher les gens pour leur CPF (téléphone, SMS, réseaux sociaux)"
+  ],
+  "demande": "Forte, mais 774 formations sont déjà en vente sur ces certifications.",
+  "gain_est_une_estimation": true,
+  "verifie_le": "2026-12-25",
+  "sources": [
+   {
+    "titre": "Certifications IA 2026 : codes, prix, validité",
+    "url": "https://comparateur-cpf.fr/articles/certification-ia"
+   },
+   {
+    "titre": "Conditions partenaires InKréa",
+    "url": "https://www.inkrea-certifications.fr/formulaire-partenaires"
+   }
+  ]
+ },
+ {
+  "id": "cpf-arabe-pro",
+  "titre": "Arabe professionnel en visio",
+  "en_clair": "La personne apprend à travailler en arabe avec un professeur en visio. Elle paie avec son CPF pour un vrai projet de travail (clients, voyages d'affaires, expatriation).",
+  "duree_heures": 20,
+  "prix_moyen": 1500,
+  "prix_note": "Prix conseillé : le CPF ne paie pas plus de 1 500 € pour ce type de certification.",
+  "gain_texte": "Environ 350 à 750 € par personne avec un professeur payé. Les 2 à 5 premiers élèves remboursent le partenariat.",
+  "simplicite": 3,
+  "rapidite": 3,
+  "automatisation": 2,
+  "certification": "LILATE arabe (RS7319), propriété de Lingueo, valable jusqu'au 24/09/2030. Examen en visio.",
+  "obstacles": [
+   "Qualiopi (certificat de qualité), pas encore obtenu",
+   "Accord écrit du propriétaire de la certification (« habilitation »)",
+   "Inscription sur Mon Compte Formation : jusqu'à 2 mois de réponse",
+   "Partenariat : 1 500 € HT la première année, puis 500 € HT par an",
+   "Un vrai professeur est obligatoire : 100 % en ligne sans professeur refusé",
+   "Le parcours doit viser le niveau B1 : pas idéal pour un grand débutant",
+   "Le projet doit être professionnel, pas seulement culturel ou religieux",
+   "L'apprenant paie 150 € (sauf exceptions). Un supplément est voté pour 2027, montant pas encore fixé",
+   "Interdit de démarcher les gens pour leur CPF (téléphone, SMS, réseaux sociaux)"
+  ],
+  "demande": "Ciblée. Aucun chiffre fiable trouvé pour l'arabe seul ; les langues font 11 % des dossiers CPF en 2025.",
+  "gain_est_une_estimation": true,
+  "verifie_le": "2026-12-25",
+  "sources": [
+   {
+    "titre": "Tarifs partenaires LILATE",
+    "url": "https://help.lilate.org/fr/article/quels-sont-les-tarifs-associes-a-un-partenariat-avec-lilate-1mf6e4m/"
+   },
+   {
+    "titre": "Devenir partenaire LILATE",
+    "url": "https://help.lilate.org/fr/article/comment-faire-une-demande-pour-devenir-partenaire-lilate-e0wb4p/"
+   },
+   {
+    "titre": "Fiche RS7319",
+    "url": "https://loop-formations.fr/certifications-rs/test-daptitude-a-travailler-en-arabe-lilate-rs7319.html"
+   },
+   {
+    "titre": "Arabe et CPF",
+    "url": "https://cpformation.com/cpf-darabe/"
+   }
+  ]
+ },
+ {
+  "id": "cpf-anglais-pro",
+  "titre": "Anglais professionnel en visio",
+  "en_clair": "La personne améliore son anglais pour le travail avec un professeur en visio. Elle paie avec son CPF car l'anglais aide à trouver un emploi ou à évoluer.",
+  "duree_heures": 20,
+  "prix_moyen": 1500,
+  "prix_note": "Prix conseillé : le CPF ne paie pas plus de 1 500 € pour ce type de certification.",
+  "gain_texte": "Environ 400 à 800 € par personne, avec un professeur payé à l'heure.",
+  "simplicite": 3,
+  "rapidite": 2,
+  "automatisation": 3,
+  "certification": "LanguageCert Test of English (RS6633), propriété de LanguageCert.",
+  "obstacles": [
+   "Qualiopi (certificat de qualité), pas encore obtenu",
+   "Accord écrit du propriétaire de la certification (« habilitation »)",
+   "Inscription sur Mon Compte Formation : jusqu'à 2 mois de réponse",
+   "LanguageCert vérifie le professeur, le programme et la qualité",
+   "L'apprenant paie 150 € (sauf exceptions). Un supplément est voté pour 2027, montant pas encore fixé",
+   "Prix du partenariat non publié : à demander",
+   "Concurrence très forte",
+   "Interdit de démarcher les gens pour leur CPF (téléphone, SMS, réseaux sociaux)"
+  ],
+  "demande": "Très forte : c'est la première langue du CPF. Ex. TOEIC : environ 24 000 dossiers comptés sur 2025-2026.",
+  "gain_est_une_estimation": true,
+  "verifie_le": "2026-12-25",
+  "sources": [
+   {
+    "titre": "LanguageCert - organismes de formation",
+    "url": "https://www.languagecert.org/fr/cpf-et-formation-professionnelle/organismes-de-formation-et-ecoles-de-langues"
+   },
+   {
+    "titre": "Prix d'une formation CPF en 2026 (données Caisse des Dépôts)",
+    "url": "https://macalculatriceenligne.com/etudes/prix-formation-cpf-2026/"
+   }
+  ]
+ },
+ {
+  "id": "cpf-creation-entreprise",
+  "titre": "Créer son entreprise",
+  "en_clair": "La personne prépare son projet : idée, clients, prix, budget, choix du statut. Elle paie avec son CPF pour lancer son activité avec un plan solide.",
+  "duree_heures": 30,
+  "prix_moyen": 1500,
+  "prix_note": "Prix conseillé : le CPF ne paie pas plus de 1 500 € pour ce type de certification.",
+  "gain_texte": "Environ 600 à 1 000 € par personne si tu donnes les cours ; 200 à 600 € avec un formateur payé.",
+  "simplicite": 4,
+  "rapidite": 2,
+  "automatisation": 3,
+  "certification": "RS6923 « Création entreprise : identifier les points clés », propriété de CCI France, valable jusqu'au 28/11/2029.",
+  "obstacles": [
+   "Qualiopi (certificat de qualité), pas encore obtenu",
+   "Accord écrit du propriétaire de la certification (« habilitation »)",
+   "Inscription sur Mon Compte Formation : jusqu'à 2 mois de réponse",
+   "Accord de CCI France : prix et conditions non publiés",
+   "Jury avec au moins la moitié de personnes extérieures",
+   "L'apprenant paie 150 € (sauf exceptions). Un supplément est voté pour 2027, montant pas encore fixé",
+   "Interdit de démarcher les gens pour leur CPF (téléphone, SMS, réseaux sociaux)"
+  ],
+  "demande": "Bonne, mais aucun volume chiffré trouvé. Le CPF exige une vraie certification depuis le 16/02/2025.",
+  "gain_est_une_estimation": true,
+  "verifie_le": "2026-12-25",
+  "sources": [
+   {
+    "titre": "Fiche RS6923",
+    "url": "https://loop-formations.fr/certifications-rs/creation-entreprise-identifier-les-points-cles-pour-un-projet-reussi-rs6923.html"
+   },
+   {
+    "titre": "Création d'entreprise et CPF",
+    "url": "https://www.formacaen.com/blog/formation-creation-entreprise-cpf-eligible/"
+   }
+  ]
+ },
+ {
+  "id": "cpf-bilan-competences",
+  "titre": "Bilan de compétences en visio",
+  "en_clair": "La personne fait le point sur son métier et prépare la suite, avec des entretiens et des tests. Elle paie avec son CPF pour changer de travail ou évoluer.",
+  "duree_heures": 16,
+  "prix_moyen": 1600,
+  "prix_note": "Le CPF ne paie pas plus de 1 600 € pour un bilan.",
+  "gain_texte": "Environ 700 à 1 100 € par personne, avec un consultant payé à l'heure.",
+  "simplicite": 2,
+  "rapidite": 3,
+  "automatisation": 2,
+  "certification": "Aucune certification à acheter. Ton Qualiopi doit couvrir la catégorie « bilans de compétences ».",
+  "obstacles": [
+   "Qualiopi avec la catégorie « bilans de compétences », en plus de la catégorie « formation »",
+   "Inscription sur Mon Compte Formation : jusqu'à 2 mois de réponse",
+   "L'apprenant paie 150 € (sauf exceptions)",
+   "Il faut savoir mener des entretiens, ou payer un consultant",
+   "Un seul bilan tous les 5 ans par personne : pas de client qui revient",
+   "Interdit de démarcher les gens pour leur CPF (téléphone, SMS, réseaux sociaux)"
+  ],
+  "demande": "Très forte : 7 % des dossiers CPF en 2025, 2e place après le permis.",
+  "gain_est_une_estimation": true,
+  "verifie_le": "2026-12-25",
+  "sources": [
+   {
+    "titre": "Top 10 des formations CPF",
+    "url": "https://cpformation.com/cpf-les-10-formations-les-plus-demandees/"
+   },
+   {
+    "titre": "Plafonds CPF",
+    "url": "https://camorra.fr/blog/cpf-reste-a-charge-150-euros-2027-majoration/"
+   }
+  ]
+ }
+]

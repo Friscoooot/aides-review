@@ -784,9 +784,30 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     <h2 class="gh">Les méthodes pour démarrer</h2><div class="guide">${html}</div></div></section>`;
   }
 
+  // Page Formations CPF (Reda, 25/12) : classées simple, rapide, automatisable ; données dans data/cpf.json
+  let CPF = null;
+  async function loadCPF() { try { CPF = await fetch('data/cpf.json', { cache: 'no-cache' }).then(r => r.json()); } catch (e) { CPF = []; } if (location.hash.startsWith('#/cpf')) route(); }
+  function vCPF() {
+    const head = `<section class="band"><div class="wrap narrow"><h1>Formations CPF à donner</h1><p class="sub">Classées de la plus simple à la plus compliquée, puis la plus rapide et la plus automatisable. <i>Les gains, les notes sur 5 et les durées sont des estimations. Le CPF paie au plus 1 500 € (1 600 € pour un bilan de compétences). Aucune n'est prête à vendre : il faut Qualiopi (pas encore obtenu) et l'accord du propriétaire de la certification.</i></p>`;
+    if (!CPF) return head + '<p>Chargement…</p></div></section>';
+    const L = CPF.slice().sort((a, b) => (b.simplicite - a.simplicite) || (b.rapidite - a.rapidite) || (b.automatisation - a.automatisation));
+    const n5 = (l, v) => `<span class="n5">${l} <b>${+v || 0}/5</b></span>`;
+    return head + `<div class="cpfl">${L.map((f, i) => `<article class="cpf"><h3><span class="rk">${i + 1}</span> ${esc(f.titre)}</h3>
+      <p class="cg">💰 ${esc(f.gain_texte)}${f.gain_est_une_estimation ? ' <span class="sub">(estimation)</span>' : ''}</p>
+      <p class="cn">${n5('Simple', f.simplicite)}${n5('Rapide', f.rapidite)}${n5('Automatisable', f.automatisation)}<span class="n5">${esc(String(f.duree_heures))} h</span><span class="n5">Prix ${esc(String(f.prix_moyen))} €</span></p>
+      <p>${esc(f.en_clair)}</p>
+      <details class="acc"><summary>Certification, obstacles et demande</summary><div class="dl1">
+        <p><b>Certification :</b> ${esc(f.certification)}</p>${f.prix_note ? `<p><b>Prix :</b> ${esc(f.prix_note)}</p>` : ''}
+        <p><b>Ce qui bloque :</b></p><ul>${(f.obstacles || []).map(o => `<li>${esc(o)}</li>`).join('')}</ul>
+        <p><b>Demande :</b> ${esc(f.demande)}</p>
+        ${f.sources?.length ? `<p class="sub">Sources : ${f.sources.filter(x => /^https:\/\//.test(x.url)).map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.titre)}</a>`).join(' · ')}${f.verifie_le ? ' · vérifié le ' + esc(fr(f.verifie_le)) : ''}</p>` : ''}
+      </div></details></article>`).join('')}</div></div></section>`;
+  }
+
   function vPlus() {
     const dk = document.documentElement.dataset.theme === 'dark';
     return `<section class="band"><div class="wrap narrow"><h1>Plus</h1><div class="plus">
+      <a href="#/cpf"><b>Formations CPF</b><span>Les formations à donner, les plus simples d'abord</span></a>
       <a href="#/nouveautes"><b>Nouveautés</b><span>Ce qui a changé dans les aides</span></a>
       <a href="#/alertes"><b>Alertes</b><span>Notifications sur ton téléphone</span></a>
       <a href="#/guide"><b>Comment ça marche</b><span>Lire une carte, le score, les badges</span></a>
@@ -841,7 +862,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
       if (v !== 'business' || id || qs) { history.replaceState(null, '', '#/business'); lastH = location.hash; }
       v = 'business';
     }
-    const key = ['aide', 'business'].includes(v) ? 'business' : (v || 'home'), tk = ['nouveautes', 'alertes', 'guide'].includes(key) ? 'plus' : key;
+    const key = ['aide', 'business'].includes(v) ? 'business' : (v || 'home'), tk = ['nouveautes', 'alertes', 'guide', 'cpf'].includes(key) ? 'plus' : key;
     document.querySelectorAll('#nav a,#tabs a').forEach(a => { const on = a.dataset.v === (a.closest('#tabs') ? tk : key); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     let title = 'Business Aides de l\'État';
     const g = gated(); document.body.classList.toggle('gate', g);
@@ -851,6 +872,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     else if (v === 'business') { app.innerHTML = vBusiness(); bindBusiness(); bindLogin(); title = 'Business'; }
     else if (v === 'suivi') { app.innerHTML = vSuivi(); bindLogin(); title = 'Mon suivi'; }
     else if (v === 'nouveautes') { app.innerHTML = vNouv(); title = 'Nouveautés'; }
+    else if (v === 'cpf') { app.innerHTML = vCPF(); title = 'Formations CPF'; if (!CPF) loadCPF(); }
     else if (v === 'alertes') { app.innerHTML = vAlertes(); bindAlertes(); bindLogin(); title = 'Alertes'; }
     else if (v === 'guide') { app.innerHTML = vGuide(); title = 'Comment ça marche'; }
     else if (v === 'plus') { app.innerHTML = vPlus(); $('thm2').onclick = toggleTheme; title = 'Plus'; }
