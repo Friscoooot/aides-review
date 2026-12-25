@@ -50,7 +50,7 @@ export function telegramText(evs, app = APP) {
     const a = e.a, s = a.synthese || {}, g = Math.round(((+s.gain_min || 0) + (+s.gain_max || 0)) / 2 * (+s.volume_mois || 0));
     const head = e.kind === 'new' ? '🆕 Nouvelle aide' : e.kind === 'deadline' ? `⏰ Date limite dans ${e.days} j` : '✏️ Aide modifiée';
     // Reda (25/12) : formation ou accompagnement payé à 100 % = annonce très visible
-    const top = s.etoile_or && e.kind === 'new' ? `⭐️⭐️⭐️ <b>ANNONCE IMPORTANTE</b> ⭐️⭐️⭐️\n<b>Nouvelle formation ou accompagnement payé par une aide de l'État</b>\n${h(s.etoile_or)}${s.etoile_qui ? '\n👤 ' + h(s.etoile_qui) : ''}\n\n` : '';
+    const top = s.etoile_or && e.kind === 'new' ? `⭐️⭐️⭐️ <b>ANNONCE IMPORTANTE</b> ⭐️⭐️⭐️\n<b>Nouvelle formation ou accompagnement payé par ${h(a.financeur || 'une aide publique')}</b>\n${a.cout_entreprise?.categorie === 'aucun' ? '✅ Payé à 100 % : rien à payer pour l\'entreprise' : '⚠️ Payé en partie : ' + h(a.cout_entreprise?.detail || 'reste à payer pour l\'entreprise')}\n${h(s.etoile_or)}${s.etoile_qui ? '\n👤 ' + h(s.etoile_qui) : ''}\n\n` : '';
     return top + `<b>${head} : ${h(a.nom)}</b>\n` +
       (s.gain_texte ? `💰 <b>${h(s.gain_texte)}</b>${g ? ` (≈ ${eur(g)}/mois estimés)` : ''}\n` : '') +
       (s.nature ? `${s.nature === 'produit' ? '📦 Matériel / produit' : '🧠 Service / formation / en ligne'}${s.lien ? ' · 🔗 Business de lien' : ''}${s.invest_texte ? ' · Mise de départ : ' + h(String(s.invest_texte).split(' (')[0]) : ''}\n` : '') +
