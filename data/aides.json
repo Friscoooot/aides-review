@@ -4131,7 +4131,10 @@
     "toi": "Aucun diplôme ni agrément. Tu trouves l'entreprise et tu l'aides à faire la demande ; le conseil est fait par un professionnel choisi par la Région.",
     "entreprise": "PME installée en région Sud, créée depuis plus d'un an, avec au moins 2 personnes, à jour de ses cotisations et pas en difficulté.",
     "aide": "Déposer la demande sur le site de la Région (sudconnect.maregionsud.fr), de préférence après un premier contact. Une seule fois par établissement. La Région prend en charge le conseil à 100 % ; qu'elle paie le professionnel directement reste à confirmer avec la Région."
-   }
+   },
+   "etoile_or": "Conseil sur l'IA payé à 100 % par la Région.",
+   "etoile_qui": "À faire par un partenaire : le conseil est donné par un professionnel retenu par la Région. Toi, tu trouves les PME et tu vends la suite.",
+   "exception_formation": true
   },
   "reponses_claude": [
    {
@@ -4587,7 +4590,10 @@
       "texte": "Tu dois obtenir toi-même un agrément ou un certificat avant de démarrer."
      }
     ]
-   }
+   },
+   "etoile_or": "Formation à la sécurité payée à 70 % du reste après l'OPCO.",
+   "etoile_qui": "À faire par un partenaire : il faut en plus une habilitation INRS pour ces formations (gestes et postures, etc.).",
+   "exception_formation": true
   },
   "kit": {
    "cibles": {
@@ -5933,7 +5939,10 @@
     "toi": "Aucun diplôme ni agrément. Tu trouves l'entreprise, tu la présentes à un prestataire référencé par la Région et tu peux faire la demande en ligne pour elle. Le prestataire est référencé par la Région (appel à candidature, ou procédure rapide « fast track » demandée par l'entreprise) et doit rester neutre : il ne peut pas pousser une solution commerciale.",
     "entreprise": "PME de production, de logistique ou du bâtiment installée dans le Grand Est (pas de négoce, conseil ou formation), avec des comptes sains sur les 3 dernières années.",
     "aide": "Faire la demande en ligne (messervices.grandest.fr) AVANT de commencer, avec un devis non signé d'un prestataire référencé. Découverte payée à 100 %, suite à 50 %, jusqu'à 10 000 €. Délai : 3 à 6 mois, et ce n'est pas automatique."
-   }
+   },
+   "etoile_or": "Phase de découverte de l'IA payée à 100 % par la Région (l'entreprise avance le prix).",
+   "etoile_qui": "À faire par un partenaire pour l'instant : il faut être référencé par la Région (appel à candidature, ou procédure rapide demandée par une entreprise cliente).",
+   "exception_formation": true
   },
   "reponses_claude": [
    {
@@ -6362,7 +6371,11 @@
       "texte": "Tu dois obtenir toi-même un agrément ou un certificat avant de démarrer."
      }
     ]
-   }
+   },
+   "etoile_or": "Formation des salariés payée environ à moitié par l'Europe (l'entreprise paie le reste).",
+   "etoile_qui": "Tu pourras la donner toi-même dès que tu as Qualiopi (certificat qualité des organismes de formation) : une formation simple comme « utiliser l'IA au travail » suffit. En attendant, à faire avec un organisme qui l'a déjà.",
+   "exception_formation": true,
+   "etoile_toi": true
   },
   "kit": {
    "cibles": {
@@ -12128,7 +12141,10 @@
       "texte": "On ne sait pas encore si les autres ont réussi : à vérifier."
      }
     ]
-   }
+   },
+   "etoile_or": "Formation vers un nouveau métier payée par l'OPCO (l'entreprise garde le salaire).",
+   "etoile_qui": "À faire par un partenaire : il faut une formation certifiante reconnue (diplôme ou titre), en plus de Qualiopi.",
+   "exception_formation": true
   }
  },
  {
@@ -14191,7 +14207,11 @@
       "texte": "Des concurrents ont arrêté : le marché semble mort dans l'œuf."
      }
     ]
-   }
+   },
+   "etoile_or": "Formation des salariés payée en tout ou partie par l'OPCO, selon le métier (reste à payer possible).",
+   "etoile_qui": "Tu pourras la donner toi-même dès que tu as Qualiopi (certificat qualité des organismes de formation) : une formation simple comme « utiliser l'IA au travail » suffit. En attendant, à faire avec un organisme qui l'a déjà.",
+   "exception_formation": true,
+   "etoile_toi": true
   },
   "reponses_claude": [
    {
@@ -21321,7 +21341,11 @@
       "texte": "Les concurrents tiennent sans exploser."
      }
     ]
-   }
+   },
+   "etoile_or": "Formation d'un futur salarié payée par France Travail (l'entreprise doit ensuite l'embaucher).",
+   "etoile_qui": "Tu pourras la donner toi-même dès que tu as Qualiopi (certificat qualité des organismes de formation) : une formation simple comme « utiliser l'IA au travail » suffit. En attendant, à faire avec un organisme qui l'a déjà. La formation doit préparer au poste proposé.",
+   "exception_formation": true,
+   "etoile_toi": true
   }
  },
  {
@@ -23247,7 +23271,10 @@
     "toi": "Aucun agrément. Tu passes par l'employeur et un organisme de formation.",
     "entreprise": "Salarié usé par des gestes ou postures pénibles qui veut changer de métier ; son employeur doit accepter.",
     "aide": "C'est le salarié qui fait la demande à Transitions Pro de sa région."
-   }
+   },
+   "etoile_or": "Formation du salarié payée à 100 % (salaire avancé par l'employeur puis remboursé).",
+   "etoile_qui": "À faire par un partenaire : la formation doit être donnée par un organisme de formation certifié (Qualiopi), sur un métier reconnu.",
+   "exception_formation": true
   },
   "reponses_claude": [
    {

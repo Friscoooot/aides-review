@@ -15,3 +15,7 @@ console.log('notify: tous les tests passent');
 
 { const g=gratuit([{a:{id:'a',cout_entreprise:{categorie:'aucun'}}},{a:{id:'b',cout_entreprise:{categorie:'partiel'}}},{a:{id:'c'}}]);
   if(g.length!==1||g[0].a.id!=='a') throw new Error('gratuit: filtre Telegram faux'); console.log('ok gratuit'); }
+
+{ const t=telegramText([{kind:'new',a:{id:'z',nom:'Formation X',synthese:{etoile_or:'Formation payée à 100 %'}}}],'https://ex.test/');
+  if(!t.includes('ANNONCE IMPORTANTE')) throw new Error('annonce étoile absente');
+  const u=telegramText([{kind:'new',a:{id:'y',nom:'Autre',synthese:{}}}],'https://ex.test/'); if(u.includes('ANNONCE')) throw new Error('annonce en trop'); console.log('ok annonce or'); }

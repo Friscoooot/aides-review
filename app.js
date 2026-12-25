@@ -24,7 +24,9 @@
   // Avis de l'équipe (25/12) : on retire par défaut les business où l'entreprise doit payer une part ; réversible dans Filtres avancés.
   if (!ls.get('ct2', false)) { F.ct = 'aucun'; ls.set('ct2', true); ls.set('filters', F); }
   const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); };
-  const live = () => D.filter(a => a.statut !== 'fermée' && (F.ct !== 'aucun' || ce(a) === 'aucun'));
+  // Reda (25/12) : les business de formation payée par une aide sont des exceptions, affichés même si l'entreprise paie une part
+  const ok0 = a => ce(a) === 'aucun' || !!syn(a).exception_formation;
+  const live = () => D.filter(a => a.statut !== 'fermée' && (F.ct !== 'aucun' || ok0(a)));
   const byId = id => D.find(a => a.id === id);
 
   // ---------- En-tête utilisateur ----------
@@ -89,7 +91,7 @@
   const hrefOk = u => /^https?:\/\/[^\s"'<>]+$/i.test(String(u || ''));
   const IC = { type: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>', mise: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5a4 4 0 1 0 0 7M7 11h6M7 13.5h6"/>', temps: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', comp: '<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17v3h3l5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/>', hab: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>', reu: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>', phase: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', conc: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.4 5 2.9 5 5.8"/>' };
   const ico = k => `<svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
-  const sortScore = (x, y) => closed(x) - closed(y) || (syn(y).score_global || 0) - (syn(x).score_global || 0) || gMois(y) - gMois(x);
+  const sortScore = (x, y) => closed(x) - closed(y) || (syn(y).etoile_toi ? 1 : 0) - (syn(x).etoile_toi ? 1 : 0) || (syn(y).score_global || 0) - (syn(x).score_global || 0) || gMois(y) - gMois(x);
 
   // ---------- Avis de l'équipe ----------
   const TEAM = ['Reda', 'Nasrat', 'Samy'];
@@ -214,7 +216,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const s = syn(a), cl = closed(a), p = plan(a);
     return `<article class="opp${cl ? ' cl' : ''}${closR(a.id) ? ' clos' : ''}" style="--i:${Math.min(i, 12)}" data-id="${esc(a.id)}">
       <div class="ot"><span class="rk">${cl ? '–' : esc(s.rang)}</span>
-        <div class="oh">${catK(a) || reu(a) ? `<p class="ocat">${catLine(a, 'big')}${reuTag(a, 'big')}</p>` : ''}<h3><a href="#/aide/${esc(a.id)}">${esc(a.nom)}</a></h3><p class="ac">${esc(s.accroche || '')}</p></div>${ring(cl ? 0 : s.score_global)}</div>
+        <div class="oh">${catK(a) || reu(a) ? `<p class="ocat">${catLine(a, 'big')}${reuTag(a, 'big')}</p>` : ''}<h3><a href="#/aide/${esc(a.id)}">${syn(a).etoile_or ? `<span class="or" title="Étoile d'or : formation ou accompagnement payé à 100 % par l'aide. ${esc(syn(a).etoile_or)}">★</span> ` : ''}${esc(a.nom)}</a></h3><p class="ac">${esc(s.accroche || '')}</p></div>${ring(cl ? 0 : s.score_global)}</div>
       ${stats(a)}
       <div class="obot"><div class="bdgs">${badges(a)}</div>${dots(a.id)}</div>
       <button type="button" class="more" aria-expanded="false">Voir le plan en ${p.length} étapes <i aria-hidden="true"></i></button>
@@ -281,7 +283,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
       <div class="swtop"><p><span class="swrk">N° ${esc(s.rang)}</span><span class="swth">${esc(TH[a.thematique] || a.thematique)}</span></p>${ring(s.score_global)}</div>
       <div class="swbody"><div class="swcol1"><div class="swmain">
         ${catK(a) || reu(a) ? `<div class="swid">${catLine(a, 'big')}${reuTag(a, 'big')}</div>` : ''}
-        <h2 class="swt"${a.nom !== tn ? ` title="${esc(a.nom)}"` : ''}>${esc(tn)}</h2>
+        <h2 class="swt"${a.nom !== tn ? ` title="${esc(a.nom)}"` : ''}>${syn(a).etoile_or ? `<span class="or" title="Étoile d'or : formation ou accompagnement payé à 100 % par l'aide. ${esc(syn(a).etoile_or)}">★</span> ` : ''}${esc(tn)}</h2>
         <p class="swac">${esc(s.accroche || '')}</p>
         <div class="swst">
           <div class="c money"><span class="k">Gain</span><b>${esc(g.r)}</b><small>${esc(g.u)}${m ? `<br>≈\u00a0${eur(m)}/mois` : ''}</small></div>
@@ -303,7 +305,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const opts = Object.entries(TH).filter(([k]) => D.some(a => a.thematique === k)).map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
     const qs = `<label class="f" for="q">Rechercher<input id="q" type="search" placeholder="FIPU, apprentissage, CEE…"></label>`;
     const srt = `<label class="f" for="srt">${v === 'cards' ? 'Ordre des cartes' : 'Trier par'}<select id="srt"><option value="score">Score global</option><option value="gain">Gain mensuel</option><option value="auto">Automatisation</option><option value="facile">Le plus facile</option><option value="hab">Sans habilitation</option><option value="acc">Accessibilité</option><option value="reu">Meilleur taux de réussite</option><option value="date">Date limite</option><option value="nom">Nom</option></select></label>`;
-    const ct = `<label class="f" for="ct">Coût pour l'entreprise<select id="ct"><option value="aucun">Rien à payer pour l'entreprise (par défaut)</option><option value="">Toutes, même si l'entreprise paie une part</option><option value="partiel">Seulement celles où l'entreprise paie une part</option></select></label>`;
+    const ct = `<label class="f" for="ct">Coût pour l'entreprise<select id="ct"><option value="aucun">Rien à payer pour l'entreprise, sauf formations (par défaut)</option><option value="">Toutes, même si l'entreprise paie une part</option><option value="partiel">Seulement celles où l'entreprise paie une part</option></select></label>`;
     const ess = `<div class="fess"><label class="f" for="mod"><span class="fessl">Type de business</span><select id="mod"><option value="">Type</option><option value="revente" title="Tu achètes et tu revends">Revente</option><option value="relation" title="Tu touches une commission ou un prix fixe">Mise en relation</option><option value="service">Service</option><option value="materiel">Matériel</option></select></label><label class="chk" for="na"><input id="na" type="checkbox"> Sans<span class="flong"> aucun</span> avis<span class="flong"> (ni de toi, ni de l'équipe)</span></label></div>`;
     return { ess, qs, srt, ct, f: `<label class="f" for="th">Thème<select id="th"><option value="">Tous</option>${opts}</select></label>
     <label class="f" for="st">Statut<select id="st"><option value="">Tous</option><option value="ouverte">Ouverte</option><option value="à venir">À venir</option><option value="à confirmer">À confirmer</option><option value="fermée">Fermée</option></select></label>
@@ -445,7 +447,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
 
   function rows() {
     const q = F.q.trim().toLowerCase();
-    const r = D.filter(a => (!F.th || a.thematique === F.th) && (!F.st || a.statut === F.st) && (!F.dif || (syn(a).difficulte || 5) <= +F.dif) && (!F.hc || !closR(a.id)) && (!F.nat || (F.nat === 'lien' ? syn(a).lien : syn(a).nature === F.nat)) && (!F.ct || ce(a) === F.ct) && (!F.cat || catK(a) === F.cat) && (!F.mod || !MOD[F.mod] || MOD[F.mod](a)) && (!F.na || !avisOf(a.id).length) && (!F.fav || S[a.id]?.favori) && (!F.val || avisOf(a.id).some(x => x.verdict === 'valide')) && (!q || [a.nom, a.financeur, a.montant_resume, a.beneficiaires, a.id, syn(a).accroche].join(' ').toLowerCase().includes(q)));
+    const r = D.filter(a => (!F.th || a.thematique === F.th) && (!F.st || a.statut === F.st) && (!F.dif || (syn(a).difficulte || 5) <= +F.dif) && (!F.hc || !closR(a.id)) && (!F.nat || (F.nat === 'lien' ? syn(a).lien : syn(a).nature === F.nat)) && (!F.ct || (F.ct === 'aucun' ? ok0(a) : ce(a) === F.ct)) && (!F.cat || catK(a) === F.cat) && (!F.mod || !MOD[F.mod] || MOD[F.mod](a)) && (!F.na || !avisOf(a.id).length) && (!F.fav || S[a.id]?.favori) && (!F.val || avisOf(a.id).some(x => x.verdict === 'valide')) && (!q || [a.nom, a.financeur, a.montant_resume, a.beneficiaires, a.id, syn(a).accroche].join(' ').toLowerCase().includes(q)));
     const k = { gain: a => gMois(a), auto: a => syn(a).automatisation || 0, hab: a => syn(a).habilitation || 0, facile: a => 6 - (syn(a).difficulte || 5), acc: a => acc(a), reu: a => reu(a)?.t ?? -1 }[F.srt];
     if (F.srt === 'nom') r.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
     else if (F.srt === 'date') r.sort((a, b) => (/^\d/.test(a.date_limite || '') ? a.date_limite : '9').localeCompare(/^\d/.test(b.date_limite || '') ? b.date_limite : '9'));
@@ -586,7 +588,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     return `<div class="fiche"><div class="fm">
     <header class="band"><div class="fnav"><a href="#/business" id="back">← Retour</a>${(n => n.list.length > 1 ? `<nav class="pn" aria-label="Business précédent ou suivant">${n.prev ? `<a class="btn sm" id="prevb" href="#/aide/${esc(n.prev.id)}" title="${esc(n.prev.nom)}">‹ Précédent</a>` : '<span class="btn sm" aria-disabled="true">‹ Précédent</span>'}<span class="pos">${n.i + 1} / ${n.list.length}</span>${n.next ? `<a class="btn sm" id="nextb" href="#/aide/${esc(n.next.id)}" title="${esc(n.next.nom)}">Suivant ›</a>` : '<span class="btn sm" aria-disabled="true">Suivant ›</span>'}</nav>` : '')(nbr(a))}</div>
     <p class="tag" style="margin-top:12px">${cl ? '' : 'N° ' + esc(y.rang) + ' · '}${esc(TH[a.thematique] || a.thematique)} · <span class="st ${stc(a.statut)}">${esc(a.statut)}</span>${dl != null && dl >= 0 ? ` · Date limite dans ${dl} j` : ''}</p>
-    <h1>${esc(a.nom)}</h1><p class="big">${esc(y.accroche || '')}</p>
+    <h1>${syn(a).etoile_or ? `<span class="or" title="Étoile d'or : formation ou accompagnement payé à 100 % par l'aide. ${esc(syn(a).etoile_or)}">★</span> ` : ''}${esc(a.nom)}</h1>${y.etoile_or ? `<p class="orl"><span class="or">★</span> Étoile d'or : ${esc(y.etoile_or)}${y.etoile_qui ? ' ' + esc(y.etoile_qui) : ''}</p>` : ''}<p class="big">${esc(y.accroche || '')}</p>
     <div class="fhead">${ring(cl ? 0 : y.score_global, true)}${stats(a, true)}</div>
     ${sec('s-id', 'Carte d\'identité du business', vIdent(a), true)}
     <div class="bdgs">${badges(a)}</div>

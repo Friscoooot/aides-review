@@ -40,7 +40,7 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  // Coût pour l'entreprise : deux catégories, filtre visible et badge sur chaque aide.
  ok(await p.locator('.bar #mod').isVisible()&&await p.locator('.bar #na').isVisible()&&await p.locator('.bar #ct').isVisible(),name+' filtres essentiels visibles, « Coût pour l\'entreprise » dans Filtres avancés');
  ok(await p.locator('#lr .opp .bdg.free').count()+await p.locator('#lr .opp .bdg.ce').count()===75,name+' badge de coût sur les 75 aides');
- await p.selectOption('#ct','aucun'); await p.waitForTimeout(150); { const g=await p.locator('#lr .opp').count(); ok(g===12&&await p.locator('#lr .opp .bdg.ce').count()===0,name+' filtre « Rien à payer » -> '+g); }
+ await p.selectOption('#ct','aucun'); await p.waitForTimeout(150); { const g=await p.locator('#lr .opp').count(); ok(g===17,name+' filtre « Rien à payer » -> '+g); }
  await p.selectOption('#ct','partiel'); await p.waitForTimeout(150); { const g=await p.locator('#lr .opp').count(); ok(g===63&&await p.locator('#lr .opp .bdg.ce').count()===63,name+' filtre « L\'entreprise paie une part » -> '+g); }
  await p.selectOption('#ct',''); await p.waitForTimeout(150); ok(await p.locator('#lr .opp').count()===75,name+' filtre coût retiré');
  await p.click('#lr .opp >> nth=0 >> .more'); await p.waitForTimeout(500);

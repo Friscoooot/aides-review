@@ -49,7 +49,9 @@ export function telegramText(evs, app = APP) {
   const lines = evs.slice(0, 4).map(e => {
     const a = e.a, s = a.synthese || {}, g = Math.round(((+s.gain_min || 0) + (+s.gain_max || 0)) / 2 * (+s.volume_mois || 0));
     const head = e.kind === 'new' ? '🆕 Nouvelle aide' : e.kind === 'deadline' ? `⏰ Date limite dans ${e.days} j` : '✏️ Aide modifiée';
-    return `<b>${head} : ${h(a.nom)}</b>\n` +
+    // Reda (25/12) : formation ou accompagnement payé à 100 % = annonce très visible
+    const top = s.etoile_or && e.kind === 'new' ? `⭐️⭐️⭐️ <b>ANNONCE IMPORTANTE</b> ⭐️⭐️⭐️\n<b>Nouvelle formation ou accompagnement payé à 100 % par l'État</b>\n${h(s.etoile_or)}${s.etoile_qui ? '\n👤 ' + h(s.etoile_qui) : ''}\n\n` : '';
+    return top + `<b>${head} : ${h(a.nom)}</b>\n` +
       (s.gain_texte ? `💰 <b>${h(s.gain_texte)}</b>${g ? ` (≈ ${eur(g)}/mois estimés)` : ''}\n` : '') +
       (s.nature ? `${s.nature === 'produit' ? '📦 Matériel / produit' : '🧠 Service / formation / en ligne'}${s.lien ? ' · 🔗 Business de lien' : ''}${s.invest_texte ? ' · Mise de départ : ' + h(String(s.invest_texte).split(' (')[0]) : ''}\n` : '') +
       (s.difficulte ? `🎯 Difficulté pour un débutant : ${['', 'très facile', 'facile', 'moyenne', 'difficile', 'très difficile'][s.difficulte]}\n` : '') +
@@ -64,7 +66,7 @@ export function telegramText(evs, app = APP) {
   return lines.join('\n\n');
 }
 // Reda (25/12) : Telegram seulement pour les business où l'entreprise cliente ne paie rien (coût inconnu = pas de message).
-export const gratuit = evs => evs.filter(e => e.a.cout_entreprise?.categorie === 'aucun');
+export const gratuit = evs => evs.filter(e => e.a.cout_entreprise?.categorie === 'aucun' || e.a.synthese?.exception_formation); // + exceptions formation (Reda 25/12)
 async function telegram(evs) {
   evs = gratuit(evs);
   const T = env.TELEGRAM_BOT_TOKEN; if (!T || !evs.length) return;
@@ -99,7 +101,7 @@ async function main() {
   }
   console.log(`Mode ${MODE} : ${events.length} événement(s) dans la base.`);
   if (MODE === 'test') {
-    const top = cur.filter(a => (a.synthese?.score_global || 0) > 0 && a.cout_entreprise?.categorie === 'aucun').sort((x, y) => y.synthese.score_global - x.synthese.score_global).slice(0, 3).map(a => ({ a, kind: 'new' }));
+    const top = cur.filter(a => (a.synthese?.score_global || 0) > 0 && (a.cout_entreprise?.categorie === 'aucun' || a.synthese?.exception_formation)).sort((x, y) => y.synthese.score_global - x.synthese.score_global).slice(0, 3).map(a => ({ a, kind: 'new' }));
     await telegram(top);
     return;
   }
