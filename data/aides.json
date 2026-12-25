@@ -27459,7 +27459,7 @@
    "type": "CFA"
   },
   "demarche": "À confirmer par décret ; a priori identique (OPCO puis ASP).",
-  "nouveaute": "Annonce gouvernementale été 2026, projet de décret soumis aux partenaires sociaux ; PLF 2027 en cours. NPEC : plancher de 4 000 € et modulation par les branches de +/-30 % (référentiel France compétences du 28 mai 2026). PLF 2027 : crédits de l'aide exceptionnelle 2 003 M€ CP (-18,7 %) ; pour un contrat démarrant en 2027, seule l'aide unique (< 250 salariés, niveaux 3-4) est garantie tant que le décret n'est pas publié.",
+  "nouveaute": "Annonce gouvernementale été 2026, projet de décret soumis aux partenaires sociaux ; PLF 2027 en cours. NPEC : plancher de 4 000 € et modulation par les branches de +/-30 % (référentiel France compétences du 28 mai 2026). PLF 2027 : crédits de l'aide exceptionnelle 2 003 M€ CP (-18,7 %) ; pour un contrat démarrant en 2027, seule l'aide unique (< 250 salariés, niveaux 3-4) est garantie tant que le décret n'est pas publié. Au 25/12/2026 : décret toujours en projet (Tissot, 11-14/12/2026) ; il prolongerait les montants 2026 pour les contrats qui COMMENCENT avant le 01/01/2028, sous réserve du vote du budget 2027.",
   "opportunite": {
    "score": 4,
    "pourquoi": "Créer un contenu d'alerte dès la parution du décret donne une avance commerciale.",
@@ -27502,9 +27502,13 @@
    {
     "titre": "travail-emploi.gouv.fr - Aide aux employeurs qui recrutent en apprentissage (à surveiller)",
     "url": "https://travail-emploi.gouv.fr/laide-aux-employeurs-qui-recrutent-en-apprentissage"
+   },
+   {
+    "titre": "Aide à l'apprentissage 2027 : ce qui se prépare (Éditions Tissot)",
+    "url": "https://www.editions-tissot.fr/actualite/droit-du-travail/aide-a-lapprentissage-2027-ce-qui-se-prepare"
    }
   ],
-  "verifie_le": "2026-12-19",
+  "verifie_le": "2026-12-25",
   "confiance": "basse",
   "parent": "aide-exceptionnelle-apprentissage-2026",
   "barriere_entree": "Aucune ; aide automatique via l'OPCO",
@@ -27520,6 +27524,10 @@
    {
     "date": "2026-12-19",
     "modif": "phrase « bonus industrie souveraine » non sourcée supprimée ; crédits PLF 2027 ajoutés ; risque Moyen→Élevé ; confiance moyenne→basse ; source travail-emploi à surveiller (critique 2)"
+   },
+   {
+    "date": "2026-12-25",
+    "modif": "veille : décret 2027 toujours non publié ; précision « contrats commençant avant le 01/01/2028 » (source Tissot)"
    }
   ],
   "synthese": {
