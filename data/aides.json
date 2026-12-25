@@ -1437,7 +1437,9 @@
     "a": "Samy",
     "avis": "Pareil les entreprises doivent payer 50%",
     "reponse": "Exact, même cas que la Normandie : classée « L'entreprise paie une part ». Utilise le filtre « Rien à payer » pour les écarter.",
-    "le": "2026-12-21"
+    "le": "2026-12-21",
+    "statut": "clos",
+    "clos_le": "2026-12-25"
    }
   ]
  },
@@ -1846,7 +1848,9 @@
     "a": "Samy",
     "avis": "La boîte doit payer 50%",
     "reponse": "Exact. Elle est classée « L'entreprise paie une part ». Le filtre « Coût pour l'entreprise » > « Rien à payer » te montre les aides où l'entreprise ne paie rien.",
-    "le": "2026-12-21"
+    "le": "2026-12-21",
+    "statut": "clos",
+    "clos_le": "2026-12-25"
    }
   ]
  },
@@ -2317,7 +2321,9 @@
     "a": "Samy",
     "avis": "Bonne idée mais le soucis c'est qu'il faut être en présentiel nous n'avons pas les ressources",
     "reponse": "Le présentiel ne concerne que le consultant référencé, qui fait les 8 jours de diagnostic. Ton rôle (trouver les PME et les lui présenter) se fait par téléphone, e-mail et LinkedIn. J'ai ajouté ce point dans la fiche. Attention quand même : l'entreprise paie 6 000 €, ce qui est un vrai frein.",
-    "le": "2026-12-21"
+    "le": "2026-12-21",
+    "statut": "clos",
+    "clos_le": "2026-12-25"
    }
   ]
  },
@@ -2823,7 +2829,9 @@
     "a": "Samy",
     "avis": "Par exemple dans le BTP il veulent pas se sécuriser cela leur fait perdre de l'argent",
     "reponse": "Oui, c'est l'objection principale. J'ai ajouté dans la fiche une partie « Objections des clients » avec quoi répondre : l'aide paie la moitié du matériel, et une chute coûte bien plus cher à l'entreprise. Le conseil : commencer par un petit lot de matériel et viser les entreprises qui viennent d'avoir un accident ou un contrôle.",
-    "le": "2026-12-21"
+    "le": "2026-12-21",
+    "statut": "clos",
+    "clos_le": "2026-12-25"
    }
   ]
  },
@@ -3334,7 +3342,9 @@
     "a": "Samy",
     "avis": "Même problématique que celui d'avant mais si cela peut être une grosse formation pourquoi pas",
     "reponse": "Bonne piste : ici les formations sont payées à 70 %, contre 50 % pour le matériel. J'ai ajouté dans la fiche l'objection et l'angle « formation de toute l'équipe » : en groupe, on dépasse facilement le minimum de 500 € d'aide, et l'entreprise ne paie que 30 %.",
-    "le": "2026-12-21"
+    "le": "2026-12-21",
+    "statut": "clos",
+    "clos_le": "2026-12-25"
    }
   ]
  },
@@ -3715,7 +3725,9 @@
     "a": "Samy",
     "avis": "Cela ne nous concerne pas",
     "reponse": "Compris. Ton avis « Pas pour nous » est enregistré pour l'équipe. Pour ne plus la voir dans la liste, utilise les filtres ou le classement par score.",
-    "le": "2026-12-21"
+    "le": "2026-12-21",
+    "statut": "clos",
+    "clos_le": "2026-12-25"
    }
   ]
  },
@@ -4121,7 +4133,9 @@
     "a": "Samy",
     "avis": "Même soucis que pour la formation ergonomique",
     "reponse": "Ici, le conseil IA ne coûte rien à l'entreprise : la Région le paie à 100 % (badge « Rien à payer »). Seule la mise en place de l'outil qui suit est payante. Si ton souci est le déplacement : le conseil est fait par le consultant ; toi, tu trouves les PME et les présentes, à distance. Je l'ai ajouté dans la fiche.",
-    "le": "2026-12-21"
+    "le": "2026-12-21",
+    "statut": "clos",
+    "clos_le": "2026-12-25"
    }
   ]
  },
@@ -4622,7 +4636,9 @@
     "a": "Samy",
     "avis": "Même problématique que Ergo",
     "reponse": "Ici, le reste à payer est petit : l'OPCO paie d'abord, puis l'Assurance maladie paie 70 % de ce qui reste. J'ai ajouté un exemple chiffré dans la fiche : sur une formation de 3 000 €, l'entreprise ne paie qu'environ 450 € (15 %).",
-    "le": "2026-12-21"
+    "le": "2026-12-21",
+    "statut": "clos",
+    "clos_le": "2026-12-25"
    }
   ]
  },
@@ -5100,7 +5116,9 @@
     "a": "Reda",
     "avis": "l'entreprise doit payé une part c mort",
     "reponse": "Compris : cette aide (l'entreprise paie une part) est retirée de la liste par défaut, comme toutes celles du même type.",
-    "le": "2026-12-25"
+    "le": "2026-12-25",
+    "statut": "clos",
+    "clos_le": "2026-12-25"
    }
   ]
  },
@@ -5494,7 +5512,9 @@
     "a": "Samy",
     "avis": "Non car la boîte paye 70% des dépenses",
     "reponse": "Exact, l'aide ne couvre que 30 %. Elle est classée « L'entreprise paie une part ». Pour ne voir que les aides où l'entreprise ne paie rien, utilise le filtre « Coût pour l'entreprise » > « Rien à payer ».",
-    "le": "2026-12-21"
+    "le": "2026-12-21",
+    "statut": "clos",
+    "clos_le": "2026-12-25"
    }
   ]
  },
@@ -6371,7 +6391,9 @@
     "a": "Reda",
     "avis": "les entrepreses doivent payé qqch c'est mort, faut trouver un business rentable pour l'entreprise aussi ! faut que le demarchage soit easy a faire",
     "reponse": "D'accord. Les aides où l'entreprise doit payer une part sont maintenant retirées de la liste par défaut (il en reste 12 où l'entreprise ne paie rien). La veille donnera la priorité aux aides 100 % payées et faciles à vendre au téléphone.",
-    "le": "2026-12-25"
+    "le": "2026-12-25",
+    "statut": "clos",
+    "clos_le": "2026-12-25"
    }
   ]
  },
@@ -7267,7 +7289,9 @@
     "a": "Reda",
     "avis": "l'entreprise doit payé retire toute les entreprise qui doivent etre payé",
     "reponse": "C'est fait : toutes les aides où l'entreprise paie une part sont retirées par défaut des Business, des cartes et du tableau de bord. On peut les réafficher dans Filtres avancés > Coût pour l'entreprise.",
-    "le": "2026-12-25"
+    "le": "2026-12-25",
+    "statut": "clos",
+    "clos_le": "2026-12-25"
    }
   ]
  },
@@ -14144,7 +14168,9 @@
     "a": "Reda",
     "avis": "Quelle formation choisir ? As tu une méthode pour choisir une formation rentable qui va etre accepté par les entreprises ?",
     "reponse": "Oui. J'ai ajouté l'étape « Choisis une formation qui se vend » dans le plan, avec la méthode : partir des formations que l'entreprise doit faire de toute façon selon son métier (secourisme, habilitation électrique, conduite d'engins, hygiène alimentaire), vérifier qu'elles sont sur la liste de son OPCO, les garder courtes, et tester sur 5 entreprises d'un même métier.",
-    "le": "2026-12-21"
+    "le": "2026-12-21",
+    "statut": "clos",
+    "clos_le": "2026-12-25"
    }
   ]
  },
