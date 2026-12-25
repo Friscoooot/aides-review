@@ -5919,7 +5919,17 @@
      }
     ]
    }
-  }
+  },
+  "reponses_claude": [
+   {
+    "a": "Reda",
+    "avis": "interessant possibilité de collaborer, quelle sont les condiitions pour cette présentation IA ?",
+    "reponse": "Conditions pour le client : PME de production, de logistique ou du bâtiment installée dans le Grand Est (pas de négoce, conseil ou formation), comptes sains sur 3 ans. La demande se fait en ligne sur messervices.grandest.fr AVANT de commencer, avec un devis non signé. La mission doit être faite par un prestataire référencé par la Région ; la première phase (découverte) est payée à 100 %, les suivantes à 50 %. Pour collaborer : on prend la liste des prestataires référencés sur le site de la Région, on leur propose une somme fixe par client signé, et on démarche les PME. À vérifier d'abord : qu'un prestataire accepte de payer pour des clients.",
+    "le": "2026-12-25",
+    "statut": "clos",
+    "clos_le": "2026-12-25"
+   }
+  ]
  },
  {
   "id": "fse-plus-opco-2026-2027",
@@ -16173,7 +16183,17 @@
      }
     ]
    }
-  }
+  },
+  "reponses_claude": [
+   {
+    "a": "Reda",
+    "avis": "pas clair on ne sait pas clairement ce qu'il faut faire, ça semvke compliqué et l'entreprise semble deja autonome sur ce genre de sujet",
+    "reponse": "D'accord : les start-up qui font de la recherche ont déjà un expert-comptable qui gère ce statut, et le plan n'était pas assez concret. Règles retenues : écarter les cibles déjà bien conseillées, et un plan doit dire en une phrase qui on appelle et ce qu'on lui propose.",
+    "le": "2026-12-25",
+    "statut": "clos",
+    "clos_le": "2026-12-25"
+   }
+  ]
  },
  {
   "id": "acre-exoneration-createurs-2026",
@@ -22790,7 +22810,17 @@
      }
     ]
    }
-  }
+  },
+  "reponses_claude": [
+   {
+    "a": "Reda",
+    "avis": "je ne pense pas que l ergonome manque de client",
+    "reponse": "D'accord : si le partenaire a déjà assez de clients, il ne paiera pas pour en recevoir. Je retiens la règle pour tous les business d'apport : vérifier d'abord que le partenaire cherche des clients (un appel suffit), sinon le business ne vaut rien.",
+    "le": "2026-12-25",
+    "statut": "clos",
+    "clos_le": "2026-12-25"
+   }
+  ]
  },
  {
   "id": "fipu-projet-transition-professionnelle",
@@ -23172,7 +23202,17 @@
      }
     ]
    }
-  }
+  },
+  "reponses_claude": [
+   {
+    "a": "Reda",
+    "avis": "trop relou pour l'entreprise, il ne doit pas y avoir bcp qui se reconvertiisse",
+    "reponse": "Juste : c'est le salarié qui fait la demande, l'employeur y gagne peu, et les reconversions sont rares. Règle retenue : le client doit y gagner clairement et rapidement, sinon il ne bouge pas.",
+    "le": "2026-12-25",
+    "statut": "clos",
+    "clos_le": "2026-12-25"
+   }
+  ]
  },
  {
   "id": "exoneration-qpv-2026-remplace-zfu",
@@ -23569,7 +23609,17 @@
      }
     ]
    }
-  }
+  },
+  "reponses_claude": [
+   {
+    "a": "Reda",
+    "avis": "hyper interessant , mais les agence immobiliere doivent deja faire ça ? tout le monde doit deja etre au courant non? quel est notre plus value reel?",
+    "reponse": "Réponse honnête : l'information seule ne vaut rien, les agences et les experts-comptables la donnent déjà, et l'exonération se coche dans la déclaration d'impôt. Notre seule vraie valeur serait d'amener des locataires (commerçants, soignants) à un bailleur qui a des locaux vides en quartier prioritaire. Test simple avant d'y passer du temps : appeler 3 bailleurs sociaux et leur demander s'ils paieraient pour un locataire trouvé. Sans oui, on abandonne.",
+    "le": "2026-12-25",
+    "statut": "clos",
+    "clos_le": "2026-12-25"
+   }
+  ]
  },
  {
   "id": "agefiph-maintien-emploi",
@@ -23956,7 +24006,17 @@
      }
     ]
    }
-  }
+  },
+  "reponses_claude": [
+   {
+    "a": "Reda",
+    "avis": "nul, trop specifique, peu de gain et tres difficile a trouver",
+    "reponse": "Noté : cas trop rares (un salarié handicapé dont le poste est menacé), donc clients introuvables par démarchage, pour un petit gain. Règle retenue : écarter les business où la cible est rare ou impossible à repérer dans un annuaire.",
+    "le": "2026-12-25",
+    "statut": "clos",
+    "clos_le": "2026-12-25"
+   }
+  ]
  },
  {
   "id": "france-ruralites-revitalisation-frr",
