@@ -772,3 +772,32 @@ abbr.gls:focus-visible{outline:2px solid var(--acc2);outline-offset:1px;border-r
 @media(max-width:600px){.bz.cards .swbar .fess label.f select{width:84px}.bz.cards .swbar .fess .chk{padding:2px 7px;gap:4px}.bz.cards .swbar .filt summary{padding:4px 9px}}
 @media(max-width:350px){.bz.cards .swbar .fess label.f select{width:72px}}
 .fess .fessl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.fess label.f select{min-width:0;width:auto}
+/* Ordinateur à écran peu haut (portable, fenêtre réduite) : on rend la place à la fiche (25/12, demande de Reda) */
+@media(min-width:861px) and (max-height:820px){
+ .bz.cards.band{padding-top:12px;padding-bottom:8px}
+ .bz.cards .bhead{margin-bottom:2px}.bz.cards .bhead h1{font-size:26px;line-height:1.1}
+ .bz.cards .vt button,.bz.cards .bhead .qui select{min-height:34px}
+ .bz.cards .swbar .filt summary,.bz.cards .fess select,.bz.cards .fess .chk{min-height:34px}
+ .bz.cards .prog{margin:6px 0}
+ .swtop{padding:8px 24px}.swtop .ring svg{width:42px;height:42px}.swrk{font-size:18px}
+ .swbody{padding:14px 28px 8px;gap:14px 36px}
+ .swgo{margin:2px 28px 10px;min-height:38px}
+ .stamp{top:64px}
+ .round{width:50px;height:50px;font-size:20px}.round.undo{width:38px;height:38px;font-size:16px}
+ .sw-btns{margin-top:6px}.sw-btns span{font-size:12px}
+}
+@media(min-width:861px) and (max-height:680px){
+ .bz.cards .bhead h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .bz.cards .bhead{justify-content:flex-end}
+ .swt{font-size:22px}
+}
+@media(min-width:861px) and (max-height:680px){
+ .bz.cards>.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr);column-gap:12px;align-items:center}
+ .bz.cards .bhead{grid-column:2;grid-row:1;margin:0;flex-wrap:nowrap}
+ .bz.cards .swl{display:none}
+ .bz.cards .swbar{grid-column:1;grid-row:1;min-width:0}
+ .bz.cards .prog{grid-column:1/-1;grid-row:2}
+ .bz.cards .deckz{grid-column:1/-1;grid-row:3;min-height:0;align-self:stretch}
+}
+@media(min-width:861px) and (max-height:820px){.swtop .ring b{font-size:12px}.swtop .ring b small{font-size:7px}}
+@media(min-width:861px) and (max-height:680px){.bz.cards .fess .flong{display:none}.bz.cards .fess .chk{white-space:nowrap}}
