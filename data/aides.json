@@ -4126,6 +4126,11 @@
       "texte": "On ne sait pas encore si les autres ont réussi : à vérifier."
      }
     ]
+   },
+   "conditions3": {
+    "toi": "Aucun diplôme ni agrément. Tu trouves l'entreprise et tu l'aides à faire la demande ; le conseil est fait par un professionnel choisi par la Région.",
+    "entreprise": "PME installée en région Sud, créée depuis plus d'un an, avec au moins 2 personnes, à jour de ses cotisations et pas en difficulté.",
+    "aide": "Déposer la demande sur le site de la Région (sudconnect.maregionsud.fr), de préférence après un premier contact. Une seule fois par établissement. La Région prend en charge le conseil à 100 % ; qu'elle paie le professionnel directement reste à confirmer avec la Région."
    }
   },
   "reponses_claude": [
@@ -5532,7 +5537,8 @@
   "montant_resume": "100 % HT de la phase exploratoire et 50 % HT des phases d'avant-projet, plafond 10 000 € par module, prestation par un prestataire référencé par la Région",
   "cout_entreprise": {
    "categorie": "aucun",
-   "detail": "Phase exploratoire prise en charge à 100 % ; les phases suivantes sont payées à 50 %."
+   "detail": "Phase exploratoire prise en charge à 100 % ; les phases suivantes sont payées à 50 %.",
+   "avance": "À vérifier : d'après la démarche, l'aide est versée en une fois, sur facture payée. L'entreprise avancerait donc le prix, même pour la phase payée à 100 %, puis serait remboursée."
   },
   "paliers": [
    "Phase 1 montée en compétences / exploratoire : 100 %",
@@ -5918,6 +5924,11 @@
       "texte": "On ne sait pas encore si les autres ont réussi : à vérifier."
      }
     ]
+   },
+   "conditions3": {
+    "toi": "Aucun diplôme ni agrément. Tu trouves l'entreprise, tu la présentes à un prestataire référencé par la Région et tu peux faire la demande en ligne pour elle.",
+    "entreprise": "PME de production, de logistique ou du bâtiment installée dans le Grand Est (pas de négoce, conseil ou formation), avec des comptes sains sur les 3 dernières années.",
+    "aide": "Faire la demande en ligne (messervices.grandest.fr) AVANT de commencer, avec un devis non signé d'un prestataire référencé. Découverte payée à 100 %, suite à 50 %, jusqu'à 10 000 €. Délai : 3 à 6 mois, et ce n'est pas automatique."
    }
   },
   "reponses_claude": [
@@ -11240,6 +11251,11 @@
       "texte": "Les concurrents se sont développés : la demande est réelle."
      }
     ]
+   },
+   "conditions3": {
+    "toi": "Aucun agrément pour proposer le diagnostic gratuit. Les audits payants sont faits par un prestataire labellisé.",
+    "entreprise": "Toute entreprise ou collectivité ; surtout celles visées par la loi NIS 2.",
+    "aide": "Demander le diagnostic gratuit sur monaide.cyber.gouv.fr. Les aides pour la suite se demandent sur le site de chaque Région ou de Bpifrance."
    }
   },
   "kit": {
@@ -16182,6 +16198,11 @@
       "texte": "Les concurrents se sont développés : la demande est réelle."
      }
     ]
+   },
+   "conditions3": {
+    "toi": "Aucun agrément, mais le statut est géré en pratique par l'expert-comptable de l'entreprise.",
+    "entreprise": "PME de moins de 8 ans qui consacre une grosse part de ses dépenses à la recherche.",
+    "aide": "Rien à demander : la baisse de charges s'applique directement dans la déclaration des salaires (rescrit facultatif auprès des impôts)."
    }
   },
   "reponses_claude": [
@@ -16575,6 +16596,11 @@
       "texte": "Tu dois obtenir toi-même un agrément ou un certificat avant de démarrer."
      }
     ]
+   },
+   "conditions3": {
+    "toi": "Aucun agrément. Tu aides le créateur dans ses démarches.",
+    "entreprise": "Créateur ou repreneur : demandeur d'emploi, bénéficiaire d'un minimum social, jeune, ou habitant d'un quartier prioritaire.",
+    "aide": "Demande en ligne à l'Urssaf dans les 60 jours après la création."
    }
   }
  },
@@ -22046,6 +22072,11 @@
       "texte": "Les concurrents tiennent sans exploser."
      }
     ]
+   },
+   "conditions3": {
+    "toi": "Aucun agrément. Tu vends le business plan.",
+    "entreprise": "Chômeur indemnisé par France Travail qui crée ou reprend une entreprise et qui a l'ACRE.",
+    "aide": "Demande à France Travail après la création, avec la preuve de l'ACRE. Versé en deux fois."
    }
   }
  },
@@ -22809,6 +22840,11 @@
       "texte": "Les concurrents tiennent sans exploser."
      }
     ]
+   },
+   "conditions3": {
+    "toi": "Aucun agrément pour présenter l'entreprise ; le dossier est fait avec un cabinet spécialisé.",
+    "entreprise": "Employeur privé avec un salarié handicapé dont le handicap pèse fortement sur son travail, même après aménagement.",
+    "aide": "Dossier à l'Agefiph avec l'analyse des coûts en plus et l'avis du médecin du travail."
    }
   },
   "reponses_claude": [
@@ -22836,7 +22872,8 @@
   "montant_resume": "Prise en charge des coûts pédagogiques et de la rémunération d'un PTP (coût moyen ≈ 30 000 €) ; enveloppe nationale 40 M€ en 2026",
   "cout_entreprise": {
    "categorie": "aucun",
-   "detail": "Formation et rémunération du salarié prises en charge."
+   "detail": "Formation et rémunération du salarié prises en charge.",
+   "avance": "À savoir : l'employeur verse le salaire pendant la formation, puis Transitions Pro le rembourse (avances possibles chaque mois pour les moins de 50 salariés)."
   },
   "paliers": [
    "Dotation FIPU-PTP 2026 : 40 M€ (délibération France compétences n° 05/2026), répartie par Transitions Pro (ex. AURA 6,6 M€, IDF 6,5 M€)"
@@ -23201,6 +23238,11 @@
       "texte": "Les concurrents se sont développés : la demande est réelle."
      }
     ]
+   },
+   "conditions3": {
+    "toi": "Aucun agrément. Tu passes par l'employeur et un organisme de formation.",
+    "entreprise": "Salarié usé par des gestes ou postures pénibles qui veut changer de métier ; son employeur doit accepter.",
+    "aide": "C'est le salarié qui fait la demande à Transitions Pro de sa région."
    }
   },
   "reponses_claude": [
@@ -23608,6 +23650,11 @@
       "texte": "On ne sait pas encore si les autres ont réussi : à vérifier."
      }
     ]
+   },
+   "conditions3": {
+    "toi": "Aucun agrément.",
+    "entreprise": "Entreprise de moins de 50 salariés (commerce, artisanat ou santé) créée ou reprise dans un quartier prioritaire.",
+    "aide": "Rien à demander : l'entreprise coche l'exonération dans sa déclaration de résultats. Vérifier l'adresse sur le site officiel des quartiers prioritaires."
    }
   },
   "reponses_claude": [
@@ -23635,7 +23682,8 @@
   "montant_resume": "2 100 € forfaitaires pour rechercher une solution de maintien (Cap emploi) + financement au cas par cas des aménagements (matériel, logiciels, tutorat) et de la formation de maintien dans l'emploi.",
   "cout_entreprise": {
    "categorie": "aucun",
-   "detail": "Recherche de solution financée (2 100 €) ; les aménagements sont financés au cas par cas."
+   "detail": "Recherche de solution financée (2 100 €) ; les aménagements sont financés au cas par cas.",
+   "avance": "À vérifier : pour les aménagements, l'Agefiph décide au cas par cas ; l'entreprise peut devoir avancer l'achat."
   },
   "paliers": [
    "Recherche de solutions : 2 100 €",
@@ -24005,6 +24053,11 @@
       "texte": "Les concurrents tiennent sans exploser."
      }
     ]
+   },
+   "conditions3": {
+    "toi": "Aucun agrément pour présenter l'entreprise ; la solution est cherchée avec Cap emploi.",
+    "entreprise": "Employeur privé dont un salarié handicapé risque de perdre son poste, avec l'avis du médecin du travail.",
+    "aide": "Demande via Cap emploi ou le formulaire de l'Agefiph."
    }
   },
   "reponses_claude": [
@@ -24412,6 +24465,11 @@
       "texte": "Tu dois obtenir toi-même un agrément ou un certificat avant de démarrer."
      }
     ]
+   },
+   "conditions3": {
+    "toi": "Aucun agrément.",
+    "entreprise": "Entreprise de moins de 11 salariés qui se crée ou est reprise dans une commune classée FRR.",
+    "aide": "Rien à demander : l'entreprise coche l'option dans sa déclaration de résultats. Vérifier que la commune est bien classée."
    }
   }
  },
@@ -28094,6 +28152,11 @@
       "texte": "On ne sait pas encore si les autres ont réussi : à vérifier."
      }
     ]
+   },
+   "conditions3": {
+    "toi": "Aucun agrément.",
+    "entreprise": "Entreprise du BTP de 50 salariés au plus (pas de micro-entreprise), avec moins de 1 500 € d'impôts impayés.",
+    "aide": "Formulaire sur l'espace professionnel impots.gouv.fr, par mois de carburant acheté (octobre à décembre 2026)."
    }
   }
  },
