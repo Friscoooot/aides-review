@@ -246,7 +246,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const tile = (k, n, l, cls) => `<div class="tile${cls ? ' ' + cls : ''}" data-k="${k}"><b>${n}</b><span>${l}</span></div>`;
     return `<header class="band hero dhead"><div class="wrap"><div class="dtop"><div><p class="eyebrow">Accueil</p><h1>Tableau de bord</h1>
     <p class="lede">Les idées de petits business où l'État paie une partie de la facture de tes clients : voici, en chiffres, où on en est (mis à jour chaque matin).</p></div>
-    <a class="btn pri big" href="#/business" id="gobiz">Voir les business</a></div></div></header>
+    <a class="btn pri big" href="#/business" id="gobiz">Voir les aides de l'État</a></div></div></header>
     <section class="band dashw"><div class="wrap">
     <div class="dash" id="dash" aria-label="Tableau de bord">
       <div class="tiles">${tile('act', act.length, 'idées actives')}${tile('fer', fer, 'fermées (aide terminée)', 'dim')}${tile('clo', clo, 'closes par l\'équipe', 'dim')}
@@ -317,7 +317,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
   }
   function vBusiness() {
     const v = VIEW(), ff = filtFields(v);
-    const head = `<div class="bhead"><h1>Business</h1>${QUI() ? quiSel() : ''}<div class="vt" role="group" aria-label="Affichage des idées"><button type="button" data-view="cards" aria-pressed="${v === 'cards'}"><i class="ic-cards" aria-hidden="true"></i>Cartes</button><button type="button" data-view="list" aria-pressed="${v === 'list'}"><i class="ic-list" aria-hidden="true"></i>Liste</button></div></div>`;
+    const head = `<div class="bhead"><h1>Aides de l'État</h1>${QUI() ? quiSel() : ''}<div class="vt" role="group" aria-label="Affichage des idées"><button type="button" data-view="cards" aria-pressed="${v === 'cards'}"><i class="ic-cards" aria-hidden="true"></i>Cartes</button><button type="button" data-view="list" aria-pressed="${v === 'list'}"><i class="ic-list" aria-hidden="true"></i>Liste</button></div></div>`;
     if (!(Sync.mode === 'cloud' && !Sync.user) && !QUI()) return `<section class="band bz"><div class="wrap">${head}<div class="whocard"><p class="tag">Étape 1</p><h2>Qui es-tu ?</h2><p class="lede">Tes choix (♥ ou ✕) deviennent ton avis pour l'équipe. Choisis ton prénom : cet appareil s'en souviendra. Tu pourras le changer avec « Je suis », en haut de cette page.</p>${whoBtns('big')}</div></div></section>`;
     if (v === 'list') return `<section class="band bz"><div class="wrap">${head}<p class="lede">Toutes les idées, de la plus intéressante à la moins intéressante. Change le tri selon ce qui compte pour toi.</p>
     <div class="bar">${ff.ess}<span class="count" id="cnt" aria-live="polite"></span>
@@ -677,7 +677,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const items = Object.values(S).filter(r => byId(r.aide_id) && !closR(r.aide_id) && (r.favori || r.statut !== 'a_etudier' || r.note)), CL = D.filter(a => closR(a.id));
     if (Sync.mode === 'cloud' && !Sync.user) return vLogin('Connecte-toi pour voir ton suivi.');
     return `<section class="band"><div class="wrap"><h1>Mon suivi</h1><p class="lede">Les aides sur lesquelles tu travailles, par étape. Change l'étape depuis la fiche de chaque aide.</p><p class="note shared">${Sync.mode === 'cloud' ? 'Le suivi est commun à l\'équipe : Reda, Nasrat et Samy voient et modifient les mêmes projets.' : 'Le suivi est commun à l\'équipe sur cet appareil.'}</p>
-    ${items.length ? '' : '<p class="empty">Rien pour l\'instant. Dans <a href="#/business/cartes">Business</a>, clique sur ♥ ; ou ouvre une aide et clique sur « Suivre cette aide ».</p>'}
+    ${items.length ? '' : '<p class="empty">Rien pour l\'instant. Dans <a href="#/business/cartes">Aides de l\'État</a>, clique sur ♥ ; ou ouvre une aide et clique sur « Suivre cette aide ».</p>'}
     ${items.length ? `<div class="board">${ST.map(([k, l]) => { const its = items.filter(r => r.statut === k); return `<div class="col"><h3>${l}<span class="sub">${its.length}</span></h3>${its.map(r => { const a = byId(r.aide_id); return `<a class="mini" href="#/aide/${esc(a.id)}">${r.favori ? '<span class="star">★</span> ' : ''}<b>${esc(a.nom)}</b><div class="sub">${/^\d{4}-\d{2}-\d{2}/.test(a.date_limite || '') ? 'Date limite : ' + esc(fr(a.date_limite.slice(0, 10))) + ' · ' : ''}${stepsDone(a.id).length}/${plan(a).length} étapes faites${r.note ? ' · ' + esc(r.note.slice(0, 80)) : ''}</div></a>`; }).join('') || '<span class="empty">Aucune</span>'}</div>`; }).join('')}</div>${ST.some(([k]) => !items.some(r => r.statut === k)) ? '<p class="note mob-only">Les étapes sans aide sont masquées.</p>' : ''}` : ''}
     <h2 style="margin-top:28px">Projets clos <span class="sub">${CL.length}</span></h2>${CL.length ? `<p class="note">Les projets déjà essayés par l'équipe. Ils restent visibles en grisé dans Business et sur l'Accueil. Ouvre-en un pour le rouvrir.</p>
     <div class="dead" id="clos-list">${CL.map(a => { const c = closR(a.id); return `<a href="#/aide/${esc(a.id)}"><b>${esc(fr(String(c.updated_at || '').slice(0, 10)) || '')}</b><span><b style="color:inherit;min-width:0">${esc(a.nom)}</b><br><span class="sub">Clos par ${esc(c.nom || 'un membre')}${c.commentaire ? ' : ' + esc(c.commentaire.slice(0, 120)) : ''}</span></span></a>`; }).join('')}</div>` : '<p class="note">Aucun projet clos pour l\'instant. Un projet déjà essayé se clôt depuis sa fiche (« Déjà essayé ? Clore ce projet »).</p>'}</div></section>`;
@@ -869,7 +869,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     if (g) { if (auth.state === 'set-password') { app.innerHTML = vSetPw(); bindSetPw(); title = 'Choisis ton mot de passe'; } else { app.innerHTML = vLogin(null, auth.error); bindLogin(); title = 'Connexion'; } }
     else if (v === 'connexion' && Sync.mode === 'cloud') { history.replaceState(null, '', '#/'); lastH = location.hash; app.innerHTML = vHome(); title = 'Accueil · Tableau de bord'; }
     else if (v === 'aide') { const a = byId(decodeURIComponent(id || '')); app.innerHTML = a ? vFiche(a) : vHome(); if (a) { bindFiche(a); title = a.nom; } }
-    else if (v === 'business') { app.innerHTML = vBusiness(); bindBusiness(); bindLogin(); title = 'Business'; }
+    else if (v === 'business') { app.innerHTML = vBusiness(); bindBusiness(); bindLogin(); title = 'Aides de l\'État'; }
     else if (v === 'suivi') { app.innerHTML = vSuivi(); bindLogin(); title = 'Mon suivi'; }
     else if (v === 'nouveautes') { app.innerHTML = vNouv(); title = 'Nouveautés'; }
     else if (v === 'cpf') { app.innerHTML = vCPF(); title = 'Formations CPF'; if (!CPF) loadCPF(); }

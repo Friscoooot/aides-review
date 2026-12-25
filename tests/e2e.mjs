@@ -14,7 +14,7 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  // Accueil = uniquement le tableau de bord (ni étapes, ni « Qui es-tu ? », ni liste de business)
  ok(await p.locator('#app .opp').count()===0,name+' accueil sans liste de business');
  ok(await p.locator('#app .how3, #app [data-who], #app .whocard, #quisel').count()===0,name+' accueil sans étapes ni choix d\'identité');
- ok(await p.locator('#gobiz').innerText()==='Voir les business',name+' bouton Voir les business');
+ ok(await p.locator('#gobiz').innerText()==="Voir les aides de l'État",name+' bouton Voir les aides');
  ok(await p.locator('#app a[href^="#/business"]').count()===1,name+' un seul lien vers Business');
  ok(await p.locator('.side #quisel, .side .qui').count()===0,name+' pas de « Je suis » dans la barre latérale');
  ok(await p.locator('#dash .tile').count()===6 && parseInt(await p.locator('#dash [data-k="act"] b').innerText())>0,name+' cases chiffrées');
