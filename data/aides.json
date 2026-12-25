@@ -5538,7 +5538,7 @@
   "cout_entreprise": {
    "categorie": "aucun",
    "detail": "Phase exploratoire prise en charge à 100 % ; les phases suivantes sont payées à 50 %.",
-   "avance": "À vérifier : d'après la démarche, l'aide est versée en une fois, sur facture payée. L'entreprise avancerait donc le prix, même pour la phase payée à 100 %, puis serait remboursée."
+   "avance": "Confirmé par le règlement de la Région : l'aide est versée en une fois à la fin, sur devis signé et facture payée. L'entreprise avance donc tout le prix, même pour la phase payée à 100 %, puis elle est remboursée."
   },
   "paliers": [
    "Phase 1 montée en compétences / exploratoire : 100 %",
@@ -5607,6 +5607,10 @@
    {
     "titre": "les-aides.fr – Aide aux entreprises primo-utilisatrices d'IA (Grand Est)",
     "url": "https://les-aides.fr/aide/dSAP3w/region-grand-est/aide-aux-entreprises-primo-utilisatrices-d-intelligence-artificielle.html"
+   },
+   {
+    "titre": "Règlement Module numérique Data/IA (Région Grand Est)",
+    "url": "https://www.grandest.fr/wp-content/uploads/2025/07/reglement-module-numerique-data-ia.pdf"
    }
   ],
   "verifie_le": "2026-12-19",
@@ -5926,7 +5930,7 @@
     ]
    },
    "conditions3": {
-    "toi": "Aucun diplôme ni agrément. Tu trouves l'entreprise, tu la présentes à un prestataire référencé par la Région et tu peux faire la demande en ligne pour elle.",
+    "toi": "Aucun diplôme ni agrément. Tu trouves l'entreprise, tu la présentes à un prestataire référencé par la Région et tu peux faire la demande en ligne pour elle. Le prestataire est référencé par la Région (appel à candidature, ou procédure rapide « fast track » demandée par l'entreprise) et doit rester neutre : il ne peut pas pousser une solution commerciale.",
     "entreprise": "PME de production, de logistique ou du bâtiment installée dans le Grand Est (pas de négoce, conseil ou formation), avec des comptes sains sur les 3 dernières années.",
     "aide": "Faire la demande en ligne (messervices.grandest.fr) AVANT de commencer, avec un devis non signé d'un prestataire référencé. Découverte payée à 100 %, suite à 50 %, jusqu'à 10 000 €. Délai : 3 à 6 mois, et ce n'est pas automatique."
    }
