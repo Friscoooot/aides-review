@@ -5094,7 +5094,15 @@
    ],
    "prix_conseille": "L'installateur te verse 300 à 800 € par installation. Le client te paie 200 à 400 € pour l'aide au dossier. Au total : 300 à 1 000 € par installation.",
    "temps_lancement": "3 jours pour être prêt"
-  }
+  },
+  "reponses_claude": [
+   {
+    "a": "Reda",
+    "avis": "l'entreprise doit payé une part c mort",
+    "reponse": "Compris : cette aide (l'entreprise paie une part) est retirée de la liste par défaut, comme toutes celles du même type.",
+    "le": "2026-12-25"
+   }
+  ]
  },
  {
   "id": "bretagne-pass-commerce-artisanat",
@@ -6357,7 +6365,15 @@
    ],
    "prix_conseille": "L'organisme de formation te verse 500 à 1 500 € par contrat de formation signé (jusqu'à 2 000 € pour un grand groupe de stagiaires). C'est cohérent avec 500 à 2 000 € par entreprise.",
    "temps_lancement": "4 jours pour être prêt"
-  }
+  },
+  "reponses_claude": [
+   {
+    "a": "Reda",
+    "avis": "les entrepreses doivent payé qqch c'est mort, faut trouver un business rentable pour l'entreprise aussi ! faut que le demarchage soit easy a faire",
+    "reponse": "D'accord. Les aides où l'entreprise doit payer une part sont maintenant retirées de la liste par défaut (il en reste 12 où l'entreprise ne paie rien). La veille donnera la priorité aux aides 100 % payées et faciles à vendre au téléphone.",
+    "le": "2026-12-25"
+   }
+  ]
  },
  {
   "id": "bpifrance-diag-decarbon-action",
@@ -7245,7 +7261,15 @@
    ],
    "prix_conseille": "L'expert référencé te verse 300 à 1 500 € par diagnostic signé, selon le type de diagnostic.",
    "temps_lancement": "5 jours pour être prêt (signer 2 à 3 experts de spécialités différentes)"
-  }
+  },
+  "reponses_claude": [
+   {
+    "a": "Reda",
+    "avis": "l'entreprise doit payé retire toute les entreprise qui doivent etre payé",
+    "reponse": "C'est fait : toutes les aides où l'entreprise paie une part sont retirées par défaut des Business, des cartes et du tableau de bord. On peut les réafficher dans Filtres avancés > Coût pour l'entreprise.",
+    "le": "2026-12-25"
+   }
+  ]
  },
  {
   "id": "fipu-forfait-salarie-preventeur",

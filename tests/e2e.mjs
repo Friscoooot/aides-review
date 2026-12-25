@@ -5,7 +5,7 @@ const errs=[];const ok=(c,m)=>{console.log((c?'OK  ':'ÉCHEC ')+m); if(!c) proce
 for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tablette',{width:1000,height:800},'light'],['mobile',{width:375,height:812},'light']]){
  const ctx=await br.newContext({viewport:vp,serviceWorkers:'block'}); const p=await ctx.newPage();
  // Mode local pour les tests (Supabase injoignable depuis la machine de test).
- await p.route('**/config.js',r=>r.fulfill({contentType:'text/javascript',body:'window.APP_CONFIG={SUPABASE_URL:"",SUPABASE_KEY:"",VAPID_PUBLIC_KEY:""};'}));
+ await p.route('**/config.js',r=>r.fulfill({contentType:'text/javascript',body:'window.APP_CONFIG={SUPABASE_URL:"",SUPABASE_KEY:"",VAPID_PUBLIC_KEY:""};'})); await p.addInitScript(()=>{ try{ if(!localStorage.getItem('aides:ct2')){ localStorage.setItem('aides:ct2','true'); localStorage.setItem('aides:filters', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('aides:filters')||'{}'),{ct:''}))); } }catch(_){} });
  await p.route('https://fonts.googleapis.com/**',r=>r.abort()); await p.route('https://fonts.gstatic.com/**',r=>r.abort());
  p.on('pageerror',e=>errs.push(name+': '+e.message)); p.on('console',m=>{if(m.type()==='error'&&!/ERR_FAILED|net::/.test(m.text()))errs.push(name+' console: '+m.text())});
  await p.addInitScript(t=>localStorage.setItem('aides:theme',JSON.stringify(t)),theme);
@@ -55,7 +55,7 @@ for (const [name,vp,theme] of [['desktop',{width:1440,height:900},'dark'],['tabl
  if(await p.locator('#s-pas').count()) await p.click('#s-pas > summary'); await p.check('#plan input[data-i="0"]'); ok(await p.locator('#plan > li.done').count()===1,name+' étape cochée');
  ok(await p.locator('details.acc').count()>=3,name+' sections de détails');
  ok(await p.locator('#follow').isVisible(),name+' bouton Suivre en haut de fiche');
- { const pg=await ctx.newPage(); await pg.route('**/config.js',r=>r.fulfill({contentType:'text/javascript',body:'window.APP_CONFIG={SUPABASE_URL:"",SUPABASE_KEY:"",VAPID_PUBLIC_KEY:""};'})); pg.on('pageerror',e=>errs.push(name+': '+e.message));
+ { const pg=await ctx.newPage(); await pg.route('**/config.js',r=>r.fulfill({contentType:'text/javascript',body:'window.APP_CONFIG={SUPABASE_URL:"",SUPABASE_KEY:"",VAPID_PUBLIC_KEY:""};'})); await pg.addInitScript(()=>{ try{ if(!localStorage.getItem('aides:ct2')){ localStorage.setItem('aides:ct2','true'); localStorage.setItem('aides:filters', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('aides:filters')||'{}'),{ct:''}))); } }catch(_){} }); pg.on('pageerror',e=>errs.push(name+': '+e.message));
    await pg.goto(B+'#/aide/opco-pdc-moins-50'); await pg.waitForSelector('#avis');
    ok(await pg.locator('#avis .rc').count()===1&&(await pg.locator('#avis .rc').innerText()).includes('Reda'),name+' réponse de Claude à l\'avis de Reda');
    ok((await pg.locator('#plan').textContent()).includes('Choisis une formation qui se vend'),name+' étape ajoutée au plan suite à l\'avis');

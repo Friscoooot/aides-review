@@ -9,7 +9,7 @@ for (const [name,vp] of [['desktop',{width:1440,height:900}],['mobile',{width:37
  // 1) Fausse URL Supabase, réseau bloqué
  const ctx=await br.newContext({viewport:vp,serviceWorkers:'block'}); const p=await ctx.newPage();
  p.on('pageerror',e=>errs.push(name+': '+e.message));
- await p.route('**/config.js',r=>r.fulfill({contentType:'text/javascript',body:'window.APP_CONFIG={SUPABASE_URL:"https://faux-projet.supabase.co",SUPABASE_KEY:"cle-factice",VAPID_PUBLIC_KEY:""};'}));
+ await p.route('**/config.js',r=>r.fulfill({contentType:'text/javascript',body:'window.APP_CONFIG={SUPABASE_URL:"https://faux-projet.supabase.co",SUPABASE_KEY:"cle-factice",VAPID_PUBLIC_KEY:""};'})); await p.addInitScript(()=>{ try{ if(!localStorage.getItem('aides:ct2')){ localStorage.setItem('aides:ct2','true'); localStorage.setItem('aides:filters', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('aides:filters')||'{}'),{ct:''}))); } }catch(_){} });
  await p.route(/supabase\.co|fonts\.(googleapis|gstatic)/,r=>r.abort());
  for (const h of ['#/','#/business','#/aide/subvention-risque-chimique-equipements']){
   await p.goto(B+h); await p.waitForSelector('#lf',{timeout:15000}); await p.waitForTimeout(300);

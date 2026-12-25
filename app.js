@@ -20,9 +20,11 @@
   const ceB = a => ce(a) ? `<span class="bdg ${CE[ce(a)][1]}">${CE[ce(a)][0]}</span>` : '';
   const link = s => /^https:\/\//.test(s?.url || '') ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.titre || s.url)}</a>` : esc(s?.titre || '');
 
-  let D = [], S = {}, P = null, PB = null, auth = { state: 'local' }, F = Object.assign({ q: '', th: '', st: '', srt: 'score', nat: '', dif: '', ct: '', cat: '', mod: '', na: false, fav: false, val: false, hc: false }, ls.get('filters', {}));
+  let D = [], S = {}, P = null, PB = null, auth = { state: 'local' }, F = Object.assign({ q: '', th: '', st: '', srt: 'score', nat: '', dif: '', ct: 'aucun', cat: '', mod: '', na: false, fav: false, val: false, hc: false }, ls.get('filters', {}));
+  // Avis de l'équipe (25/12) : on retire par défaut les business où l'entreprise doit payer une part ; réversible dans Filtres avancés.
+  if (!ls.get('ct2', false)) { F.ct = 'aucun'; ls.set('ct2', true); ls.set('filters', F); }
   const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); };
-  const live = () => D.filter(a => a.statut !== 'fermée');
+  const live = () => D.filter(a => a.statut !== 'fermée' && (F.ct !== 'aucun' || ce(a) === 'aucun'));
   const byId = id => D.find(a => a.id === id);
 
   // ---------- En-tête utilisateur ----------
@@ -301,7 +303,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const opts = Object.entries(TH).filter(([k]) => D.some(a => a.thematique === k)).map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
     const qs = `<label class="f" for="q">Rechercher<input id="q" type="search" placeholder="FIPU, apprentissage, CEE…"></label>`;
     const srt = `<label class="f" for="srt">${v === 'cards' ? 'Ordre des cartes' : 'Trier par'}<select id="srt"><option value="score">Score global</option><option value="gain">Gain mensuel</option><option value="auto">Automatisation</option><option value="facile">Le plus facile</option><option value="hab">Sans habilitation</option><option value="acc">Accessibilité</option><option value="reu">Meilleur taux de réussite</option><option value="date">Date limite</option><option value="nom">Nom</option></select></label>`;
-    const ct = `<label class="f" for="ct">Coût pour l'entreprise<select id="ct"><option value="">Toutes les aides</option><option value="aucun">Rien à payer</option><option value="partiel">L'entreprise paie une part</option></select></label>`;
+    const ct = `<label class="f" for="ct">Coût pour l'entreprise<select id="ct"><option value="aucun">Rien à payer pour l'entreprise (par défaut)</option><option value="">Toutes, même si l'entreprise paie une part</option><option value="partiel">Seulement celles où l'entreprise paie une part</option></select></label>`;
     const ess = `<div class="fess"><label class="f" for="mod"><span class="fessl">Type de business</span><select id="mod"><option value="">Type</option><option value="revente" title="Tu achètes et tu revends">Revente</option><option value="relation" title="Tu touches une commission ou un prix fixe">Mise en relation</option><option value="service">Service</option><option value="materiel">Matériel</option></select></label><label class="chk" for="na"><input id="na" type="checkbox"> Sans<span class="flong"> aucun</span> avis<span class="flong"> (ni de toi, ni de l'équipe)</span></label></div>`;
     return { ess, qs, srt, ct, f: `<label class="f" for="th">Thème<select id="th"><option value="">Tous</option>${opts}</select></label>
     <label class="f" for="st">Statut<select id="st"><option value="">Tous</option><option value="ouverte">Ouverte</option><option value="à venir">À venir</option><option value="à confirmer">À confirmer</option><option value="fermée">Fermée</option></select></label>
@@ -333,7 +335,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     $('progb').style.width = (all.length ? seen / all.length * 100 : 0) + '%';
     $('nleft').textContent = Q.length ? `${Q.length} idée${Q.length > 1 ? 's' : ''} restante${Q.length > 1 ? 's' : ''}.` : '';
     const swl = document.querySelector('.swl'); if (swl) swl.hidden = !Q.length;
-    const nf = ['q', 'srt', 'th', 'st', 'dif', 'ct', 'cat', 'val', 'hc', 'fav'].filter(k => k === 'q' ? F.q.trim() : k === 'srt' ? F.srt !== 'score' : F[k]).length;
+    const nf = ['q', 'srt', 'th', 'st', 'dif', 'ct', 'cat', 'val', 'hc', 'fav'].filter(k => k === 'q' ? F.q.trim() : k === 'srt' ? F.srt !== 'score' : k === 'ct' ? F.ct !== 'aucun' : F[k]).length;
     $('nf').textContent = nf ? `(${nf} actif${nf > 1 ? 's' : ''})` : '';
     const top = Q[0], nx = Q[1], nNo = Q.length ? 0 : all.filter(a => myNo(a.id)).length;
     const topCls = 'top' + (SW.ret ? ' ret-' + SW.ret : top && top.id === SW.prevNext ? ' promo' : '');
@@ -348,7 +350,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     SW.prevNext = nx ? nx.id : null; SW.ret = '';
     fitCards(); bindDeck();
     const kb = document.querySelector('.bz.cards .kbd'); if (kb && !Q.length) kb.hidden = true;
-    const cf = $('swclear'); if (cf) cf.onclick = () => { Object.assign(F, { q: '', th: '', st: '', nat: '', dif: '', ct: '', cat: '', mod: '', na: false, fav: false, val: false, hc: false }); ls.set('filters', F); ['q', 'th', 'st', 'nat', 'dif', 'ct', 'cat', 'mod'].forEach(i => $(i) && ($(i).value = '')); ['fav', 'val', 'hc', 'na'].forEach(i => $(i) && ($(i).checked = false)); drawDeck(); toast('Filtres retirés.'); ($('swno') || app).focus(); };
+    const cf = $('swclear'); if (cf) cf.onclick = () => { Object.assign(F, { q: '', th: '', st: '', nat: '', dif: '', ct: 'aucun', cat: '', mod: '', na: false, fav: false, val: false, hc: false }); ls.set('filters', F); ['q', 'th', 'st', 'nat', 'dif', 'cat', 'mod'].forEach(i => $(i) && ($(i).value = '')); $('ct') && ($('ct').value = 'aucun'); ['fav', 'val', 'hc', 'na'].forEach(i => $(i) && ($(i).checked = false)); drawDeck(); toast('Filtres retirés.'); ($('swno') || app).focus(); };
     const rs = $('swreset'); if (rs) rs.onclick = () => { all.forEach(a => myNo(a.id) && SW.redo.add(a.id)); SW.hist = []; drawDeck(); toast('Les idées écartées sont de retour. Ton avis ne change que si tu choisis à nouveau.'); ($('swno') || app).focus(); };
   }
   // Montre seulement les étapes du plan qui tiennent dans la carte (rien ne déborde).
@@ -455,7 +457,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const r = rows();
     const on = r.filter(a => !closed(a) && !closR(a.id)).length, offN = r.length - on;
     $('cnt').textContent = `${on} idée${on > 1 ? 's' : ''} active${on > 1 ? 's' : ''}${offN ? ` · ${offN} fermée${offN > 1 ? 's' : ''} ou close${offN > 1 ? 's' : ''}` : ''}`;
-    const nf = ['th', 'st', 'dif', 'ct', 'cat'].filter(k => F[k]).length + (F.q.trim() ? 1 : 0) + (F.srt !== 'score' ? 1 : 0) + ['val', 'hc', 'fav'].filter(k => F[k]).length;
+    const nf = ['th', 'st', 'dif', 'cat'].filter(k => F[k]).length + (F.ct !== 'aucun' ? 1 : 0) + (F.q.trim() ? 1 : 0) + (F.srt !== 'score' ? 1 : 0) + ['val', 'hc', 'fav'].filter(k => F[k]).length;
     if ($('nf')) $('nf').textContent = nf ? `(${nf} actif${nf > 1 ? 's' : ''})` : '';
     $('lr').innerHTML = r.length ? r.map(opp).join('') : '<p class="pad empty">Aucune aide ne correspond à ces filtres.</p>';
   }
@@ -829,7 +831,7 @@ Commence par vérifier sur la source officielle que l'aide est toujours ouverte,
     const h = location.hash.replace(/^#\/?/, '');
     const [path, qs] = h.split('?');
     let [v, id] = path.split('/');
-    if (qs && v === 'business') { const u = new URLSearchParams(qs); Object.assign(F, { q: '', th: '', st: '', nat: '', dif: '', ct: '', cat: '', mod: '', na: false, fav: false, val: false, hc: false }); if (Object.hasOwn(CAT, u.get('cat') || '')) F.cat = u.get('cat'); if (MOD[u.get('mod')]) F.mod = u.get('mod'); if (['produit', 'service', 'lien'].includes(u.get('nat'))) F.mod = { produit: 'materiel', service: 'service', lien: 'relation' }[u.get('nat')]; if (isCE(u.get('ct'))) F.ct = u.get('ct'); if (u.get('val')) F.val = true; ls.set('filters', F); }
+    if (qs && v === 'business') { const u = new URLSearchParams(qs); Object.assign(F, { q: '', th: '', st: '', nat: '', dif: '', ct: 'aucun', cat: '', mod: '', na: false, fav: false, val: false, hc: false }); if (Object.hasOwn(CAT, u.get('cat') || '')) F.cat = u.get('cat'); if (MOD[u.get('mod')]) F.mod = u.get('mod'); if (['produit', 'service', 'lien'].includes(u.get('nat'))) F.mod = { produit: 'materiel', service: 'service', lien: 'relation' }[u.get('nat')]; if (isCE(u.get('ct'))) F.ct = u.get('ct'); if (u.get('val')) F.val = true; ls.set('filters', F); }
     if (['aides', 'decouvrir', 'business'].includes(v)) {
       const m = v === 'aides' || id === 'liste' ? 'list' : v === 'decouvrir' || id === 'cartes' ? 'cards' : '';
       if (m) ls.set('bview', m);

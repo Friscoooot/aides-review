@@ -29,7 +29,7 @@ const br = await chromium.launch({ executablePath: '/usr/bin/google-chrome', arg
 const errs = []; const ok = (c, m) => { console.log((c ? 'OK  ' : 'ÉCHEC ') + m); if (!c) process.exitCode = 1; };
 for (const [name, vp, theme] of [['1280', { width: 1280, height: 900 }, 'light'], ['375', { width: 375, height: 812 }, 'dark']]) {
   const ctx = await br.newContext({ viewport: vp, serviceWorkers: 'block' }); const p = await ctx.newPage();
-  await p.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: 'window.APP_CONFIG={SUPABASE_URL:"",SUPABASE_KEY:"",VAPID_PUBLIC_KEY:""};' }));
+  await p.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: 'window.APP_CONFIG={SUPABASE_URL:"",SUPABASE_KEY:"",VAPID_PUBLIC_KEY:""};' })); await p.addInitScript(()=>{ try{ if(!localStorage.getItem('aides:ct2')){ localStorage.setItem('aides:ct2','true'); localStorage.setItem('aides:filters', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('aides:filters')||'{}'),{ct:''}))); } }catch(_){} });
   await p.route('**/data/aides.json*', r => r.fulfill({ contentType: 'application/json', body: DATA }));
   await p.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
   p.on('pageerror', e => errs.push(name + ': ' + e.message)); p.on('dialog', d => { errs.push(name + ' dialogue inattendu'); d.dismiss(); });

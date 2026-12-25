@@ -1,7 +1,7 @@
 import { chromium } from 'playwright-core';
 const b = await chromium.launch({executablePath:'/usr/bin/google-chrome'});
 const p = await b.newPage({viewport:{width:1280,height:900},serviceWorkers:'block'}); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
-await p.route('**/config.js', r=>r.fulfill({contentType:'text/javascript',body:'window.APP_CONFIG={SUPABASE_URL:"",SUPABASE_KEY:"",VAPID_PUBLIC_KEY:""};'}));
+await p.route('**/config.js', r=>r.fulfill({contentType:'text/javascript',body:'window.APP_CONFIG={SUPABASE_URL:"",SUPABASE_KEY:"",VAPID_PUBLIC_KEY:""};'})); await p.addInitScript(()=>{ try{ if(!localStorage.getItem('aides:ct2')){ localStorage.setItem('aides:ct2','true'); localStorage.setItem('aides:filters', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('aides:filters')||'{}'),{ct:''}))); } }catch(_){} });
 await p.route(/fonts\.(googleapis|gstatic)/, r=>r.abort());
 const ok=(c,m)=>{console.log((c?'OK ':'FAIL ')+m); if(!c) process.exitCode=1;};
 await p.goto('http://localhost:8765/#/business'); await p.waitForTimeout(800);
@@ -12,7 +12,7 @@ ok(parseInt(pos2) === parseInt(pos1)+1, 'suivant '+pos2);
 await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(600); ok((await p.textContent('.pn .pos'))===pos1, 'flèche gauche');
 await p.screenshot({path:'pn.png'});
 const m = await b.newPage({viewport:{width:375,height:780},serviceWorkers:'block'});
-await m.route('**/config.js', r=>r.fulfill({contentType:'text/javascript',body:'window.APP_CONFIG={SUPABASE_URL:"",SUPABASE_KEY:"",VAPID_PUBLIC_KEY:""};'}));
+await m.route('**/config.js', r=>r.fulfill({contentType:'text/javascript',body:'window.APP_CONFIG={SUPABASE_URL:"",SUPABASE_KEY:"",VAPID_PUBLIC_KEY:""};'})); await m.addInitScript(()=>{ try{ if(!localStorage.getItem('aides:ct2')){ localStorage.setItem('aides:ct2','true'); localStorage.setItem('aides:filters', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('aides:filters')||'{}'),{ct:''}))); } }catch(_){} });
 await m.goto('http://localhost:8765/#/aide/subvention-risque-chimique-equipements'); await m.waitForTimeout(800); await m.screenshot({path:'pn-m.png'});
 ok(await m.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), 'pas de défilement horizontal mobile');
 ok(errs.length===0,'pas d erreur JS');

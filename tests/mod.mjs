@@ -5,7 +5,7 @@ const b = await chromium.launch({executablePath:'/usr/bin/google-chrome'});
 const ok=(c,m)=>{console.log((c?'OK ':'FAIL ')+m); if(!c) process.exitCode=1;};
 for (const [w,h] of [[1280,900],[375,780]]) {
   const p = await b.newPage({viewport:{width:w,height:h},serviceWorkers:'block'}); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
-  await p.route('**/config.js', r=>r.fulfill({contentType:'text/javascript',body:'window.APP_CONFIG={SUPABASE_URL:"",SUPABASE_KEY:"",VAPID_PUBLIC_KEY:""};'}));
+  await p.route('**/config.js', r=>r.fulfill({contentType:'text/javascript',body:'window.APP_CONFIG={SUPABASE_URL:"",SUPABASE_KEY:"",VAPID_PUBLIC_KEY:""};'})); await p.addInitScript(()=>{ try{ if(!localStorage.getItem('aides:ct2')){ localStorage.setItem('aides:ct2','true'); localStorage.setItem('aides:filters', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('aides:filters')||'{}'),{ct:''}))); } }catch(_){} });
   await p.addInitScript(()=>{ try{ if(!localStorage.getItem('qui')) localStorage.setItem('qui','Reda'); }catch(_){} });
   await p.route(/fonts\.(googleapis|gstatic)/, r=>r.abort());
   await p.goto('http://localhost:8765/#/business/liste'); await p.waitForSelector('#lr .opp');
@@ -55,3 +55,17 @@ for (const [w,h] of [[1280,900],[375,780]]) {
   await p.close();
 }
 await b.close();
+{ // Avis de l'équipe (25/12) : par défaut, seules les aides où l'entreprise ne paie rien
+  const b2 = await chromium.launch({executablePath:'/usr/bin/google-chrome'});
+  const p = await b2.newPage({viewport:{width:1280,height:900},serviceWorkers:'block'});
+  await p.route('**/config.js', r=>r.fulfill({contentType:'text/javascript',body:'window.APP_CONFIG={SUPABASE_URL:"",SUPABASE_KEY:"",VAPID_PUBLIC_KEY:""};'}));
+  await p.addInitScript(()=>{ localStorage.setItem('qui','Reda'); });
+  await p.goto('http://localhost:8765/#/business/liste'); await p.waitForSelector('#lr .opp');
+  const D2 = JSON.parse(fs.readFileSync('/home/user/app/data/aides.json','utf8')).filter(a=>a.cout_entreprise?.categorie==='aucun');
+  const n = await p.locator('#lr .opp').count();
+  ok(n===D2.length && await p.locator('#lr .opp .bdg.ce').count()===0, `par défaut : seulement les ${D2.length} aides où l'entreprise ne paie rien (${n})`);
+  await p.evaluate(()=>{document.getElementById('filt').open=true}); await p.selectOption('#ct',''); await p.waitForTimeout(300);
+  ok(await p.locator('#lr .opp').count()===75, 'réversible : « Toutes » réaffiche les 75');
+  await p.goto('http://localhost:8765/#/'); await p.waitForTimeout(600);
+  await b2.close();
+}
