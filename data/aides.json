@@ -29631,7 +29631,7 @@
    "type": "Expert-comptable / avocat pour la structuration de la reprise"
   },
   "demarche": "Déduction fiscale dans la liasse ; montage de la reprise par le conseil.",
-  "nouveaute": "Mesure du budget 2027 adopté le 18/12/2026, sous réserve du Conseil constitutionnel, de la promulgation et des décrets.",
+  "nouveaute": "Mesure du budget 2027 adopté le 18/12/2026, sous réserve du Conseil constitutionnel, de la promulgation et des décrets. 26/12/2026 : loi de finances 2027 adoptée définitivement le 18/12/2026 : droits de mutation à 0,1 % pour les cessions du 01/01/2027 au 31/12/2029 ; suramortissement de 60 % (micro-entreprise) ou 30 % (autres PME) ; abattement du dirigeant porté à 1 M€ ; salariés repreneurs à la direction 5 ans (4 en SCOP). En attente du Conseil constitutionnel.",
   "opportunite": {
    "score": 6,
    "pourquoi": "Le marché de la transmission est très large (plusieurs centaines de milliers de dirigeants de plus de 60 ans) ; la mesure est nouvelle, et l'avantage pour un cédant qui vend à ses salariés peut atteindre 1 M€ d'abattement.",
@@ -29660,10 +29660,14 @@
    {
     "titre": "FranceTransactions – Budget 2027 : tout ce qui change pour les entreprises",
     "url": "https://www.francetransactions.com/actus/actualites-fiscales/budget-2027-impots-cotisations-sociales-investissements-transmission.html"
+   },
+   {
+    "titre": "Budget 2027 adopté : ce qui change pour les entreprises (MaxCompta, 19/12/2026)",
+    "url": "https://www.maxcompta.com/blogs/actualites/budget-2027-adopte-mesures-entreprises-independants"
    }
   ],
   "confiance": "basse",
-  "verifie_le": "2026-12-19",
+  "verifie_le": "2026-12-26",
   "barriere_entree": "Expertise fiscale reprise",
   "delai_premier_euro": "6-12 mois",
   "concurrence": "Experts-comptables, avocats",
@@ -29677,6 +29681,10 @@
    {
     "date": "2026-12-19",
     "modif": "risque : LF 2027 non promulguée (critique 2)"
+   },
+   {
+    "date": "2026-12-26",
+    "modif": "veille : loi de finances 2027 adoptée le 18/12/2026, en attente du Conseil constitutionnel"
    }
   ],
   "synthese": {
@@ -29701,7 +29709,7 @@
    "volume_mois": 0,
    "score_global": 0,
    "rang": 74,
-   "en_clair": "Pour les petites entreprises rachetées qui investissent. Elles paieraient moins d'impôt, mais rien n'est encore voté. Toi, tu attends la loi avant de proposer quoi que ce soit.",
+   "en_clair": "Pour les petites entreprises rachetées, notamment par leurs salariés. Elles paieront moins d'impôt et de frais de vente (loi votée le 18/12/2026, en attente du Conseil constitutionnel). Toi, tu envoies vendeurs et repreneurs vers un expert-comptable ou un avocat.",
    "glossaire": [
     {
      "mot": "suramortissement",
@@ -29985,7 +29993,7 @@
    "type": "Fournisseurs/intégrateurs d'équipements industriels 4.0 (l'avantage porte sur leurs ventes)"
   },
   "demarche": "Déduction extra-comptable dans la liasse fiscale ; aucune demande préalable.",
-  "nouveaute": "Article du PLF 2027, texte adopté via le 49.3 ; promulgation à confirmer (Conseil constitutionnel).",
+  "nouveaute": "Article du PLF 2027, texte adopté via le 49.3 ; promulgation à confirmer (Conseil constitutionnel). 26/12/2026 : loi de finances 2027 adoptée définitivement le 18/12/2026 (article 35, art. 39 decies H du CGI) : 80 % petites PME, 40 % moyennes et ETI ; 120 %/80 % en zone AFR ; biens neufs acquis du 01/01/2027 au 31/12/2029, commandés à partir du 01/10/2026. En attente du Conseil constitutionnel et de la promulgation.",
   "opportunite": {
    "score": 9,
    "pourquoi": "Le levier commercial idéal pour les vendeurs de machines : avantage fiscal massif et nouveau, des dizaines de milliers de PME industrielles éligibles, investissements de plusieurs dizaines de milliers d'euros. Cumulable en principe avec les subventions France 2030 régionalisées (à vérifier).",
@@ -30021,10 +30029,14 @@
    {
     "titre": "GAC – PLF 2027 point décembre (suramortissement Industrie 4.0 au Sénat)",
     "url": "https://group-gac.com/en/plf-2027-cir-cii-jei-ip-box-point-decembre/"
+   },
+   {
+    "titre": "Budget 2027 adopté : ce qui change pour les entreprises (MaxCompta, 19/12/2026)",
+    "url": "https://www.maxcompta.com/blogs/actualites/budget-2027-adopte-mesures-entreprises-independants"
    }
   ],
   "confiance": "basse",
-  "verifie_le": "2026-12-19",
+  "verifie_le": "2026-12-26",
   "barriere_entree": "Aucune pour l'apport ; distributeur de robots/cobots partenaire",
   "delai_premier_euro": "4-9 mois (dès promulgation, T2 2027)",
   "concurrence": "Distributeurs, intégrateurs, experts-comptables",
@@ -30038,6 +30050,10 @@
    {
     "date": "2026-12-19",
     "modif": "confiance moyenne→basse ; LF 2027 non promulguée (critique 2)"
+   },
+   {
+    "date": "2026-12-26",
+    "modif": "veille : loi de finances 2027 adoptée le 18/12/2026, en attente du Conseil constitutionnel"
    }
   ],
   "synthese": {
@@ -30081,7 +30097,7 @@
    "volume_mois": 3,
    "score_global": 0,
    "rang": 75,
-   "en_clair": "Pour les PME industrielles qui achètent de nouvelles machines. Elles paient moins d'impôt, mais avancent tout le prix. Toi, dès que la loi est officielle, un vendeur de robots te paie par vente.",
+   "en_clair": "Pour les PME industrielles qui achètent de nouvelles machines. Elles paieront moins d'impôt (loi votée le 18/12/2026, en attente du Conseil constitutionnel), mais avancent tout le prix. Toi, un vendeur de robots te paie par vente.",
    "glossaire": [
     {
      "mot": "suramortissement",
