@@ -16,13 +16,13 @@
    "Accord écrit du propriétaire de la certification (« habilitation »)",
    "Inscription sur Mon Compte Formation : jusqu'à 2 mois de réponse",
    "Coût et conditions du partenariat Isograd : à demander",
-   "L'apprenant paie 150 € (sauf exceptions). Un supplément est voté pour 2027, montant pas encore fixé",
+   "L'apprenant paie 150 € (sauf exceptions, ex. demandeurs d'emploi). Une hausse est prévue en 2027 (350 € annoncés par le gouvernement) : montant à confirmer, aucun texte publié au 28/12/2026.",
    "Beaucoup de concurrents",
    "Interdit de démarcher les gens pour leur CPF (téléphone, SMS, réseaux sociaux)"
   ],
   "demande": "Forte : environ 20 000 dossiers CPF pour Excel comptés sur 2025-2026 (marque de l'examen non précisée), à 2 359 € en moyenne.",
   "gain_est_une_estimation": true,
-  "verifie_le": "2026-12-25",
+  "verifie_le": "2026-12-28",
   "sources": [
    {
     "titre": "Examen TOSA Excel RS7256 - HUB Formation",
@@ -35,6 +35,10 @@
    {
     "titre": "Formations à distance et CPF",
     "url": "https://up-academie.com/formations-a-distance-cpf/"
+   },
+   {
+    "titre": "PLF 2027 et CPF à 350 € : qui décide quoi (CPFormation, mis à jour 02/12/2026)",
+    "url": "https://cpformation.com/plf-2027-et-cpf-a-350-e-loi-decret-arrete-qui-decide-vraiment-quoi/"
    }
   ]
  },
@@ -57,12 +61,12 @@
    "InKréa demande 2 ans d'ancienneté et d'être déjà sur Mon Compte Formation : voir d'abord les autres",
    "Au moins 8 h de cours en direct chez InKréa",
    "Le formateur doit avoir la certification lui-même (InKréa)",
-   "L'apprenant paie 150 € (sauf exceptions). Un supplément est voté pour 2027, montant pas encore fixé",
+   "L'apprenant paie 150 € (sauf exceptions, ex. demandeurs d'emploi). Une hausse est prévue en 2027 (350 € annoncés par le gouvernement) : montant à confirmer, aucun texte publié au 28/12/2026.",
    "Interdit de démarcher les gens pour leur CPF (téléphone, SMS, réseaux sociaux)"
   ],
   "demande": "Forte, mais 774 formations sont déjà en vente sur ces certifications.",
   "gain_est_une_estimation": true,
-  "verifie_le": "2026-12-25",
+  "verifie_le": "2026-12-28",
   "sources": [
    {
     "titre": "Certifications IA 2026 : codes, prix, validité",
@@ -71,6 +75,10 @@
    {
     "titre": "Conditions partenaires InKréa",
     "url": "https://www.inkrea-certifications.fr/formulaire-partenaires"
+   },
+   {
+    "titre": "PLF 2027 et CPF à 350 € : qui décide quoi (CPFormation, mis à jour 02/12/2026)",
+    "url": "https://cpformation.com/plf-2027-et-cpf-a-350-e-loi-decret-arrete-qui-decide-vraiment-quoi/"
    }
   ]
  },
@@ -94,12 +102,12 @@
    "Un vrai professeur est obligatoire : 100 % en ligne sans professeur refusé",
    "Le parcours doit viser le niveau B1 : pas idéal pour un grand débutant",
    "Le projet doit être professionnel, pas seulement culturel ou religieux",
-   "L'apprenant paie 150 € (sauf exceptions). Un supplément est voté pour 2027, montant pas encore fixé",
+   "L'apprenant paie 150 € (sauf exceptions, ex. demandeurs d'emploi). Une hausse est prévue en 2027 (350 € annoncés par le gouvernement) : montant à confirmer, aucun texte publié au 28/12/2026.",
    "Interdit de démarcher les gens pour leur CPF (téléphone, SMS, réseaux sociaux)"
   ],
   "demande": "Ciblée. Aucun chiffre fiable trouvé pour l'arabe seul ; les langues font 11 % des dossiers CPF en 2025.",
   "gain_est_une_estimation": true,
-  "verifie_le": "2026-12-25",
+  "verifie_le": "2026-12-28",
   "sources": [
    {
     "titre": "Tarifs partenaires LILATE",
@@ -116,6 +124,10 @@
    {
     "titre": "Arabe et CPF",
     "url": "https://cpformation.com/cpf-darabe/"
+   },
+   {
+    "titre": "PLF 2027 et CPF à 350 € : qui décide quoi (CPFormation, mis à jour 02/12/2026)",
+    "url": "https://cpformation.com/plf-2027-et-cpf-a-350-e-loi-decret-arrete-qui-decide-vraiment-quoi/"
    }
   ]
  },
@@ -136,14 +148,14 @@
    "Accord écrit du propriétaire de la certification (« habilitation »)",
    "Inscription sur Mon Compte Formation : jusqu'à 2 mois de réponse",
    "LanguageCert vérifie le professeur, le programme et la qualité",
-   "L'apprenant paie 150 € (sauf exceptions). Un supplément est voté pour 2027, montant pas encore fixé",
+   "L'apprenant paie 150 € (sauf exceptions, ex. demandeurs d'emploi). Une hausse est prévue en 2027 (350 € annoncés par le gouvernement) : montant à confirmer, aucun texte publié au 28/12/2026.",
    "Prix du partenariat non publié : à demander",
    "Concurrence très forte",
    "Interdit de démarcher les gens pour leur CPF (téléphone, SMS, réseaux sociaux)"
   ],
   "demande": "Très forte : c'est la première langue du CPF. Ex. TOEIC : environ 24 000 dossiers comptés sur 2025-2026.",
   "gain_est_une_estimation": true,
-  "verifie_le": "2026-12-25",
+  "verifie_le": "2026-12-28",
   "sources": [
    {
     "titre": "LanguageCert - organismes de formation",
@@ -152,6 +164,10 @@
    {
     "titre": "Prix d'une formation CPF en 2026 (données Caisse des Dépôts)",
     "url": "https://macalculatriceenligne.com/etudes/prix-formation-cpf-2026/"
+   },
+   {
+    "titre": "PLF 2027 et CPF à 350 € : qui décide quoi (CPFormation, mis à jour 02/12/2026)",
+    "url": "https://cpformation.com/plf-2027-et-cpf-a-350-e-loi-decret-arrete-qui-decide-vraiment-quoi/"
    }
   ]
  },
@@ -173,12 +189,12 @@
    "Inscription sur Mon Compte Formation : jusqu'à 2 mois de réponse",
    "Accord de CCI France : prix et conditions non publiés",
    "Jury avec au moins la moitié de personnes extérieures",
-   "L'apprenant paie 150 € (sauf exceptions). Un supplément est voté pour 2027, montant pas encore fixé",
+   "L'apprenant paie 150 € (sauf exceptions, ex. demandeurs d'emploi). Une hausse est prévue en 2027 (350 € annoncés par le gouvernement) : montant à confirmer, aucun texte publié au 28/12/2026.",
    "Interdit de démarcher les gens pour leur CPF (téléphone, SMS, réseaux sociaux)"
   ],
   "demande": "Bonne, mais aucun volume chiffré trouvé. Le CPF exige une vraie certification depuis le 16/02/2025.",
   "gain_est_une_estimation": true,
-  "verifie_le": "2026-12-25",
+  "verifie_le": "2026-12-28",
   "sources": [
    {
     "titre": "Fiche RS6923",
@@ -187,6 +203,10 @@
    {
     "titre": "Création d'entreprise et CPF",
     "url": "https://www.formacaen.com/blog/formation-creation-entreprise-cpf-eligible/"
+   },
+   {
+    "titre": "PLF 2027 et CPF à 350 € : qui décide quoi (CPFormation, mis à jour 02/12/2026)",
+    "url": "https://cpformation.com/plf-2027-et-cpf-a-350-e-loi-decret-arrete-qui-decide-vraiment-quoi/"
    }
   ]
  },
@@ -205,14 +225,14 @@
   "obstacles": [
    "Qualiopi avec la catégorie « bilans de compétences », en plus de la catégorie « formation »",
    "Inscription sur Mon Compte Formation : jusqu'à 2 mois de réponse",
-   "L'apprenant paie 150 € (sauf exceptions)",
+   "L'apprenant paie 150 € (sauf exceptions, ex. demandeurs d'emploi). Une hausse est prévue en 2027 (350 € annoncés par le gouvernement) : montant à confirmer, aucun texte publié au 28/12/2026.",
    "Il faut savoir mener des entretiens, ou payer un consultant",
    "Un seul bilan tous les 5 ans par personne : pas de client qui revient",
    "Interdit de démarcher les gens pour leur CPF (téléphone, SMS, réseaux sociaux)"
   ],
   "demande": "Très forte : 7 % des dossiers CPF en 2025, 2e place après le permis.",
   "gain_est_une_estimation": true,
-  "verifie_le": "2026-12-25",
+  "verifie_le": "2026-12-28",
   "sources": [
    {
     "titre": "Top 10 des formations CPF",
@@ -221,6 +241,10 @@
    {
     "titre": "Plafonds CPF",
     "url": "https://camorra.fr/blog/cpf-reste-a-charge-150-euros-2027-majoration/"
+   },
+   {
+    "titre": "PLF 2027 et CPF à 350 € : qui décide quoi (CPFormation, mis à jour 02/12/2026)",
+    "url": "https://cpformation.com/plf-2027-et-cpf-a-350-e-loi-decret-arrete-qui-decide-vraiment-quoi/"
    }
   ]
  }
