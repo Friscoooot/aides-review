@@ -13840,7 +13840,7 @@
    "type": "organisme de formation Qualiopi"
   },
   "demarche": "Demande en ligne sur l'espace de l'OPCO de branche avant le démarrage.",
-  "nouveaute": "Baisse de la dotation de l'État en 2026 : AKTO suspend le PDC-50 dans 11 branches et ne prend aucun dossier 2027 en attente ; réforme TVA OPCO au 1er octobre 2026.",
+  "nouveaute": "Baisse de la dotation de l'État en 2026 : AKTO suspend le PDC-50 dans 11 branches et ne prend aucun dossier 2027 en attente ; réforme TVA OPCO au 1er octobre 2026. Au 30/12/2026 : règles 2027 publiées seulement par Uniformation (comme 2026, jusqu'à 5 000 € par an selon les fonds). AKTO bloque toute demande pour une formation démarrant en 2027 dans 11 branches (organismes de formation, enseignement privé non lucratif, propreté, déchets, autoroutes, commerce de gros, quincaillerie, entretien textile, exploitations forestières, travail mécanique du bois, eau et assainissement), budgets annoncés « début 2027 ». Atlas, Afdas, Constructys, Ocapiat, Opco 2i, Opco EP, Mobilités, Santé, L'Opcommerce : règles 2027 pas encore publiées.",
   "opportunite": {
    "score": 7,
    "pourquoi": "Marché immense (TPE/PME) et formation obligatoirement externe, mais budgets en forte tension : l'urgence est de déposer en début d'année 2027 dès l'ouverture.",
@@ -13878,9 +13878,17 @@
    {
     "titre": "Opco EP - Newsletter IPF juillet 2026",
     "url": "https://www.opcoep.fr/ressources/centre-ressources/IPF/newsletter-IPF-juillet-2026-opcoep.pdf"
+   },
+   {
+    "titre": "Règles OPCO 2027 du plan de développement des compétences (CPFormation, 14/12/2026)",
+    "url": "https://cpformation.com/regles-opco-2027-plan-developpement-competences/"
+   },
+   {
+    "titre": "AKTO formation 2027 : demandes bloquées dans 11 branches (Certiforma, 17/12/2026)",
+    "url": "https://certiforma.fr/akto-formation-2027-demandes-bloquees-branches/"
    }
   ],
-  "verifie_le": "2026-12-19",
+  "verifie_le": "2026-12-30",
   "confiance": "moyenne",
   "barriere_entree": "Qualiopi pour former",
   "delai_premier_euro": "2-6 mois",
@@ -13891,6 +13899,10 @@
    {
     "date": "2026-12-19",
     "modif": "plafond Uniformation marqué à sourcer ; ajout accessibilité Reda et champs business (critique 1)"
+   },
+   {
+    "date": "2026-12-30",
+    "modif": "veille : règles OPCO 2027 (Uniformation publiée, 11 branches AKTO bloquées, autres OPCO en attente)"
    }
   ],
   "synthese": {
