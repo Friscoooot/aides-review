@@ -44,7 +44,7 @@
    "type": "Fournisseur attestant la conformité au cahier des charges ; organisme de formation habilité Assurance Maladie-RP/INRS pour les formations ; ergonome/IPRP pour le diagnostic"
   },
   "demarche": "Net-entreprises.fr > Compte entreprise > 'Demander une subvention' (service ResAFS), fichiers ≤ 3 Mo ; travailleurs indépendants par e-mail à la caisse régionale ; confirmation sous 2 mois ; tel 3679",
-  "nouveaute": "2026 : ouverte à toutes tailles, minimum abaissé à 500 €, de minimis 300 000 €, convention > 23 000 €, conditions d'attribution révisées en mai puis août 2026 ; taux 85 % et plafonds doublés pour les branches à accord étendu (CIR-3/2026 du 26/01/2026). 2027 : dotation FIPU 200 M€ dont 150 M€ d'aides aux entreprises (70 % réservés aux ≤ 49 salariés), plafonds relevés, jusqu'à 40 000 € selon la presse, à confirmer par la circulaire Cnam 2027. ALERTE VEILLE : surveiller la circulaire FIPU 2027 sur circulaires.ameli.fr. Note : le taux de 85 % n'apparaît pas sur le dépliant Cramif de juillet 2026 (« conditions plus favorables ») ; il reste sourcé par Tissot et la CIR-3/2026.",
+  "nouveaute": "2026 : ouverte à toutes tailles, minimum abaissé à 500 €, de minimis 300 000 €, convention > 23 000 €, conditions d'attribution révisées en mai puis août 2026 ; taux 85 % et plafonds doublés pour les branches à accord étendu (CIR-3/2026 du 26/01/2026). 2027 : dotation FIPU 200 M€ dont 150 M€ d'aides aux entreprises (70 % réservés aux ≤ 49 salariés), plafonds relevés, jusqu'à 40 000 € selon la presse, à confirmer par la circulaire Cnam 2027. ALERTE VEILLE : surveiller la circulaire FIPU 2027 sur circulaires.ameli.fr. Note : le taux de 85 % n'apparaît pas sur le dépliant Cramif de juillet 2026 (« conditions plus favorables ») ; il reste sourcé par Tissot et la CIR-3/2026. 01/01/2027 : selon les orientations 2027 de la commission AT-MP (ameli.fr, 20/11/2026), le plafond pour les équipements, formations et diagnostics passerait de 25 000 € à 40 000 € en 2027 (total 90 000 € sur 2024-2027 pour 1 à 199 salariés) ; achats 2027 couverts jusqu'au 30/06/2028. Non encore confirmé par une circulaire Cnam : confiance basse sur ce point.",
   "opportunite": {
    "score": 10,
    "pourquoi": "Aide phare (≈ 150 M€/an d'aides entreprises), toutes tailles, tous secteurs à manutention ; ne se touche qu'en achetant équipement/formation/diagnostic à un tiers ; montants élevés (jusqu'à 75 000-125 000 €) ; règles 2026 mouvantes donc besoin d'accompagnement ; fin de COG 2027 crée l'urgence",
@@ -125,10 +125,14 @@
    {
     "titre": "Cramif - Dépliant Subvention Prévention des risques ergonomiques (juillet 2026)",
     "url": "https://www.cramif.fr/sites/default/files/2026-07/depliant-subvention-prevention-risques-ergonomiques_1.pdf"
+   },
+   {
+    "titre": "FIPU 2027 : jusqu’à 40 000 € (Assistant juridique, 16/12/2026)",
+    "url": "https://www.assistant-juridique.fr/actualites/entreprises/fipu_2027_aide_equipements_risques_ergonomiques.jsp"
    }
   ],
   "confiance": "haute",
-  "verifie_le": "2026-12-19",
+  "verifie_le": "2027-01-01",
   "barriere_entree": "Pour être prestataire : OF habilité INRS (PRAP), ergonome/IPRP ou fournisseur conforme au cahier des charges ; aucune pour l'apport",
   "delai_premier_euro": "1-3 mois",
   "concurrence": "Très forte : OF PRAP, fabricants/distributeurs, OPPBTP (gratuit BTP), Carsat",
@@ -146,6 +150,10 @@
    {
     "date": "2026-12-19",
     "modif": "source dépliant Cramif 07/2026 ajoutée ; risque_arret reformulé (fin de l'enveloppe 2024-2027, pas du FIPU) ; réserve sur le taux 85 % (critique 2)"
+   },
+   {
+    "date": "2027-01-01",
+    "modif": "veille : plafond 2027 annoncé à 40 000 € (à confirmer)"
    }
   ],
   "synthese": {
@@ -26425,7 +26433,7 @@
   "financeur": "ADEME",
   "type": "appel à projets",
   "thematique": "ecologie-energie",
-  "statut": "ouverte",
+  "statut": "fermée",
   "date_ouverture": "2025-02-06",
   "date_limite": "2026-12-31",
   "beneficiaires": "Entreprises exploitant des sites soumis au décret tertiaire (dispositif éco-énergie tertiaire), avec un périmètre de 5 à 20 sites dans au moins deux régions",
@@ -26497,7 +26505,7 @@
    }
   ],
   "confiance": "haute",
-  "verifie_le": "2026-12-19",
+  "verifie_le": "2027-01-01",
   "barriere_entree": "Bureau d'études + données OPERAT multi-sites",
   "delai_premier_euro": "Impossible (clôture 31/12/2026)",
   "concurrence": "Bureaux d'études spécialisés",
@@ -26511,6 +26519,10 @@
    {
     "date": "2026-12-19",
     "modif": "expire le 31/12/2026 : passage automatique en « fermée » programmé au 01/01/2027 (critique 2)"
+   },
+   {
+    "date": "2027-01-01",
+    "modif": "veille : fermée (date limite du 31/12/2026 dépassée)"
    }
   ],
   "synthese": {
@@ -26535,7 +26547,7 @@
    "volume_mois": 0,
    "score_global": 0,
    "rang": 65,
-   "en_clair": "Pour les entreprises qui ont 5 à 20 bureaux ou magasins dans plusieurs régions. L'État paie une partie d'un chauffage propre. L'appel ferme fin 2026 : toi, tu gardes ces contacts pour 2027.",
+   "en_clair": "Aide fermée depuis le 31/12/2026. Pour les entreprises qui ont 5 à 20 bureaux ou magasins dans plusieurs régions. L'État paie une partie d'un chauffage propre. L'appel ferme fin 2026 : toi, tu gardes ces contacts pour 2027.",
    "glossaire": [
     {
      "mot": "ADEME",
@@ -28217,7 +28229,7 @@
   "financeur": "État (ministère du Travail), versée par l'ASP",
   "type": "prime",
   "thematique": "alternance-emploi",
-  "statut": "ouverte",
+  "statut": "fermée",
   "date_ouverture": "2026-03-08",
   "date_limite": "2026-12-31",
   "beneficiaires": "Toutes entreprises du privé (et certains employeurs publics) concluant un contrat d'apprentissage jusqu'au niveau 7 (bac+5) ; les 250+ salariés sous condition de quota d'alternants",
@@ -28298,7 +28310,7 @@
     "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F39190?lang=en"
    }
   ],
-  "verifie_le": "2026-12-19",
+  "verifie_le": "2027-01-01",
   "confiance": "haute",
   "barriere_entree": "Aucune ; aide automatique via l'OPCO",
   "delai_premier_euro": "1-3 mois",
@@ -28313,6 +28325,10 @@
    {
     "date": "2026-12-19",
     "modif": "expire le 31/12/2026 : passage automatique en « fermée » programmé au 01/01/2027 (critique 2)"
+   },
+   {
+    "date": "2027-01-01",
+    "modif": "veille : fermée (date limite du 31/12/2026 dépassée)"
    }
   ],
   "synthese": {
@@ -28337,7 +28353,7 @@
    "volume_mois": 0,
    "score_global": 0,
    "rang": 70,
-   "en_clair": "Pour les employeurs qui ont pris un apprenti en 2026. L'État donne de 750 € à 4 500 € la première année, mais l'entreprise paie le salaire. C'est trop tard pour un nouveau client : attends l'aide 2027.",
+   "en_clair": "Aide fermée depuis le 31/12/2026. Pour les employeurs qui ont pris un apprenti en 2026. L'État donne de 750 € à 4 500 € la première année, mais l'entreprise paie le salaire. C'est trop tard pour un nouveau client : attends l'aide 2027.",
    "glossaire": [
     {
      "mot": "ASP",
@@ -29643,7 +29659,7 @@
    "type": "Expert-comptable / avocat pour la structuration de la reprise"
   },
   "demarche": "Déduction fiscale dans la liasse ; montage de la reprise par le conseil.",
-  "nouveaute": "Mesure du budget 2027 adopté le 18/12/2026, sous réserve du Conseil constitutionnel, de la promulgation et des décrets. 26/12/2026 : loi de finances 2027 adoptée définitivement le 18/12/2026 : droits de mutation à 0,1 % pour les cessions du 01/01/2027 au 31/12/2029 ; suramortissement de 60 % (micro-entreprise) ou 30 % (autres PME) ; abattement du dirigeant porté à 1 M€ ; salariés repreneurs à la direction 5 ans (4 en SCOP). En attente du Conseil constitutionnel.",
+  "nouveaute": "Mesure du budget 2027 adopté le 18/12/2026, sous réserve du Conseil constitutionnel, de la promulgation et des décrets. 26/12/2026 : loi de finances 2027 adoptée définitivement le 18/12/2026 : droits de mutation à 0,1 % pour les cessions du 01/01/2027 au 31/12/2029 ; suramortissement de 60 % (micro-entreprise) ou 30 % (autres PME) ; abattement du dirigeant porté à 1 M€ ; salariés repreneurs à la direction 5 ans (4 en SCOP). En attente du Conseil constitutionnel. 01/01/2027 : le Conseil constitutionnel a validé l'essentiel de la loi de finances (décision n° 2026-919 DC du 30/12/2026 ; cette mesure ne figure pas parmi les 8 dispositions censurées) ; loi annoncée publiée au Journal officiel du 01/01/2027.",
   "opportunite": {
    "score": 6,
    "pourquoi": "Le marché de la transmission est très large (plusieurs centaines de milliers de dirigeants de plus de 60 ans) ; la mesure est nouvelle, et l'avantage pour un cédant qui vend à ses salariés peut atteindre 1 M€ d'abattement.",
@@ -29676,10 +29692,14 @@
    {
     "titre": "Budget 2027 adopté : ce qui change pour les entreprises (MaxCompta, 19/12/2026)",
     "url": "https://www.maxcompta.com/blogs/actualites/budget-2027-adopte-mesures-entreprises-independants"
+   },
+   {
+    "titre": "Loi de finances 2027 : le Conseil constitutionnel valide l’essentiel (Légifiscal)",
+    "url": "https://www.legifiscal.fr/actualites-fiscales/4817-loi-finances-2027-conseil-constitutionnel-valide-essentiel-plafond-indemnites-rupture.html"
    }
   ],
   "confiance": "basse",
-  "verifie_le": "2026-12-26",
+  "verifie_le": "2027-01-01",
   "barriere_entree": "Expertise fiscale reprise",
   "delai_premier_euro": "6-12 mois",
   "concurrence": "Experts-comptables, avocats",
@@ -29697,6 +29717,10 @@
    {
     "date": "2026-12-26",
     "modif": "veille : loi de finances 2027 adoptée le 18/12/2026, en attente du Conseil constitutionnel"
+   },
+   {
+    "date": "2027-01-01",
+    "modif": "veille : loi de finances 2027 validée par le Conseil constitutionnel (2026-919 DC)"
    }
   ],
   "synthese": {
@@ -29721,7 +29745,7 @@
    "volume_mois": 0,
    "score_global": 0,
    "rang": 74,
-   "en_clair": "Pour les petites entreprises rachetées, notamment par leurs salariés. Elles paieront moins d'impôt et de frais de vente (loi votée le 18/12/2026, en attente du Conseil constitutionnel). Toi, tu envoies vendeurs et repreneurs vers un expert-comptable ou un avocat.",
+   "en_clair": "Pour les petites entreprises rachetées, notamment par leurs salariés. Elles paieront moins d'impôt et de frais de vente (loi validée le 30/12/2026, en vigueur en 2027). Toi, tu envoies vendeurs et repreneurs vers un expert-comptable ou un avocat.",
    "glossaire": [
     {
      "mot": "suramortissement",
@@ -30005,7 +30029,7 @@
    "type": "Fournisseurs/intégrateurs d'équipements industriels 4.0 (l'avantage porte sur leurs ventes)"
   },
   "demarche": "Déduction extra-comptable dans la liasse fiscale ; aucune demande préalable.",
-  "nouveaute": "Article du PLF 2027, texte adopté via le 49.3 ; promulgation à confirmer (Conseil constitutionnel). 26/12/2026 : loi de finances 2027 adoptée définitivement le 18/12/2026 (article 35, art. 39 decies H du CGI) : 80 % petites PME, 40 % moyennes et ETI ; 120 %/80 % en zone AFR ; biens neufs acquis du 01/01/2027 au 31/12/2029, commandés à partir du 01/10/2026. En attente du Conseil constitutionnel et de la promulgation.",
+  "nouveaute": "Article du PLF 2027, texte adopté via le 49.3 ; promulgation à confirmer (Conseil constitutionnel). 26/12/2026 : loi de finances 2027 adoptée définitivement le 18/12/2026 (article 35, art. 39 decies H du CGI) : 80 % petites PME, 40 % moyennes et ETI ; 120 %/80 % en zone AFR ; biens neufs acquis du 01/01/2027 au 31/12/2029, commandés à partir du 01/10/2026. En attente du Conseil constitutionnel et de la promulgation. 01/01/2027 : le Conseil constitutionnel a validé l'essentiel de la loi de finances (décision n° 2026-919 DC du 30/12/2026 ; cette mesure ne figure pas parmi les 8 dispositions censurées) ; loi annoncée publiée au Journal officiel du 01/01/2027.",
   "opportunite": {
    "score": 9,
    "pourquoi": "Le levier commercial idéal pour les vendeurs de machines : avantage fiscal massif et nouveau, des dizaines de milliers de PME industrielles éligibles, investissements de plusieurs dizaines de milliers d'euros. Cumulable en principe avec les subventions France 2030 régionalisées (à vérifier).",
@@ -30045,10 +30069,14 @@
    {
     "titre": "Budget 2027 adopté : ce qui change pour les entreprises (MaxCompta, 19/12/2026)",
     "url": "https://www.maxcompta.com/blogs/actualites/budget-2027-adopte-mesures-entreprises-independants"
+   },
+   {
+    "titre": "Loi de finances 2027 : le Conseil constitutionnel valide l’essentiel (Légifiscal)",
+    "url": "https://www.legifiscal.fr/actualites-fiscales/4817-loi-finances-2027-conseil-constitutionnel-valide-essentiel-plafond-indemnites-rupture.html"
    }
   ],
   "confiance": "basse",
-  "verifie_le": "2026-12-26",
+  "verifie_le": "2027-01-01",
   "barriere_entree": "Aucune pour l'apport ; distributeur de robots/cobots partenaire",
   "delai_premier_euro": "4-9 mois (dès promulgation, T2 2027)",
   "concurrence": "Distributeurs, intégrateurs, experts-comptables",
@@ -30066,6 +30094,10 @@
    {
     "date": "2026-12-26",
     "modif": "veille : loi de finances 2027 adoptée le 18/12/2026, en attente du Conseil constitutionnel"
+   },
+   {
+    "date": "2027-01-01",
+    "modif": "veille : loi de finances 2027 validée par le Conseil constitutionnel (2026-919 DC)"
    }
   ],
   "synthese": {
@@ -30109,7 +30141,7 @@
    "volume_mois": 3,
    "score_global": 0,
    "rang": 75,
-   "en_clair": "Pour les PME industrielles qui achètent de nouvelles machines. Elles paieront moins d'impôt (loi votée le 18/12/2026, en attente du Conseil constitutionnel), mais avancent tout le prix. Toi, un vendeur de robots te paie par vente.",
+   "en_clair": "Pour les PME industrielles qui achètent de nouvelles machines. Elles paieront moins d'impôt (loi validée le 30/12/2026, en vigueur en 2027), mais avancent tout le prix. Toi, un vendeur de robots te paie par vente.",
    "glossaire": [
     {
      "mot": "suramortissement",
