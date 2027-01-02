@@ -27483,7 +27483,7 @@
    "type": "CFA"
   },
   "demarche": "À confirmer par décret ; a priori identique (OPCO puis ASP).",
-  "nouveaute": "Annonce gouvernementale été 2026, projet de décret soumis aux partenaires sociaux ; PLF 2027 en cours. NPEC : plancher de 4 000 € et modulation par les branches de +/-30 % (référentiel France compétences du 28 mai 2026). PLF 2027 : crédits de l'aide exceptionnelle 2 003 M€ CP (-18,7 %) ; pour un contrat démarrant en 2027, seule l'aide unique (< 250 salariés, niveaux 3-4) est garantie tant que le décret n'est pas publié. Au 25/12/2026 : décret toujours en projet (Tissot, 11-14/12/2026) ; il prolongerait les montants 2026 pour les contrats qui COMMENCENT avant le 01/01/2028, sous réserve du vote du budget 2027.",
+  "nouveaute": "Annonce gouvernementale été 2026, projet de décret soumis aux partenaires sociaux ; PLF 2027 en cours. NPEC : plancher de 4 000 € et modulation par les branches de +/-30 % (référentiel France compétences du 28 mai 2026). PLF 2027 : crédits de l'aide exceptionnelle 2 003 M€ CP (-18,7 %) ; pour un contrat démarrant en 2027, seule l'aide unique (< 250 salariés, niveaux 3-4) est garantie tant que le décret n'est pas publié. Au 25/12/2026 : décret toujours en projet (Tissot, 11-14/12/2026) ; il prolongerait les montants 2026 pour les contrats qui COMMENCENT avant le 01/01/2028, sous réserve du vote du budget 2027. 02/01/2027 : CONFIRMÉE : décret n° 2026-1306 du 28/12/2026 (JO du 30/12/2026), contrats commençant au plus tard le 31/12/2027, montants de 2026 reconduits.",
   "opportunite": {
    "score": 4,
    "pourquoi": "Créer un contenu d'alerte dès la parution du décret donne une avance commerciale.",
@@ -27530,10 +27530,14 @@
    {
     "titre": "Aide à l'apprentissage 2027 : ce qui se prépare (Éditions Tissot)",
     "url": "https://www.editions-tissot.fr/actualite/droit-du-travail/aide-a-lapprentissage-2027-ce-qui-se-prepare"
+   },
+   {
+    "titre": "Aide aux employeurs d'apprentis prolongée en 2027 : décret n° 2026-1306 du 28/12/2026 (Certiforma, 30/12/2026)",
+    "url": "https://certiforma.fr/aide-employeurs-apprentis-prolongee-2027-decret/"
    }
   ],
-  "verifie_le": "2026-12-25",
-  "confiance": "basse",
+  "verifie_le": "2027-01-02",
+  "confiance": "moyenne",
   "parent": "aide-exceptionnelle-apprentissage-2026",
   "barriere_entree": "Aucune ; aide automatique via l'OPCO",
   "delai_premier_euro": "1-3 mois après parution du décret",
@@ -27552,6 +27556,10 @@
    {
     "date": "2026-12-25",
     "modif": "veille : décret 2027 toujours non publié ; précision « contrats commençant avant le 01/01/2028 » (source Tissot)"
+   },
+   {
+    "date": "2027-01-02",
+    "modif": "veille : décret n° 2026-1306 du 28/12/2026 publié, aide prolongée pour les contrats commençant jusqu’au 31/12/2027"
    }
   ],
   "synthese": {
@@ -27601,7 +27609,7 @@
    "volume_mois": 5,
    "score_global": 0,
    "rang": 68,
-   "en_clair": "Pour les employeurs qui prendront un apprenti en 2027. L'État annonce les mêmes aides qu'en 2026 (jusqu'à 5 000 €), mais l'entreprise paie le salaire. Toi, une école d'apprentis te paie par contrat signé.",
+   "en_clair": "Pour les employeurs qui prennent un apprenti en 2027. L'aide est confirmée (décret du 28/12/2026) : jusqu'à 5 000 € la première année, mais l'entreprise paie le salaire. Toi, une école d'apprentis te paie par contrat signé.",
    "glossaire": [
     {
      "mot": "PLF 2027",
@@ -28229,9 +28237,9 @@
   "financeur": "État (ministère du Travail), versée par l'ASP",
   "type": "prime",
   "thematique": "alternance-emploi",
-  "statut": "fermée",
+  "statut": "ouverte",
   "date_ouverture": "2026-03-08",
-  "date_limite": "2026-12-31",
+  "date_limite": "2027-12-31 (contrats dont l'exécution commence au plus tard le 31/12/2027)",
   "beneficiaires": "Toutes entreprises du privé (et certains employeurs publics) concluant un contrat d'apprentissage jusqu'au niveau 7 (bac+5) ; les 250+ salariés sous condition de quota d'alternants",
   "territoire": "France entière",
   "montant_resume": "750 € à 4 500 € pour la 1re année selon la taille et le niveau du diplôme (6 000 € si apprenti RQTH), pour les contrats conclus depuis le 8 mars 2026 et débutant avant le 1er janvier 2027.",
@@ -28259,7 +28267,7 @@
    "type": "CFA (formation de l'apprenti)"
   },
   "demarche": "Contrat transmis à l'OPCO dans les 6 mois ; versement automatique mensuel par l'ASP ; attestation sur l'honneur sur le quota pour les 250+.",
-  "nouveaute": "Réactivée le 8 mars 2026 avec des montants réduits pour le post-bac ; un projet de décret la prolongerait aux mêmes montants pour les contrats débutant avant le 1er janvier 2028 (non publié au 19/12/2026). Depuis juillet 2025, participation obligatoire de l'employeur de 750 € au coût de formation pour les niveaux 6-7.",
+  "nouveaute": "Réactivée le 8 mars 2026 avec des montants réduits pour le post-bac ; un projet de décret la prolongerait aux mêmes montants pour les contrats débutant avant le 1er janvier 2028 (non publié au 19/12/2026). Depuis juillet 2025, participation obligatoire de l'employeur de 750 € au coût de formation pour les niveaux 6-7. 02/01/2027 : prolongée par le décret n° 2026-1306 du 28/12/2026 (JO du 30/12/2026) pour les contrats dont l'exécution commence au plus tard le 31/12/2027, montants inchangés.",
   "opportunite": {
    "score": 4,
    "pourquoi": "Large marché, montants en baisse qui rendent le conseil plus nécessaire, urgence (contrats à démarrer avant le 31/12/2026, puis bascule 2027 incertaine), et condition de quota pour les grandes entreprises qui crée un besoin de pilotage.",
@@ -28308,9 +28316,13 @@
    {
     "titre": "Entreprendre.service-public - Participation forfaitaire employeur (contrat d'apprentissage)",
     "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F39190?lang=en"
+   },
+   {
+    "titre": "Aide aux employeurs d'apprentis prolongée en 2027 : décret n° 2026-1306 du 28/12/2026 (Certiforma, 30/12/2026)",
+    "url": "https://certiforma.fr/aide-employeurs-apprentis-prolongee-2027-decret/"
    }
   ],
-  "verifie_le": "2027-01-01",
+  "verifie_le": "2027-01-02",
   "confiance": "haute",
   "barriere_entree": "Aucune ; aide automatique via l'OPCO",
   "delai_premier_euro": "1-3 mois",
@@ -28329,6 +28341,10 @@
    {
     "date": "2027-01-01",
     "modif": "veille : fermée (date limite du 31/12/2026 dépassée)"
+   },
+   {
+    "date": "2027-01-02",
+    "modif": "veille : décret n° 2026-1306 du 28/12/2026 publié, aide prolongée pour les contrats commençant jusqu’au 31/12/2027"
    }
   ],
   "synthese": {
@@ -28353,7 +28369,7 @@
    "volume_mois": 0,
    "score_global": 0,
    "rang": 70,
-   "en_clair": "Aide fermée depuis le 31/12/2026. Pour les employeurs qui ont pris un apprenti en 2026. L'État donne de 750 € à 4 500 € la première année, mais l'entreprise paie le salaire. C'est trop tard pour un nouveau client : attends l'aide 2027.",
+   "en_clair": "Prolongée pour 2027 (décret du 28/12/2026). Pour les employeurs qui ont pris un apprenti en 2026. L'État donne de 750 € à 4 500 € la première année, mais l'entreprise paie le salaire. Elle vaut pour les contrats qui commencent jusqu'au 31/12/2027.",
    "glossaire": [
     {
      "mot": "ASP",
@@ -28512,7 +28528,7 @@
    "marche": {
     "aide_depuis": "2026-03",
     "fin": "2026-12-31",
-    "phase": "fin",
+    "phase": "mature",
     "phase_texte": "L'aide se termine dans 10 jours. Une prolongation 2027 est en projet mais le décret n'est pas paru au 21/12/2026. Ne lance rien avant.",
     "concurrence": 5,
     "concurrents": [
